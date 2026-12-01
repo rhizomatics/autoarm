@@ -34,7 +34,7 @@ It offers:
 #### Priority
 
 - **Priority** can be set separately for three kinds of change
-    - **Scheduled changes** - Times of the Day sensor, calendar, sunrise or sunset, `low` unless changed
+    - **Scheduled changes** - Times of the Day sensor, Schedule, calendar, sunrise or sunset, `low` unless changed
     - **Occupancy changes** - people arriving or leaving, `medium` unless changed
     - **Manual changes** - alarm panel, button, mobile action or voice, `medium` unless changed
 

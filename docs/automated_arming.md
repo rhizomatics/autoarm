@@ -5,6 +5,7 @@ tags:
 - diurnal
 - calendar
 - tod
+- schedule
 - bedtime
 - occupancy
 - button
@@ -39,7 +40,7 @@ The full list of how alarm panel state can be set:
 | Source        | Description                                                               |
 |---------------|---------------------------------------------------------------------------|
 | calendar      | Calendar events (with optional override for selected events by occupancy) |
-| tod           | A Times of the Day sensor turning on or off, such as a daily bedtime      |
+| tod           | A Times of the Day sensor or Schedule turning on or off, such as bedtime  |
 | mobile        | Mobile action                                                             |
 | occupancy     | Occupancy calculation, e.g. automatically switching off `ARMED_AWAY`      |
 | alarm_panel   | Changes made to Alarm Control Panel outside of Auto Arm                   |
@@ -64,7 +65,7 @@ So a typical day, when the house is occupied, using the [recommended recipe](con
 - Sunset (`disarmed`->`armed_home`)
 - Go to sleep (`armed_home`->`armed_night`)
 
-Of course, in some latitudes, the sun might set after bedtime, or not rise until after woken up. Auto arm will cope with any combination of how you want it to be, with the help of the `sun` entity in Home Assistant driving sunrise and sunset times, calendar entries and a Times of the Day sensor. You can also integrate physical buttons, for example to arm before leaving the house.
+Of course, in some latitudes, the sun might set after bedtime, or not rise until after woken up. Auto arm will cope with any combination of how you want it to be, with the help of the `sun` entity in Home Assistant driving sunrise and sunset times, calendar entries and a Times of the Day sensor or Schedule. You can also integrate physical buttons, for example to arm before leaving the house.
 
 
 ## Alarm Panel Control
@@ -171,7 +172,7 @@ If there's no calendar event live, then arming state can be worked out automatic
 A [Times of the Day](https://www.home-assistant.io/integrations/tod/) sensor can set an alarm state for the same period every day, without needing a recurring calendar event. For example, a **Bedtime** sensor that is on from 23:00 to 07:00 holds the alarm at `armed_night`, whatever time the sun sets or rises. See the [Recommended Recipe](configuration/examples/recommended_recipe.md) for a complete setup with sunset and a vacation calendar.
 
 1. Create the sensor in **Settings** > **Devices & Services** > **Helpers** > **Create Helper** > **Times of the Day**, giving the times it turns on and off.
-2. In **Settings** > **Devices & Services** > **Auto Arm** > **Configure**, choose it as the **Bedtime - Times of the Day Sensor**, or for any other alarm state, open the **Advanced - Times of the Day Sensor** section and choose the sensor for the state it should set. More than one sensor can be chosen for a state. There's no choice for `armed_vacation`, as a daily period doesn't suit it.
+2. In **Settings** > **Devices & Services** > **Auto Arm** > **Configure**, choose it as the **Bedtime - Times of the Day Sensor or Schedule**, or for any other alarm state, open the **Advanced - Times of the Day Sensor or Schedule** section and choose the sensor for the state it should set. More than one sensor can be chosen for a state. There's no choice for `armed_vacation`, as a daily period doesn't suit it.
 
 While the sensor is on:
 
@@ -182,9 +183,24 @@ While the sensor is on:
 
 When the sensor turns off, becomes unavailable or is removed, the period ends and the [calendar event end settings](configuration/advanced_config.md#when-an-event-ends) decide the new state. **Auto** here means **By occupancy**, other than for a [bedtime](#bedtime) sensor, where it's worked out from occupancy and the sun.
 
+### Schedules
+
+A [Schedule](https://www.home-assistant.io/integrations/schedule/) can be chosen anywhere a Times of the Day sensor can, for a period that's different from day to day, such as a later bedtime at the weekend. It works in the same way while it's on and when it turns off. A Times of the Day sensor is the simpler choice if the times are the same every day.
+
+For example, a **Bedtime** schedule could have:
+
+| Night                  | Schedule                                                       |
+|------------------------|----------------------------------------------------------------|
+| Sunday to Thursday     | 23:00 to 24:00, then 00:00 to 07:00 on the next day            |
+| Friday and Saturday    | 00:30 to 09:00 on the next day, so on Saturday and Sunday      |
+
+Each day of a Schedule is separate, so a period that runs past midnight is entered as two, up to 24:00 on one day and from 00:00 on the next. Auto Arm sees these as a single period.
+
+A Schedule can leave out days, unlike a Times of the Day sensor, so there could be nights with no bedtime. On those nights someone being home leaves the alarm at **Occupied state between evening and bedtime**, `armed_home` by default, all night. If the bedtime schedules leave more than 24 hours without a bedtime, Auto Arm raises a warning in **Settings** > **System** > **Repairs**. Ignore the warning there if the schedule is as you want it, such as for shift work. There's no warning if a Times of the Day sensor is chosen for bedtime as well. Changes to a Schedule are checked when it next turns on or off, or when Auto Arm is reloaded.
+
 ### Bedtime
 
-A sensor chosen for `armed_night` is a bedtime sensor, and makes `armed_night` strictly for bedtime, whenever that is. It can be any time of day or night, such as for a shift worker, and there's nothing to choose about how it behaves:
+A sensor or Schedule chosen for `armed_night` is a bedtime sensor, and makes `armed_night` strictly for bedtime, whenever that is. It can be any time of day or night, such as for a shift worker, and there's nothing to choose about how it behaves:
 
 | When                                          | What happens                                                                                    |
 |-----------------------------------------------|-------------------------------------------------------------------------------------------------|
@@ -200,7 +216,7 @@ None of this overrides a live calendar event. The states either side of bedtime 
 
 Whether the dark is before or after bedtime goes by whether a bedtime sensor has turned off since the sun last set. That isn't known after a restart, when the dark is taken to be before bedtime.
 
-Changes made by a Times of the Day sensor have the `tod` source, for notification profiles and in the logbook, and are linked to the sensor's own state change.
+Changes made by a Times of the Day sensor or a Schedule have the `tod` source, for notification profiles and in the logbook, and are linked to its own state change.
 
 ## Triggers
 

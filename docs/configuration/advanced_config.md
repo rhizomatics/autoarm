@@ -151,9 +151,9 @@ in the [shortcut template style](https://www.home-assistant.io/docs/scripts/cond
 |----------------------------|-----------------|----------------------------------------------------------|
 | daytime                    | bool            | The `sun` integration thinks it is daytime               |
 | night                      | bool            | The `sun` integration thinks it is nighttime             |
-| bedtime                    | bool            | A bedtime sensor is on, or an `armed_night` calendar event is live |
+| bedtime                    | bool            | A bedtime sensor or Schedule is on, or an `armed_night` calendar event is live |
 | after_bedtime              | bool            | Bedtime has ended since the sun last set                 |
-| programmed_bedtime         | bool            | There is a bedtime sensor, or an `armed_night` calendar event today |
+| programmed_bedtime         | bool            | There is a bedtime sensor or Schedule, or an `armed_night` calendar event today |
 | occupied                   | bool            | If any of the `person` entities have state `home`        |
 | at_home                    | list[str]       | List of occupancy entities at home                       |
 | not_home                   | list[str]       | List of occupancy entities not at home                   |

@@ -160,7 +160,7 @@ SETUP_HELP_PLACEHOLDERS: dict[str, str] = {
     "frigate_profiles_url": FRIGATE_PROFILES_URL,
 }
 OPTIONS_HELP_PLACEHOLDERS: dict[str, str] = {"recipe_url": RECIPE_URL, "frigate_profiles_url": FRIGATE_PROFILES_URL}
-# option holding the Times of the Day sensors for each alarm state, a daily period doesn't suit vacations
+# option holding the Times of the Day sensors and Schedules for each alarm state, a daily period doesn't suit vacations
 TIME_OF_DAY_OPTIONS: dict[str, str] = {
     f"time_of_day_{state}": state for state in PUBLIC_ALARM_STATES if state != "armed_vacation"
 }
@@ -181,7 +181,7 @@ def button_delay_option(use: str) -> str:
     return f"button_{use}_delay"
 
 
-# the bedtime sensor of the recommended recipe, asked for up front rather than in the Times of the Day section
+# the bedtime sensor or schedule of the recommended recipe, asked for up front rather than in the Times of the Day section
 CONF_BEDTIME_ENTITIES = "time_of_day_armed_night"
 
 
@@ -824,7 +824,7 @@ def _alarm_state_selector() -> Selector[SelectSelectorConfig]:
 
 
 def _time_of_day_selector() -> Selector[EntitySelectorConfig]:
-    return EntitySelector(EntitySelectorConfig(integration="tod", multiple=True))
+    return EntitySelector(EntitySelectorConfig(filter=[{"integration": "tod"}, {"domain": "schedule"}], multiple=True))
 
 
 def _sun_trigger_selector() -> Selector[SelectSelectorConfig]:

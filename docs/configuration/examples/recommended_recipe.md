@@ -11,15 +11,15 @@ A simple standard setup for a home that's lived in most days, with no YAML:
 
 ## Set Up
 
-1. Create a **Bedtime** sensor in **Settings** > **Devices & Services** > **Helpers** > **Create Helper** > **Times of the Day**, on at 23:00 and off at 07:00, or whatever suits.
+1. Create a **Bedtime** sensor in **Settings** > **Devices & Services** > **Helpers** > **Create Helper** > **Times of the Day**, on at 23:00 and off at 07:00, or whatever suits. If bedtime isn't the same every day, such as at weekends, create a [Schedule](../../automated_arming.md#schedules) instead.
 2. Have a calendar for vacations and time away. If you don't have one, see [Create a Calendar](../create_calendar.md).
 3. Add the integration from **Settings** > **Devices & Services** > **Add Integration**, searching for **Auto Arm**, or if it's already set up, open **Settings** > **Devices & Services** > **Auto Arm** > **Configure**:
 
-| Setting                                          | Value                                                 |
-|--------------------------------------------------|-------------------------------------------------------|
-| **Bedtime - Times of the Day Sensor**            | The Bedtime sensor                                    |
-| **Occupancy - Calendars**                        | The calendar                                          |
-| **Presence - People for Occupancy Based Arming** | Everyone who lives in, already chosen on a new set up |
+| Setting                                           | Value                                                 |
+|---------------------------------------------------|-------------------------------------------------------|
+| **Bedtime - Times of the Day Sensor or Schedule** | The Bedtime sensor                                    |
+| **Occupancy - Calendars**                         | The calendar                                          |
+| **Presence - People for Occupancy Based Arming**  | Everyone who lives in, already chosen on a new set up |
 
 Everything else is left at its default on a new set up.
 

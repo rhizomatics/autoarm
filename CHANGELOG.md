@@ -1,3 +1,12 @@
+# 2.3.0
+
+## ✨ Enhancements
+- **Schedules**
+  - A [Schedule](https://www.home-assistant.io/integrations/schedule/) can now be used as an alternative to a [Times of the Day](https://www.home-assistant.io/integrations/tod/) sensor, for bedtime or any other alarm state, for example when bedtime is later at weekends
+  - Notifications, the logbook and spoken answers say when a Schedule made the change
+  - A warning is raised in **Repairs** if a bedtime Schedule goes more than 24 hours without a bedtime, which can be ignored if intended, such as for shift work
+  - See [Schedules](https://autoarm.rhizomatics.org.uk/automated_arming/#schedules)
+
 # 2.2.0
 
 ## ✨ Enhancements

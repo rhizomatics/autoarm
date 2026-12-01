@@ -195,7 +195,7 @@ from .helpers import (
 )
 from .sentences import async_register_sentences
 from .state_action import async_track_state_action
-from .time_of_day import TrackedTimeOfDay
+from .time_of_day import TrackedTimeOfDay, longest_gap
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -213,6 +213,10 @@ EPHEMERAL_STATES = (
 )
 ZOMBIE_STATES = ("unknown", "unavailable")
 PANEL_CODE_ISSUE = "panel_code_required"
+BEDTIME_GAP_ISSUE = "bedtime_schedule_gap"
+BEDTIME_GAP_URL = "https://autoarm.rhizomatics.org.uk/automated_arming/#schedules"
+# longer than this without a bedtime is likely to be a night missed, though may suit shift work
+MAX_BEDTIME_GAP = dt.timedelta(hours=24)
 YAML_NOTIFY_ISSUE = "yaml_notify_deprecated"
 # options holding the seconds to wait after a person changes to each state
 OCCUPANCY_DELAY_OPTIONS = {STATE_HOME: CONF_OCCUPIED_DELAY, STATE_NOT_HOME: CONF_UNOCCUPIED_DELAY}
@@ -481,7 +485,7 @@ def _build_armer_from_entry(
     time_of_day: dict[str, list[str]] = {state: entry.options.get(option, []) for option, state in TIME_OF_DAY_OPTIONS.items()}
 
     calendar_config: ConfigType = {}
-    # Times of the Day sensors share the calendar end modes
+    # Times of the Day sensors and Schedules share the calendar end modes
     if calendar_list or any(time_of_day.values()):
         calendar_config = {
             CONF_CALENDAR_ARMED_END: entry.options.get(CONF_CALENDAR_ARMED_END_MODE, no_event_mode),
@@ -834,10 +838,10 @@ class AlarmArmer:
         self.calendar_occupancy_ends_away: bool = calendar_occupancy_ends_away
         # when someone was last seen to come home, rather than only being reported as home
         self.last_arrival: dt.datetime | None = None
-        # Times of the Day sensor entity ids by the alarm state they set while on
+        # Times of the Day sensor and Schedule entity ids by the alarm state they set while on
         self.time_of_day_config: dict[str, list[str]] = time_of_day or {}
         self.time_of_day: list[TrackedTimeOfDay] = []
-        # a sensor for armed night is a bedtime, so armed night is for bedtime rather than darkness
+        # a sensor or schedule for armed night is a bedtime, so armed night is for bedtime rather than darkness
         self.has_bedtime: bool = bool(self.time_of_day_config.get(AlarmControlPanelState.ARMED_NIGHT))
         # state for the dark between bedtime ending and sunrise, when occupied
         self.occupied_after_bedtime: AlarmControlPanelState = AlarmControlPanelState(occupied_after_bedtime)
@@ -1089,12 +1093,35 @@ class AlarmArmer:
             self.calendars.append(tracked_calendar)
 
     async def initialize_time_of_day(self) -> None:
-        """Configure Times of the Day sensors (optional), an alternative to calendar events"""
+        """Configure Times of the Day sensors and Schedules (optional), an alternative to calendar events"""
         for state_str, entity_ids in self.time_of_day_config.items():
             for entity_id in entity_ids:
                 tracked = TrackedTimeOfDay(entity_id, AlarmControlPanelState(state_str), self, self.hass)
                 self.time_of_day.append(tracked)
                 await tracked.initialize()
+        await self.check_bedtime_gaps()
+
+    async def check_bedtime_gaps(self) -> None:
+        """Warn of nights that may have no bedtime, as a Schedule can skip days, unlike a Times of the Day sensor"""
+        periods: list[tuple[dt.timedelta, dt.timedelta]] = []
+        names: list[str] = []
+        for tod in self.time_of_day:
+            if tod.arming_state != AlarmControlPanelState.ARMED_NIGHT:
+                continue
+            schedule_periods = await tod.schedule_periods()
+            if schedule_periods is None:
+                # there's a bedtime every day from a Times of the Day sensor, or it isn't known
+                names.clear()
+                break
+            periods.extend(schedule_periods)
+            state: State | None = self.hass.states.get(tod.entity_id)
+            names.append(state.name if state else tod.entity_id)
+        if names and longest_gap(periods) > MAX_BEDTIME_GAP:
+            self.hass_api.raise_issue(
+                BEDTIME_GAP_ISSUE, BEDTIME_GAP_ISSUE, {"schedules": ", ".join(names)}, learn_more_url=BEDTIME_GAP_URL
+            )
+        else:
+            ir.async_delete_issue(self.hass, DOMAIN, BEDTIME_GAP_ISSUE)
 
     async def initialize_logic(self) -> None:
         stage: str = "logic"
@@ -1255,13 +1282,13 @@ class AlarmArmer:
         return sun is None or max(ended) >= sun.last_changed
 
     def time_of_day_state(self, tod: TrackedTimeOfDay) -> AlarmControlPanelState:
-        """State for a live Times of the Day sensor, armed away instead if everyone is out and occupancy can override it"""
+        """State for a live Times of the Day sensor or Schedule, armed away instead if everyone is out and occupancy can override it"""
         if self.is_unoccupied() and str(tod.arming_state) in self.calendar_occupancy_override_states:
             return AlarmControlPanelState.ARMED_AWAY
         return tod.arming_state
 
     async def resume_time_of_day(self, context: Context | None = None) -> bool:
-        """Go to the state of a live Times of the Day sensor, once whatever took priority over it has ended"""
+        """Go to the state of a live Times of the Day sensor or Schedule, once whatever took priority over it has ended"""
         tod: TrackedTimeOfDay | None = self.active_time_of_day()
         if tod is None:
             return False
@@ -1291,7 +1318,7 @@ class AlarmArmer:
         return True
 
     async def armed_night_programmed(self) -> bool:
-        """Is there a bedtime sensor, or a calendar event today, to set armed night"""
+        """Is there a bedtime sensor or schedule, or a calendar event today, to set armed night"""
         if self.has_bedtime:
             return True
         today = dt_util.now().date()
@@ -1538,6 +1565,7 @@ class AlarmArmer:
                     source=ChangeSource.TOD,
                     change_context={
                         "reset_decision": reset_decision,
+                        "entity_id": active_time_of_day.entity_id,
                         "summary": active_time_of_day.name,
                         "caller": "reset_armed_state",
                     },
@@ -1691,7 +1719,11 @@ class AlarmArmer:
             return None
         # one context for the panel change, notification and event, so they can be traced together
         context = self.cause(
-            source, (change_context or {}).get("summary"), context, deferred="deferred_from" in (change_context or {})
+            source,
+            (change_context or {}).get("summary"),
+            context,
+            deferred="deferred_from" in (change_context or {}),
+            source_entity_id=(change_context or {}).get("entity_id"),
         )
         try:
             self.arming_in_progress.set()
@@ -1784,6 +1816,7 @@ class AlarmArmer:
                             to_state=arming_state,
                             context=context,
                             source_name=(change_context or {}).get("summary"),
+                            source_entity_id=(change_context or {}).get("entity_id"),
                         )
 
                 self.last_change = StateChange(
@@ -1865,7 +1898,12 @@ class AlarmArmer:
         )
 
     def cause(
-        self, source: ChangeSource | None, summary: str | None = None, context: Context | None = None, deferred: bool = False
+        self,
+        source: ChangeSource | None,
+        summary: str | None = None,
+        context: Context | None = None,
+        deferred: bool = False,
+        source_entity_id: str | None = None,
     ) -> Context:
         """Context for a change AutoArm makes, starting with an event so the logbook shows the cause
 
@@ -1883,6 +1921,7 @@ class AlarmArmer:
                 "source": str(source or ChangeSource.UNKNOWN),
                 "summary": summary,
                 "deferred": deferred,
+                "source_entity_id": source_entity_id,
             },
             context=context,
         )

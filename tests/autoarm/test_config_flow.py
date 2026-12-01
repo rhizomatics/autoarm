@@ -291,6 +291,9 @@ async def test_options_flow(hass: HomeAssistant, setup_autoarm: MockConfigEntry)
     time_of_day_section = data_schema.schema["time_of_day_options"].schema.schema
     assert CONF_BEDTIME_ENTITIES not in time_of_day_section
     assert "time_of_day_armed_home" in time_of_day_section
+    # either helper can be chosen
+    filters = time_of_day_section["time_of_day_armed_home"].config["filter"]
+    assert [f.get("integration") or f.get("domain") for f in filters] == ["tod", ["schedule"]]
 
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],

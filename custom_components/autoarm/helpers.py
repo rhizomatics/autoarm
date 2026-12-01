@@ -42,6 +42,11 @@ def change_source_as_enum(source_str: str | None) -> ChangeSource | None:
         return None
 
 
+def time_of_day_kind(entity_id: str | None) -> str:
+    """What to call the entity behind a time of day change, a Schedule or else a Times of the Day sensor"""
+    return "schedule" if entity_id and entity_id.startswith("schedule.") else "times of the day sensor"
+
+
 def child_context(parent: Context | None) -> Context:
     """Context for AutoArm's reaction to an event or action, linked back to what caused it"""
     if parent is None:

@@ -54,6 +54,7 @@ async def test_forced_reset_never_sets_pending(hass: HomeAssistant, autoarmer: A
         to_state=AlarmControlPanelState.ARMED_HOME,
         context=autoarmer.notifier.notify.call_args.kwargs["context"],
         source_name=None,
+        source_entity_id=None,
     )
 
 

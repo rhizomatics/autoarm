@@ -71,6 +71,7 @@ See [Automated Arming](https://autoarm.rhizomatics.org.uk/automated_arming/) for
 - [Notifications](https://www.home-assistant.io/integrations/notify/) - Additional support for [Supernofify](https://supernotify.rhizomatics.org.uk/latest/)
 - [Person Integration][]
 - [Repairs](https://www.home-assistant.io/integrations/repairs/)- Raises repairs for invalid transition configurations
+- [Schedule](https://www.home-assistant.io/integrations/schedule/) - For a bedtime that differs by day, such as at weekends
 - [Sun Integration](https://www.home-assistant.io/integrations/sun/) - The main diurnal control, always available
 - [Times of the Day](https://www.home-assistant.io/integrations/tod/) - The easiest way to set bedtime
 - [Tools](https://www.home-assistant.io/docs/tools/dev-tools/)

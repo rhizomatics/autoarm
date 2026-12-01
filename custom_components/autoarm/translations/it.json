@@ -15,13 +15,13 @@
                 "description": "Segue la [ricetta consigliata]({recipe_url}), con un sensore per l'ora di andare a dormire, un calendario per le vacanze e l'inserimento quando tutti sono fuori casa. È obbligatorio solo il pannello di allarme, il resto si può aggiungere in seguito.",
                 "data": {
                     "alarm_panel": "Pannello di controllo allarme da gestire",
-                    "time_of_day_armed_night": "Ora di dormire - Sensore ora del giorno",
+                    "time_of_day_armed_night": "Ora di dormire - Sensore ora del giorno o calendarizzazione",
                     "calendar_entities": "Occupazione - Calendari",
                     "person_entities": "Presenza - Persone per l'inserimento basato sulla presenza",
                     "frigate_enabled": "Frigate - Cambia profilo con lo stato dell'allarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Un sensore ora del giorno attivo ogni giorno all'ora di andare a dormire. Finché è attivo, l'allarme resta su Inserito notte. Non hai ancora un sensore dell'ora di andare a dormire? [Creane uno]({bedtime_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → **Ora del giorno**. Dagli un nome e imposta un orario di inizio/fine per la tua solita ora di andare a dormire.",
+                    "time_of_day_armed_night": "Un sensore ora del giorno attivo ogni giorno all'ora di andare a dormire, oppure una calendarizzazione se l'ora di andare a dormire cambia a seconda del giorno, come nel fine settimana. Finché è attivo, l'allarme resta su Inserito notte. Non hai ancora un sensore dell'ora di andare a dormire? [Creane uno]({bedtime_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → **Ora del giorno**. Dagli un nome e imposta un orario di inizio/fine per la tua solita ora di andare a dormire.",
                     "alarm_panel": "Non hai ancora un pannello di allarme? [Creane uno virtuale]({alarm_panel_help_url}), oppure in Home Assistant vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → Template → **Pannello di controllo allarme**. Dagli un nome e invia; tutti gli altri campi sono opzionali.",
                     "calendar_entities": "I calendari servono per lo stato Inserito vacanza, o se la presenza non è disponibile o è inaffidabile per determinare l'occupazione. I calendari possono anche impostare qualsiasi stato inserito, quindi possono sovrascrivere gli altri controlli basati su sole, ora di dormire o occupazione. Non hai ancora un calendario? [Crea un calendario locale]({calendar_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → **+ Aggiungi integrazione** → **Calendario locale**. Dagli un nome e lascia selezionato 'Crea calendario vuoto'.",
                     "person_entities": "Il fatto che tutte queste persone siano o meno in casa determina gli stati Inserito fuori casa, Inserito in casa e Disinserito. Manca qualcuno? [Aggiungi una nuova persona]({person_help_url}), oppure vai su Impostazioni → Persone → **+ Aggiungi persona**. Dagli un nome; collegare un account utente è opzionale.",
@@ -32,14 +32,14 @@
                 "title": "Configura AutoArm — Avanzata",
                 "data": {
                     "alarm_panel": "Pannello di controllo allarme da gestire",
-                    "time_of_day_armed_night": "Ora di dormire - Sensore ora del giorno",
+                    "time_of_day_armed_night": "Ora di dormire - Sensore ora del giorno o calendarizzazione",
                     "calendar_entities": "Occupazione - Calendari",
                     "person_entities": "Presenza - Persone per l'inserimento basato sulla presenza",
                     "panel_code": "Codice della centrale d'allarme",
                     "frigate_enabled": "Frigate - Cambia profilo con lo stato dell'allarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Un sensore ora del giorno attivo ogni giorno all'ora di andare a dormire. Finché è attivo, l'allarme resta su Inserito notte. Non hai ancora un sensore dell'ora di andare a dormire? [Creane uno]({bedtime_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → **Ora del giorno**. Dagli un nome e imposta un orario di inizio/fine per la tua solita ora di andare a dormire.",
+                    "time_of_day_armed_night": "Un sensore ora del giorno attivo ogni giorno all'ora di andare a dormire, oppure una calendarizzazione se l'ora di andare a dormire cambia a seconda del giorno, come nel fine settimana. Finché è attivo, l'allarme resta su Inserito notte. Non hai ancora un sensore dell'ora di andare a dormire? [Creane uno]({bedtime_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → **Ora del giorno**. Dagli un nome e imposta un orario di inizio/fine per la tua solita ora di andare a dormire.",
                     "alarm_panel": "Non hai ancora un pannello di allarme? [Creane uno virtuale]({alarm_panel_help_url}), oppure in Home Assistant vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → Template → **Pannello di controllo allarme**. Dagli un nome e invia; tutti gli altri campi sono opzionali.",
                     "calendar_entities": "I calendari servono per lo stato Inserito vacanza, o se la presenza non è disponibile o è inaffidabile per determinare l'occupazione. I calendari possono anche impostare qualsiasi stato inserito, quindi possono sovrascrivere gli altri controlli basati su sole, ora di dormire o occupazione. Non hai ancora un calendario? [Crea un calendario locale]({calendar_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → **+ Aggiungi integrazione** → **Calendario locale**. Dagli un nome e lascia selezionato 'Crea calendario vuoto'.",
                     "person_entities": "Il fatto che tutte queste persone siano o meno in casa determina gli stati Inserito fuori casa, Inserito in casa e Disinserito. Manca qualcuno? [Aggiungi una nuova persona]({person_help_url}), oppure vai su Impostazioni → Persone → **+ Aggiungi persona**. Dagli un nome; collegare un account utente è opzionale.",
@@ -100,7 +100,7 @@
                             "notify_target": "Chi o cosa avvisare, come per qualsiasi notifica Supernotify. Lascia vuoto per far scegliere a Supernotify.",
                             "notify_custom_target": "Destinatari fuori da Home Assistant, come indirizzi e-mail o numeri di telefono.",
                             "notify_deliveries": "Limita le notifiche a queste consegne di Supernotify. Lascia vuoto per far scegliere a Supernotify.",
-                            "notify_priority_scheduled": "Priorità Supernotify per i cambi fatti da un sensore Orari del giorno, dal calendario, dall'alba o dal tramonto.",
+                            "notify_priority_scheduled": "Priorità Supernotify per i cambi fatti da un sensore Orari del giorno, da una calendarizzazione, dal calendario, dall'alba o dal tramonto.",
                             "notify_priority_occupancy": "Priorità Supernotify per i cambi dovuti a persone che arrivano o escono.",
                             "notify_priority_manual": "Priorità Supernotify per i cambi fatti dal pannello di allarme, o con un pulsante, un'azione mobile o la voce.",
                             "notify_data": "Dati aggiuntivi passati all'azione di notifica, come azioni o un canale per una notifica dell'app mobile. Qualsiasi valore impostato qui viene sovrascritto da una chiave corrispondente in un profilo di notifica YAML.",
@@ -205,8 +205,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Avanzate - Ora del giorno",
-                        "description": "Sensori ora del giorno per gli altri stati di allarme, che impostano il proprio stato mentre sono attivi, come il sensore dell'ora di andare a dormire. Quando un sensore si disattiva, si applicano le impostazioni di fine evento del calendario in Avanzate - Calendario.",
+                        "name": "Avanzate - Ora del giorno o calendarizzazione",
+                        "description": "Sensori ora del giorno o calendarizzazioni per gli altri stati di allarme, che impostano il proprio stato mentre sono attivi, come il sensore dell'ora di andare a dormire. Quando un sensore si disattiva, si applicano le impostazioni di fine evento del calendario in Avanzate - Calendario.",
                         "data": {
                             "time_of_day_disarmed": "Disinserito",
                             "time_of_day_armed_home": "Inserito in casa",
@@ -232,7 +232,7 @@
                 "description": "La [ricetta consigliata]({recipe_url}) spiega come funzionano insieme il sensore dell'ora di andare a dormire, il calendario e le persone.",
                 "data": {
                     "alarm_panel": "Pannello di controllo allarme da gestire",
-                    "time_of_day_armed_night": "Ora di dormire - Sensore ora del giorno",
+                    "time_of_day_armed_night": "Ora di dormire - Sensore ora del giorno o calendarizzazione",
                     "calendar_entities": "Occupazione - Calendari",
                     "person_entities": "Presenza - Persone per l'inserimento basato sulla presenza",
                     "panel_code": "Codice della centrale d'allarme",
@@ -240,7 +240,7 @@
                     "frigate_enabled": "Frigate - Cambia profilo con lo stato dell'allarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Un sensore ora del giorno attivo ogni giorno all'ora di andare a dormire. Finché è attivo, l'allarme resta su Inserito notte.",
+                    "time_of_day_armed_night": "Un sensore ora del giorno attivo ogni giorno all'ora di andare a dormire, oppure una calendarizzazione se l'ora di andare a dormire cambia a seconda del giorno, come nel fine settimana. Finché è attivo, l'allarme resta su Inserito notte.",
                     "calendar_entities": "I calendari servono per lo stato Inserito vacanza, o se la presenza non è disponibile o è inaffidabile per determinare l'occupazione. I calendari possono anche impostare qualsiasi stato inserito, quindi possono sovrascrivere gli altri controlli basati su sole, ora di dormire o occupazione.",
                     "person_entities": "Il fatto che tutte queste persone siano o meno in casa determina gli stati Inserito fuori casa, Inserito in casa e Disinserito.",
                     "panel_code": "Codice che Auto Arm fornisce alle azioni della centrale d'allarme durante l'inserimento o il disinserimento, se la centrale lo richiede. Viene salvato cifrato e non viene più mostrato. Lascia vuoto per mantenere il codice già salvato.",
@@ -300,7 +300,7 @@
                             "notify_target": "Chi o cosa avvisare, come per qualsiasi notifica Supernotify. Lascia vuoto per far scegliere a Supernotify.",
                             "notify_custom_target": "Destinatari fuori da Home Assistant, come indirizzi e-mail o numeri di telefono.",
                             "notify_deliveries": "Limita le notifiche a queste consegne di Supernotify. Lascia vuoto per far scegliere a Supernotify.",
-                            "notify_priority_scheduled": "Priorità Supernotify per i cambi fatti da un sensore Orari del giorno, dal calendario, dall'alba o dal tramonto.",
+                            "notify_priority_scheduled": "Priorità Supernotify per i cambi fatti da un sensore Orari del giorno, da una calendarizzazione, dal calendario, dall'alba o dal tramonto.",
                             "notify_priority_occupancy": "Priorità Supernotify per i cambi dovuti a persone che arrivano o escono.",
                             "notify_priority_manual": "Priorità Supernotify per i cambi fatti dal pannello di allarme, o con un pulsante, un'azione mobile o la voce.",
                             "notify_data": "Dati aggiuntivi passati all'azione di notifica, come azioni o un canale per una notifica dell'app mobile. Qualsiasi valore impostato qui viene sovrascritto da una chiave corrispondente in un profilo di notifica YAML.",
@@ -405,8 +405,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Avanzate - Ora del giorno",
-                        "description": "Sensori ora del giorno per gli altri stati di allarme, che impostano il proprio stato mentre sono attivi, come il sensore dell'ora di andare a dormire. Quando un sensore si disattiva, si applicano le impostazioni di fine evento del calendario in Avanzate - Calendario.",
+                        "name": "Avanzate - Ora del giorno o calendarizzazione",
+                        "description": "Sensori ora del giorno o calendarizzazioni per gli altri stati di allarme, che impostano il proprio stato mentre sono attivi, come il sensore dell'ora di andare a dormire. Quando un sensore si disattiva, si applicano le impostazioni di fine evento del calendario in Avanzate - Calendario.",
                         "data": {
                             "time_of_day_disarmed": "Disinserito",
                             "time_of_day_armed_home": "Inserito in casa",
@@ -521,6 +521,10 @@
         "panel_code_required": {
             "title": "La centrale d'allarme richiede un codice",
             "description": "La centrale d'allarme {panel} chiede un codice e Auto Arm non ne ha uno da fornire, quindi l'inserimento o il disinserimento può fallire. Imposta **Codice della centrale d'allarme** nella sezione Avanzate delle opzioni di Auto Arm, oppure un codice predefinito nelle impostazioni dell'entità della centrale, oppure disattiva la richiesta del codice nell'integrazione della centrale."
+        },
+        "bedtime_schedule_gap": {
+            "title": "La calendarizzazione dell'ora di dormire può saltare delle notti",
+            "description": "La calendarizzazione dell'ora di dormire {schedules} resta più di 24 ore senza un'ora di dormire, quindi possono esserci notti che ne sono prive. In quelle notti l'allarme resta nello stato di presenza tra la sera e l'ora di dormire, invece di passare a Inserito notte. Aggiungi i giorni mancanti alla calendarizzazione, oppure usa un sensore ora del giorno, attivo ogni giorno. Se è voluto, ad esempio per il lavoro a turni, ignora questo avviso."
         }
     }
 }

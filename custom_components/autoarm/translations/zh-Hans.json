@@ -15,13 +15,13 @@
                 "description": "按照[推荐方案]({recipe_url})设置，包括就寝时间传感器、度假日历，以及所有人外出时布防。只有警报面板是必填项，其余可以稍后添加。",
                 "data": {
                     "alarm_panel": "要管理的警报控制面板",
-                    "time_of_day_armed_night": "就寝时间 - 时段传感器",
+                    "time_of_day_armed_night": "就寝时间 - 时段传感器或计划表",
                     "calendar_entities": "占用 - 日历",
                     "person_entities": "在家状态 - 用于基于在家状态布防的人员",
                     "frigate_enabled": "Frigate - 随警报状态切换配置文件"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "每天就寝时间开启的时段传感器。开启期间,警报保持在夜间布防。 还没有就寝时间传感器?[创建一个]({bedtime_help_url}),或前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → **时段**。为其命名,并为平常的就寝时间设置起止时间。",
+                    "time_of_day_armed_night": "每天就寝时间开启的时段传感器；如果就寝时间因日期而异（例如周末），则使用计划表。开启期间,警报保持在夜间布防。 还没有就寝时间传感器?[创建一个]({bedtime_help_url}),或前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → **时段**。为其命名,并为平常的就寝时间设置起止时间。",
                     "alarm_panel": "还没有警报面板?[创建一个虚拟面板]({alarm_panel_help_url}),或在 Home Assistant 中前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → 模板 → **警报控制面板**。为其命名并提交;其余字段均为可选。",
                     "calendar_entities": "度假布防状态需要日历;当在家状态不可用或不足以可靠判断是否有人时,也需要日历。日历还可以设置任何布防状态,因此可以覆盖其他基于日出日落、就寝时间或在家状态的控制。 还没有日历?[创建本地日历]({calendar_help_url}),或前往 设置 → 设备与服务 → **+ 添加集成** → **本地日历**。为其命名,并保持选中“创建空日历”。",
                     "person_entities": "这些人员是否全部在家,决定离家布防、在家布防和撤防状态。 少了谁?[添加新成员]({person_help_url}),或前往 设置 → 人员 → **+ 添加人员**。为其命名;关联用户账户为可选项。",
@@ -32,14 +32,14 @@
                 "title": "设置 Auto Arm — 高级",
                 "data": {
                     "alarm_panel": "要管理的警报控制面板",
-                    "time_of_day_armed_night": "就寝时间 - 时段传感器",
+                    "time_of_day_armed_night": "就寝时间 - 时段传感器或计划表",
                     "calendar_entities": "占用 - 日历",
                     "person_entities": "在家状态 - 用于基于在家状态布防的人员",
                     "panel_code": "报警面板密码",
                     "frigate_enabled": "Frigate - 随警报状态切换配置文件"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "每天就寝时间开启的时段传感器。开启期间,警报保持在夜间布防。 还没有就寝时间传感器?[创建一个]({bedtime_help_url}),或前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → **时段**。为其命名,并为平常的就寝时间设置起止时间。",
+                    "time_of_day_armed_night": "每天就寝时间开启的时段传感器；如果就寝时间因日期而异（例如周末），则使用计划表。开启期间,警报保持在夜间布防。 还没有就寝时间传感器?[创建一个]({bedtime_help_url}),或前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → **时段**。为其命名,并为平常的就寝时间设置起止时间。",
                     "alarm_panel": "还没有警报面板?[创建一个虚拟面板]({alarm_panel_help_url}),或在 Home Assistant 中前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → 模板 → **警报控制面板**。为其命名并提交;其余字段均为可选。",
                     "calendar_entities": "度假布防状态需要日历;当在家状态不可用或不足以可靠判断是否有人时,也需要日历。日历还可以设置任何布防状态,因此可以覆盖其他基于日出日落、就寝时间或在家状态的控制。 还没有日历?[创建本地日历]({calendar_help_url}),或前往 设置 → 设备与服务 → **+ 添加集成** → **本地日历**。为其命名,并保持选中“创建空日历”。",
                     "person_entities": "这些人员是否全部在家,决定离家布防、在家布防和撤防状态。 少了谁?[添加新成员]({person_help_url}),或前往 设置 → 人员 → **+ 添加人员**。为其命名;关联用户账户为可选项。",
@@ -100,7 +100,7 @@
                             "notify_target": "要通知的人或对象，与任何 Supernotify 通知相同。留空则由 Supernotify 选择。",
                             "notify_custom_target": "Home Assistant 之外的通知对象，例如电子邮件地址或电话号码。",
                             "notify_deliveries": "将通知限制为这些 Supernotify 投递方式。留空则由 Supernotify 选择。",
-                            "notify_priority_scheduled": "由时段传感器、日历、日出或日落引起的变更所用的 Supernotify 优先级。",
+                            "notify_priority_scheduled": "由时段传感器、计划表、日历、日出或日落引起的变更所用的 Supernotify 优先级。",
                             "notify_priority_occupancy": "由人员到家或离家引起的变更所用的 Supernotify 优先级。",
                             "notify_priority_manual": "在警报面板上，或通过按钮、移动端操作或语音进行的变更所用的 Supernotify 优先级。",
                             "notify_data": "传递给通知操作的额外数据，例如移动应用通知的操作或频道。此处设置的任何值都会被 YAML 通知配置文件中匹配的键覆盖。",
@@ -205,8 +205,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "高级 - 时段",
-                        "description": "用于其他报警状态的时段传感器，与就寝时间传感器一样，在开启期间设置各自的状态。传感器关闭时，将应用“高级 - 日历”中的日历事件结束设置。",
+                        "name": "高级 - 时段或计划表",
+                        "description": "用于其他报警状态的时段传感器或计划表，与就寝时间传感器一样，在开启期间设置各自的状态。传感器关闭时，将应用“高级 - 日历”中的日历事件结束设置。",
                         "data": {
                             "time_of_day_disarmed": "撤防",
                             "time_of_day_armed_home": "在家布防",
@@ -232,7 +232,7 @@
                 "description": "[推荐方案]({recipe_url})说明了就寝时间传感器、日历和人员如何配合使用。",
                 "data": {
                     "alarm_panel": "要管理的警报控制面板",
-                    "time_of_day_armed_night": "就寝时间 - 时段传感器",
+                    "time_of_day_armed_night": "就寝时间 - 时段传感器或计划表",
                     "calendar_entities": "占用 - 日历",
                     "person_entities": "在家状态 - 用于基于在家状态布防的人员",
                     "panel_code": "报警面板密码",
@@ -240,7 +240,7 @@
                     "frigate_enabled": "Frigate - 随警报状态切换配置文件"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "每天就寝时间开启的时段传感器。开启期间,警报保持在夜间布防。",
+                    "time_of_day_armed_night": "每天就寝时间开启的时段传感器；如果就寝时间因日期而异（例如周末），则使用计划表。开启期间,警报保持在夜间布防。",
                     "calendar_entities": "度假布防状态需要日历;当在家状态不可用或不足以可靠判断是否有人时,也需要日历。日历还可以设置任何布防状态,因此可以覆盖其他基于日出日落、就寝时间或在家状态的控制。",
                     "person_entities": "这些人员是否全部在家,决定离家布防、在家布防和撤防状态。",
                     "panel_code": "如果面板需要密码，Auto Arm 在布防或撤防时提供给报警面板操作的密码。密码加密存储，且不会再次显示。留空则保留已存储的密码。",
@@ -300,7 +300,7 @@
                             "notify_target": "要通知的人或对象，与任何 Supernotify 通知相同。留空则由 Supernotify 选择。",
                             "notify_custom_target": "Home Assistant 之外的通知对象，例如电子邮件地址或电话号码。",
                             "notify_deliveries": "将通知限制为这些 Supernotify 投递方式。留空则由 Supernotify 选择。",
-                            "notify_priority_scheduled": "由时段传感器、日历、日出或日落引起的变更所用的 Supernotify 优先级。",
+                            "notify_priority_scheduled": "由时段传感器、计划表、日历、日出或日落引起的变更所用的 Supernotify 优先级。",
                             "notify_priority_occupancy": "由人员到家或离家引起的变更所用的 Supernotify 优先级。",
                             "notify_priority_manual": "在警报面板上，或通过按钮、移动端操作或语音进行的变更所用的 Supernotify 优先级。",
                             "notify_data": "传递给通知操作的额外数据，例如移动应用通知的操作或频道。此处设置的任何值都会被 YAML 通知配置文件中匹配的键覆盖。",
@@ -405,8 +405,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "高级 - 时段",
-                        "description": "用于其他报警状态的时段传感器，与就寝时间传感器一样，在开启期间设置各自的状态。传感器关闭时，将应用“高级 - 日历”中的日历事件结束设置。",
+                        "name": "高级 - 时段或计划表",
+                        "description": "用于其他报警状态的时段传感器或计划表，与就寝时间传感器一样，在开启期间设置各自的状态。传感器关闭时，将应用“高级 - 日历”中的日历事件结束设置。",
                         "data": {
                             "time_of_day_disarmed": "撤防",
                             "time_of_day_armed_home": "在家布防",
@@ -521,6 +521,10 @@
         "panel_code_required": {
             "title": "报警面板需要密码",
             "description": "报警面板 {panel} 要求提供密码，而 Auto Arm 没有可提供的密码，因此布防或撤防可能失败。请在 Auto Arm 选项的高级部分设置 **报警面板密码**，或在报警面板实体自身的设置中设置默认密码，或在面板的集成中关闭密码要求。"
+        },
+        "bedtime_schedule_gap": {
+            "title": "就寝计划表可能会漏掉某些夜晚",
+            "description": "就寝计划表 {schedules} 有超过 24 小时没有就寝时间，因此某些夜晚可能没有就寝时间。在这些夜晚，警报会保持在傍晚到就寝之间的有人状态，而不会转为夜间布防。请在计划表中补上缺少的日期，或使用每天都会开启的时段传感器。如果这是有意为之（例如轮班工作），请忽略此警告。"
         }
     }
 }

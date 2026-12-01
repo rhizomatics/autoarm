@@ -15,13 +15,13 @@
                 "description": "Zgodnie z [zalecanym przepisem]({recipe_url}), z czujnikiem pory snu, kalendarzem na urlopy i uzbrajaniem, gdy wszyscy są poza domem. Wymagany jest tylko panel alarmowy, resztę można dodać później.",
                 "data": {
                     "alarm_panel": "Panel kontroli alarmu do zarządzania",
-                    "time_of_day_armed_night": "Pora snu - Czujnik pory dnia",
+                    "time_of_day_armed_night": "Pora snu - Czujnik pory dnia lub harmonogram",
                     "calendar_entities": "Zajętość - Kalendarze",
                     "person_entities": "Obecność - Osoby do uzbrajania na podstawie obecności",
                     "frigate_enabled": "Frigate - Przełączanie profili ze stanem alarmu"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Czujnik pory dnia, który jest włączony codziennie w porze snu. Gdy jest włączony, alarm pozostaje w stanie Uzbrojony na noc. Nie masz jeszcze czujnika pory snu? [Utwórz go]({bedtime_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → **Pora dnia**. Podaj nazwę i ustaw godzinę początku/końca swojej zwykłej pory snu.",
+                    "time_of_day_armed_night": "Czujnik pory dnia, który jest włączony codziennie w porze snu, lub harmonogram, jeśli pora snu zależy od dnia, na przykład w weekendy. Gdy jest włączony, alarm pozostaje w stanie Uzbrojony na noc. Nie masz jeszcze czujnika pory snu? [Utwórz go]({bedtime_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → **Pora dnia**. Podaj nazwę i ustaw godzinę początku/końca swojej zwykłej pory snu.",
                     "alarm_panel": "Nie masz jeszcze panelu alarmowego? [Utwórz wirtualny]({alarm_panel_help_url}), albo w Home Assistant przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → Szablon → **Panel kontroli alarmu**. Podaj nazwę i zatwierdź; wszystkie inne pola są opcjonalne.",
                     "calendar_entities": "Kalendarze są potrzebne dla stanu Uzbrojony na urlop, albo gdy obecność jest niedostępna lub zawodna przy ustalaniu zajętości. Kalendarze mogą też ustawić dowolny stan uzbrojenia, więc mogą nadpisać inne sterowanie według słońca, pory snu lub zajętości. Nie masz jeszcze kalendarza? [Utwórz lokalny kalendarz]({calendar_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → **+ Dodaj integrację** → **Kalendarz lokalny**. Podaj nazwę i pozostaw zaznaczone 'Utwórz pusty kalendarz'.",
                     "person_entities": "To, czy wszystkie te osoby są w domu, czy nie, decyduje o stanach Uzbrojony poza domem, Uzbrojony w domu i Rozbrojony. Kogoś brakuje? [Dodaj nową osobę]({person_help_url}), albo przejdź do Ustawienia → Osoby → **+ Dodaj osobę**. Podaj jej imię; powiązanie z kontem użytkownika jest opcjonalne.",
@@ -32,14 +32,14 @@
                 "title": "Skonfiguruj Auto Arm — Zaawansowane",
                 "data": {
                     "alarm_panel": "Panel kontroli alarmu do zarządzania",
-                    "time_of_day_armed_night": "Pora snu - Czujnik pory dnia",
+                    "time_of_day_armed_night": "Pora snu - Czujnik pory dnia lub harmonogram",
                     "calendar_entities": "Zajętość - Kalendarze",
                     "person_entities": "Obecność - Osoby do uzbrajania na podstawie obecności",
                     "panel_code": "Kod panelu alarmowego",
                     "frigate_enabled": "Frigate - Przełączanie profili ze stanem alarmu"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Czujnik pory dnia, który jest włączony codziennie w porze snu. Gdy jest włączony, alarm pozostaje w stanie Uzbrojony na noc. Nie masz jeszcze czujnika pory snu? [Utwórz go]({bedtime_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → **Pora dnia**. Podaj nazwę i ustaw godzinę początku/końca swojej zwykłej pory snu.",
+                    "time_of_day_armed_night": "Czujnik pory dnia, który jest włączony codziennie w porze snu, lub harmonogram, jeśli pora snu zależy od dnia, na przykład w weekendy. Gdy jest włączony, alarm pozostaje w stanie Uzbrojony na noc. Nie masz jeszcze czujnika pory snu? [Utwórz go]({bedtime_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → **Pora dnia**. Podaj nazwę i ustaw godzinę początku/końca swojej zwykłej pory snu.",
                     "alarm_panel": "Nie masz jeszcze panelu alarmowego? [Utwórz wirtualny]({alarm_panel_help_url}), albo w Home Assistant przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → Szablon → **Panel kontroli alarmu**. Podaj nazwę i zatwierdź; wszystkie inne pola są opcjonalne.",
                     "calendar_entities": "Kalendarze są potrzebne dla stanu Uzbrojony na urlop, albo gdy obecność jest niedostępna lub zawodna przy ustalaniu zajętości. Kalendarze mogą też ustawić dowolny stan uzbrojenia, więc mogą nadpisać inne sterowanie według słońca, pory snu lub zajętości. Nie masz jeszcze kalendarza? [Utwórz lokalny kalendarz]({calendar_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → **+ Dodaj integrację** → **Kalendarz lokalny**. Podaj nazwę i pozostaw zaznaczone 'Utwórz pusty kalendarz'.",
                     "person_entities": "To, czy wszystkie te osoby są w domu, czy nie, decyduje o stanach Uzbrojony poza domem, Uzbrojony w domu i Rozbrojony. Kogoś brakuje? [Dodaj nową osobę]({person_help_url}), albo przejdź do Ustawienia → Osoby → **+ Dodaj osobę**. Podaj jej imię; powiązanie z kontem użytkownika jest opcjonalne.",
@@ -100,7 +100,7 @@
                             "notify_target": "Kogo lub co powiadomić, jak w każdym powiadomieniu Supernotify. Pozostaw puste, aby wybrał Supernotify.",
                             "notify_custom_target": "Odbiorcy spoza Home Assistant, na przykład adresy e-mail lub numery telefonów.",
                             "notify_deliveries": "Ogranicz powiadomienia do tych dostaw Supernotify. Pozostaw puste, aby wybrał Supernotify.",
-                            "notify_priority_scheduled": "Priorytet Supernotify dla zmian wywołanych przez czujnik pór dnia, kalendarz, wschód lub zachód słońca.",
+                            "notify_priority_scheduled": "Priorytet Supernotify dla zmian wywołanych przez czujnik pór dnia, harmonogram, kalendarz, wschód lub zachód słońca.",
                             "notify_priority_occupancy": "Priorytet Supernotify dla zmian wywołanych przyjściem lub wyjściem osób.",
                             "notify_priority_manual": "Priorytet Supernotify dla zmian dokonanych na panelu alarmu albo przyciskiem, akcją mobilną lub głosem.",
                             "notify_data": "Dodatkowe dane przekazywane do akcji powiadomienia, takie jak akcje lub kanał dla powiadomienia aplikacji mobilnej. Wszystko ustawione tutaj jest nadpisywane przez pasujący klucz w profilu powiadomień YAML.",
@@ -205,8 +205,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Zaawansowane - Pora dnia",
-                        "description": "Czujniki pory dnia dla pozostałych stanów alarmu, które ustawiają swój stan, gdy są włączone, tak jak czujnik pory snu. Gdy czujnik się wyłącza, obowiązują ustawienia zakończenia wydarzenia kalendarza z sekcji Zaawansowane - Kalendarz.",
+                        "name": "Zaawansowane - Pora dnia lub harmonogram",
+                        "description": "Czujniki pory dnia lub harmonogramy dla pozostałych stanów alarmu, które ustawiają swój stan, gdy są włączone, tak jak czujnik pory snu. Gdy czujnik się wyłącza, obowiązują ustawienia zakończenia wydarzenia kalendarza z sekcji Zaawansowane - Kalendarz.",
                         "data": {
                             "time_of_day_disarmed": "Rozbrojony",
                             "time_of_day_armed_home": "Uzbrojony w domu",
@@ -232,7 +232,7 @@
                 "description": "[Zalecany przepis]({recipe_url}) wyjaśnia, jak współdziałają czujnik pory snu, kalendarz i osoby.",
                 "data": {
                     "alarm_panel": "Panel kontroli alarmu do zarządzania",
-                    "time_of_day_armed_night": "Pora snu - Czujnik pory dnia",
+                    "time_of_day_armed_night": "Pora snu - Czujnik pory dnia lub harmonogram",
                     "calendar_entities": "Zajętość - Kalendarze",
                     "person_entities": "Obecność - Osoby do uzbrajania na podstawie obecności",
                     "panel_code": "Kod panelu alarmowego",
@@ -240,7 +240,7 @@
                     "frigate_enabled": "Frigate - Przełączanie profili ze stanem alarmu"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Czujnik pory dnia, który jest włączony codziennie w porze snu. Gdy jest włączony, alarm pozostaje w stanie Uzbrojony na noc.",
+                    "time_of_day_armed_night": "Czujnik pory dnia, który jest włączony codziennie w porze snu, lub harmonogram, jeśli pora snu zależy od dnia, na przykład w weekendy. Gdy jest włączony, alarm pozostaje w stanie Uzbrojony na noc.",
                     "calendar_entities": "Kalendarze są potrzebne dla stanu Uzbrojony na urlop, albo gdy obecność jest niedostępna lub zawodna przy ustalaniu zajętości. Kalendarze mogą też ustawić dowolny stan uzbrojenia, więc mogą nadpisać inne sterowanie według słońca, pory snu lub zajętości.",
                     "person_entities": "To, czy wszystkie te osoby są w domu, czy nie, decyduje o stanach Uzbrojony poza domem, Uzbrojony w domu i Rozbrojony.",
                     "panel_code": "Kod, który Auto Arm przekazuje akcjom panelu alarmowego podczas uzbrajania lub rozbrajania, jeśli panel go wymaga. Jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie jest wyświetlany. Pozostaw puste, aby zachować już zapisany kod.",
@@ -300,7 +300,7 @@
                             "notify_target": "Kogo lub co powiadomić, jak w każdym powiadomieniu Supernotify. Pozostaw puste, aby wybrał Supernotify.",
                             "notify_custom_target": "Odbiorcy spoza Home Assistant, na przykład adresy e-mail lub numery telefonów.",
                             "notify_deliveries": "Ogranicz powiadomienia do tych dostaw Supernotify. Pozostaw puste, aby wybrał Supernotify.",
-                            "notify_priority_scheduled": "Priorytet Supernotify dla zmian wywołanych przez czujnik pór dnia, kalendarz, wschód lub zachód słońca.",
+                            "notify_priority_scheduled": "Priorytet Supernotify dla zmian wywołanych przez czujnik pór dnia, harmonogram, kalendarz, wschód lub zachód słońca.",
                             "notify_priority_occupancy": "Priorytet Supernotify dla zmian wywołanych przyjściem lub wyjściem osób.",
                             "notify_priority_manual": "Priorytet Supernotify dla zmian dokonanych na panelu alarmu albo przyciskiem, akcją mobilną lub głosem.",
                             "notify_data": "Dodatkowe dane przekazywane do akcji powiadomienia, takie jak akcje lub kanał dla powiadomienia aplikacji mobilnej. Wszystko ustawione tutaj jest nadpisywane przez pasujący klucz w profilu powiadomień YAML.",
@@ -405,8 +405,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Zaawansowane - Pora dnia",
-                        "description": "Czujniki pory dnia dla pozostałych stanów alarmu, które ustawiają swój stan, gdy są włączone, tak jak czujnik pory snu. Gdy czujnik się wyłącza, obowiązują ustawienia zakończenia wydarzenia kalendarza z sekcji Zaawansowane - Kalendarz.",
+                        "name": "Zaawansowane - Pora dnia lub harmonogram",
+                        "description": "Czujniki pory dnia lub harmonogramy dla pozostałych stanów alarmu, które ustawiają swój stan, gdy są włączone, tak jak czujnik pory snu. Gdy czujnik się wyłącza, obowiązują ustawienia zakończenia wydarzenia kalendarza z sekcji Zaawansowane - Kalendarz.",
                         "data": {
                             "time_of_day_disarmed": "Rozbrojony",
                             "time_of_day_armed_home": "Uzbrojony w domu",
@@ -521,6 +521,10 @@
         "panel_code_required": {
             "title": "Panel alarmowy wymaga kodu",
             "description": "Panel alarmowy {panel} prosi o kod, a Auto Arm nie ma żadnego do podania, więc uzbrajanie lub rozbrajanie może się nie powieść. Ustaw **Kod panelu alarmowego** w sekcji Zaawansowane opcji Auto Arm albo kod domyślny w ustawieniach encji panelu alarmowego, albo wyłącz wymaganie kodu w integracji panelu."
+        },
+        "bedtime_schedule_gap": {
+            "title": "Harmonogram pory snu może pomijać noce",
+            "description": "Harmonogram pory snu {schedules} ma ponad 24 godziny bez pory snu, więc mogą być noce bez niej. W te noce alarm pozostaje w stanie obecności między wieczorem a porą snu, zamiast przejść do stanu Uzbrojony na noc. Dodaj brakujące dni do harmonogramu albo użyj czujnika pory dnia, który włącza się codziennie. Jeśli jest to zamierzone, na przykład przy pracy zmianowej, zignoruj to ostrzeżenie."
         }
     }
 }

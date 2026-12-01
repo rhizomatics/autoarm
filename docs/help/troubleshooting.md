@@ -7,6 +7,7 @@ Auto Arm uses the Home Assistant repair system to report configuration problems:
 - **Invalid Transition Condition**: A transition condition template failed validation. Check the condition syntax in your YAML.
 - **YAML core configuration is deprecated**: Core settings have been migrated to the UI config entry. Remove the migrated keys from YAML (see the [Migration Guide](../configuration/migration.md)).
 - **YAML notify configuration is deprecated**: The `notify` section has been replaced by deeper Supernotify integration in the options, and will be removed when Home Assistant 2027.4 is released. Move what is still needed to the **Notifications** section of the options, or to Supernotify scenarios, and remove it from YAML.
+- **Bedtime schedule may miss nights**: A bedtime Schedule goes more than 24 hours without a bedtime. Add the missing days, or ignore the warning if it's as you want it (see [Schedules](../automated_arming.md#schedules)).
 
 ## Reload After YAML Changes
 
