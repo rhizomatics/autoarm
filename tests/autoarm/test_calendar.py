@@ -469,7 +469,7 @@ async def test_calendar_follows_state_change_of_pending_event(
     )
     await simple_tracked_calendar.on_timed_poll(dt_util.now())
 
-    assert tracked.arming_state == AlarmControlPanelState.ARMED_AWAY
+    assert tracked.arming_state == AlarmControlPanelState.ARMED_AWAY  # type: ignore[comparison-overlap]
     assert tracked.track_status == "pending"
     cast("AsyncMock", mock_armer_real_hass.arm).assert_not_called()
 

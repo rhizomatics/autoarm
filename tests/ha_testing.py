@@ -18,7 +18,7 @@ try:
         WebSocketGenerator,
     )
 except ImportError:
-    from pytest_homeassistant_custom_component.common import (  # type: ignore[import-untyped,unused-ignore]  # ty: ignore
+    from pytest_homeassistant_custom_component.common import (  # type: ignore[import-untyped,unused-ignore,attr-defined]  # ty: ignore
         AsyncMock,
         MockConfigEntry,
         MockUser,
