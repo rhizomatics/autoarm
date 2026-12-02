@@ -1423,21 +1423,6 @@ class AlarmArmer:
             return AlarmControlPanelState.PENDING
         return alarm_state
 
-    def current_state(self) -> AlarmStateWithAttributes:
-        state: State | None = self.hass.states.get(self.alarm_panel)
-        source: ChangeSource | None = None
-        alarm_state: AlarmControlPanelState | None = (
-            alarm_state_as_enum(state.state) if state and state.state is not None else None
-        )
-
-        if state and state.attributes and state.attributes.get(ATTR_CHANGED_BY):
-            source = change_source_as_enum(state.attributes[ATTR_CHANGED_BY].split("_", 1)[-1])
-        return AlarmStateWithAttributes(
-            state=alarm_state or AlarmControlPanelState.PENDING,
-            source=source or ChangeSource.UNKNOWN,
-            attributes=state.attributes if state else {},
-        )
-
     def _extract_event(self, event: Event[EventStateChangedData]) -> tuple[str | None, str | None, str | None, dict[str, str]]:
         old = new = None
         new_attributes: dict[str, str] = {}
