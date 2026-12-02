@@ -244,7 +244,9 @@
                     "calendar_entities": "Les calendriers sont nécessaires pour l'état Armé vacances, ou si la présence est indisponible ou peu fiable pour déterminer l'occupation. Les calendriers peuvent aussi définir n'importe quel état armé, et donc remplacer les autres contrôles selon le soleil, le coucher ou l'occupation.",
                     "person_entities": "Le fait que toutes ces personnes soient ou non à la maison détermine les états Armé absence, Armé présence et Désarmé.",
                     "panel_code": "Code qu'Auto Arm fournit aux actions de la centrale d'alarme lors de l'armement ou du désarmement, si la centrale en exige un. Il est stocké chiffré et n'est plus jamais affiché. Laissez vide pour conserver le code déjà enregistré.",
-                    "frigate_enabled": "Changer le [profil Frigate]({frigate_profiles_url}) actif quand l'état de l'alarme change (nécessite Frigate 0.18 ou ultérieur). Chaque état d'alarme utilise le profil du même nom, sans tenir compte de la casse, ou à défaut un profil nommé armed pour tous les états armés. D'autres peuvent être choisis dans Avancé - Frigate."
+                    "frigate_enabled": "Changer le [profil Frigate]({frigate_profiles_url}) actif quand l'état de l'alarme change (nécessite Frigate 0.18 ou ultérieur). Chaque état d'alarme utilise le profil du même nom, sans tenir compte de la casse, ou à défaut un profil nommé armed pour tous les états armés. D'autres peuvent être choisis dans Avancé - Frigate.",
+                    "alarm_panel": "Le panneau de contrôle d'alarme dont Auto Arm définit l'état.",
+                    "panel_code_clear": "Supprime le code enregistré, afin que le code par défaut du panneau d'alarme lui-même soit utilisé, s'il en a un."
                 },
                 "sections": {
                     "assist_options": {
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Recharger",
             "description": "Recharge la configuration d'AutoArm."
+        },
+        "enquire_configuration": {
+            "name": "Consulter la configuration",
+            "description": "Renvoie la configuration d'Auto Arm, pour la vérifier et résoudre les problèmes. Administrateurs uniquement."
+        },
+        "reset_state": {
+            "name": "Réinitialiser l'état",
+            "description": "Recalcule l'état de l'alarme et l'applique, comme un bouton de réinitialisation."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm n'est pas chargé"
+        },
+        "not_set_up": {
+            "message": "Auto Arm n'est pas configuré"
+        },
+        "reload_failed": {
+            "message": "Impossible de recharger la configuration YAML d'Auto Arm : {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Impossible de rassembler la configuration d'Auto Arm : {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm n'a pas pu démarrer et va réessayer : {error}"
         }
     },
     "issues": {

@@ -27,7 +27,7 @@
     "integration_type": "hub",
     "iot_class": "calculated",
     "issue_tracker": "https://github.com/rhizomatics/autoarm/issues",
-    "quality_scale": "silver",
+    "quality_scale": "platinum",
     "requirements": [],
     "version": "2.3.0"
 }

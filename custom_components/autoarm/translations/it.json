@@ -244,7 +244,9 @@
                     "calendar_entities": "I calendari servono per lo stato Inserito vacanza, o se la presenza non è disponibile o è inaffidabile per determinare l'occupazione. I calendari possono anche impostare qualsiasi stato inserito, quindi possono sovrascrivere gli altri controlli basati su sole, ora di dormire o occupazione.",
                     "person_entities": "Il fatto che tutte queste persone siano o meno in casa determina gli stati Inserito fuori casa, Inserito in casa e Disinserito.",
                     "panel_code": "Codice che Auto Arm fornisce alle azioni della centrale d'allarme durante l'inserimento o il disinserimento, se la centrale lo richiede. Viene salvato cifrato e non viene più mostrato. Lascia vuoto per mantenere il codice già salvato.",
-                    "frigate_enabled": "Cambia il [profilo Frigate]({frigate_profiles_url}) attivo quando cambia lo stato dell'allarme (richiede Frigate 0.18 o successivo). Ogni stato dell'allarme usa il profilo con lo stesso nome, senza distinguere maiuscole e minuscole, oppure un profilo chiamato armed per tutti gli stati inseriti. Altri si possono scegliere in Avanzate - Frigate."
+                    "frigate_enabled": "Cambia il [profilo Frigate]({frigate_profiles_url}) attivo quando cambia lo stato dell'allarme (richiede Frigate 0.18 o successivo). Ogni stato dell'allarme usa il profilo con lo stesso nome, senza distinguere maiuscole e minuscole, oppure un profilo chiamato armed per tutti gli stati inseriti. Altri si possono scegliere in Avanzate - Frigate.",
+                    "alarm_panel": "Il pannello di controllo dell'allarme di cui Auto Arm imposta lo stato.",
+                    "panel_code_clear": "Rimuove il codice memorizzato, così viene usato il codice predefinito del pannello d'allarme, se ne ha uno."
                 },
                 "sections": {
                     "assist_options": {
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Ricarica",
             "description": "Ricarica la configurazione di AutoArm."
+        },
+        "enquire_configuration": {
+            "name": "Consulta configurazione",
+            "description": "Restituisce la configurazione di Auto Arm, per verificarla e risolvere i problemi. Solo amministratori."
+        },
+        "reset_state": {
+            "name": "Reimposta stato",
+            "description": "Ricalcola lo stato dell'allarme e lo imposta, come fa un pulsante di reimpostazione."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm non è caricato"
+        },
+        "not_set_up": {
+            "message": "Auto Arm non è configurato"
+        },
+        "reload_failed": {
+            "message": "Impossibile ricaricare la configurazione YAML di Auto Arm: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Impossibile raccogliere la configurazione di Auto Arm: {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm non è riuscito ad avviarsi e riproverà: {error}"
         }
     },
     "issues": {

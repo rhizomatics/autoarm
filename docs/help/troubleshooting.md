@@ -7,7 +7,7 @@ Auto Arm uses the Home Assistant repair system to report configuration problems:
 - **Invalid Transition Condition**: A transition condition template failed validation. Check the condition syntax in your YAML.
 - **YAML core configuration is deprecated**: Core settings have been migrated to the UI config entry. Remove the migrated keys from YAML (see the [Migration Guide](../configuration/migration.md)).
 - **YAML notify configuration is deprecated**: The `notify` section has been replaced by deeper Supernotify integration in the options, and will be removed when Home Assistant 2027.4 is released. Move what is still needed to the **Notifications** section of the options, or to Supernotify scenarios, and remove it from YAML.
-- **Bedtime schedule may miss nights**: A bedtime Schedule goes more than 24 hours without a bedtime. Add the missing days, or ignore the warning if it's as you want it (see [Schedules](../automated_arming.md#schedules)).
+- **Bedtime schedule may miss nights**: A bedtime Schedule goes more than 24 hours without a bedtime. Add the missing days, or ignore the warning if it's as you want it (see [Schedules](../usage/controls/day_and_night.md#schedules)).
 
 ## Reload After YAML Changes
 
@@ -33,8 +33,7 @@ All Auto Arm log messages use the `AUTOARM` prefix for easy filtering.
 - Have a look at the [What's New](https://autoarm.rhizomatics.org.uk/changelog/), including any breaking changes, and any of the known [Issues](https://github.com/rhizomatics/autoarm/issues) or [Support Discussions](https://github.com/rhizomatics/autoarm/discussions).
 - Use the [Tools](https://www.home-assistant.io/docs/tools/dev-tools/) to call the action directly, listen to events, or view states
   - Since Auto Arm manages Home Assistant contexts, you can see the entire history of a why an alarm state changed, what the original trigger was, and also downstream things notifications, all laid out in the state history
-  - Supernotify also has some of additional actions to `enquire_configuration`,`reload` configuration and `reset_state`, and offers lots of diagnostic entities
-  - `enquire_configuration` and `reload` can only be called by an administrator, as the configuration includes notification targets such as phone numbers
+  - Auto Arm's [actions](../usage/controls/actions.md) can be called there, `enquire_configuration` to see the configuration in use, `reload` after a YAML change, and `reset_state` to work the alarm state out again
 
 
 ## Advanced Agent Usage

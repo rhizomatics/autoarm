@@ -244,7 +244,9 @@
                     "calendar_entities": "Kalender werden für den Zustand 'Scharf Urlaub' benötigt, oder wenn die Anwesenheit nicht verfügbar oder unzuverlässig ist, um die Belegung zu ermitteln. Kalender können auch jeden scharfen Zustand setzen und so andere Steuerungen nach Tageslicht, Schlafenszeit oder Belegung überschreiben.",
                     "person_entities": "Ob alle diese Personen zu Hause sind oder nicht, bestimmt die Zustände 'Scharf abwesend', 'Scharf zu Hause' und 'Unscharf'.",
                     "panel_code": "Code, den Auto Arm den Aktionen der Alarmzentrale beim Scharf- oder Unscharfschalten übergibt, falls die Zentrale einen verlangt. Er wird verschlüsselt gespeichert und nie wieder angezeigt. Leer lassen, um den bereits gespeicherten Code zu behalten.",
-                    "frigate_enabled": "Das aktive [Frigate-Profil]({frigate_profiles_url}) wechseln, wenn sich der Alarmzustand ändert (erfordert Frigate 0.18 oder neuer). Jeder Alarmzustand nutzt das gleichnamige Profil, ohne Beachtung der Groß-/Kleinschreibung, oder sonst für alle Scharf-Zustände ein Profil namens armed. Andere können unter Erweitert - Frigate gewählt werden."
+                    "frigate_enabled": "Das aktive [Frigate-Profil]({frigate_profiles_url}) wechseln, wenn sich der Alarmzustand ändert (erfordert Frigate 0.18 oder neuer). Jeder Alarmzustand nutzt das gleichnamige Profil, ohne Beachtung der Groß-/Kleinschreibung, oder sonst für alle Scharf-Zustände ein Profil namens armed. Andere können unter Erweitert - Frigate gewählt werden.",
+                    "alarm_panel": "Die Alarmzentrale, deren Zustand Auto Arm setzt.",
+                    "panel_code_clear": "Entfernt den gespeicherten Code, sodass der eigene Standardcode der Alarmzentrale verwendet wird, falls vorhanden."
                 },
                 "sections": {
                     "assist_options": {
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Neu laden",
             "description": "Lädt die AutoArm-Konfiguration neu."
+        },
+        "enquire_configuration": {
+            "name": "Konfiguration abfragen",
+            "description": "Gibt die Konfiguration von Auto Arm zur Prüfung und Fehlersuche zurück. Nur für Administratoren."
+        },
+        "reset_state": {
+            "name": "Zustand zurücksetzen",
+            "description": "Ermittelt den Alarmzustand neu und setzt ihn, wie eine Zurücksetzen-Taste."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm ist nicht geladen"
+        },
+        "not_set_up": {
+            "message": "Auto Arm ist nicht eingerichtet"
+        },
+        "reload_failed": {
+            "message": "Die YAML-Konfiguration von Auto Arm konnte nicht neu geladen werden: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Die Konfiguration von Auto Arm konnte nicht zusammengestellt werden: {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm konnte nicht starten und versucht es erneut: {error}"
         }
     },
     "issues": {

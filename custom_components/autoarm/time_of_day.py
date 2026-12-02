@@ -1,7 +1,7 @@
 import datetime as dt
 import logging
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
 from homeassistant.const import ATTR_ENTITY_ID, STATE_ON
@@ -12,6 +12,9 @@ from homeassistant.util import dt as dt_util
 
 from .const import NO_CAL_EVENT_MODE_AUTO, NO_CAL_EVENT_MODE_AUTO_OCCUPANCY, NO_CAL_EVENT_MODE_AUTO_SUN, ChangeSource
 from .helpers import alarm_state_as_enum, child_context
+
+if TYPE_CHECKING:
+    from .autoarming import AlarmArmer
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -47,13 +50,13 @@ class TrackedTimeOfDay:
         self,
         entity_id: str,
         arming_state: AlarmControlPanelState,
-        armer: AlarmArmer,  # type: ignore # ruff:ignore[undefined-name]
+        armer: AlarmArmer,
         hass: HomeAssistant,
     ) -> None:
         self.entity_id: str = entity_id
         self.name: str = entity_id
         self.arming_state: AlarmControlPanelState = arming_state
-        self.armer: AlarmArmer = armer  # type: ignore # ruff:ignore[undefined-name]
+        self.armer: AlarmArmer = armer
         self.hass: HomeAssistant = hass
         self.active: bool = False
         self.ended_at: dt.datetime | None = None
@@ -84,9 +87,8 @@ class TrackedTimeOfDay:
         except HomeAssistantError as e:
             _LOGGER.debug("AUTOARM Unable to read schedule %s: %s", self.entity_id, e)
             return None
-        schedule: Any = (response or {}).get(self.entity_id)
-        if schedule is None:
-            return None
+        # a schedule that isn't there raises rather than being left out of the response
+        schedule: Any = cast("dict[str, Any]", response)[self.entity_id]
         return [
             (_since_week_start(day, period["from"]), _since_week_start(day, period["to"]))
             for day, name in enumerate(WEEKDAYS)

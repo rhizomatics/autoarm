@@ -244,7 +244,9 @@
                     "calendar_entities": "カレンダーは休暇警戒の状態に必要です。また、在宅情報が利用できない、または在室の判断に信頼できない場合にも必要です。カレンダーは任意の警戒状態を設定できるため、昼夜、就寝時間、在室による他の制御をオーバーライドできます。",
                     "person_entities": "これらの人物が全員在宅かどうかによって、外出警戒、在宅警戒、解除の状態が決まります。",
                     "panel_code": "パネルがコードを必要とする場合に、警戒・解除時に Auto Arm がアラームパネルのアクションへ渡すコードです。暗号化して保存され、再表示されることはありません。保存済みのコードをそのまま使う場合は空欄にしてください。",
-                    "frigate_enabled": "アラーム状態が変わったときに、アクティブな [Frigate プロファイル]({frigate_profiles_url}) を切り替えます（Frigate 0.18 以降が必要）。各アラーム状態は大文字と小文字を区別せず同じ名前のプロファイルを使い、なければすべての警戒状態に armed という名前のプロファイルを使います。その他は 詳細設定 - Frigate で選択できます。"
+                    "frigate_enabled": "アラーム状態が変わったときに、アクティブな [Frigate プロファイル]({frigate_profiles_url}) を切り替えます（Frigate 0.18 以降が必要）。各アラーム状態は大文字と小文字を区別せず同じ名前のプロファイルを使い、なければすべての警戒状態に armed という名前のプロファイルを使います。その他は 詳細設定 - Frigate で選択できます。",
+                    "alarm_panel": "Auto Arm が状態を設定するアラームコントロールパネルです。",
+                    "panel_code_clear": "保存されたコードを削除し、アラームパネル自体の既定のコードがあればそれを使用します。"
                 },
                 "sections": {
                     "assist_options": {
@@ -477,6 +479,14 @@
         "reload": {
             "name": "リロード",
             "description": "Auto Arm の設定を再読み込みします。"
+        },
+        "enquire_configuration": {
+            "name": "設定を照会",
+            "description": "確認やトラブルシューティングのために Auto Arm の設定を返します。管理者のみ。"
+        },
+        "reset_state": {
+            "name": "状態をリセット",
+            "description": "リセットボタンと同じように、アラームの状態を判定し直して設定します。"
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm が読み込まれていません"
+        },
+        "not_set_up": {
+            "message": "Auto Arm はセットアップされていません"
+        },
+        "reload_failed": {
+            "message": "Auto Arm の YAML 設定を再読み込みできませんでした: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Auto Arm の設定をまとめられませんでした: {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm を開始できませんでした。再試行します: {error}"
         }
     },
     "issues": {

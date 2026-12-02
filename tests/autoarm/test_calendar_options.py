@@ -175,26 +175,32 @@ async def test_options_flow_rejects_invalid_pattern(
 async def test_advanced_setup_rejects_invalid_pattern(hass: HomeAssistant, mock_notify: Any) -> None:
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "advanced_setup"})
-
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"],
-        {
-            CONF_ALARM_PANEL: PANEL,
-            "presence_options": {},
-            "sun_options": {},
-            "button_options": {},
-            "assist_options": {},
-            "notify_options": {"notify_action": "notify.supernotify"},
-            "time_of_day_options": {},
-            "advanced_options": {},
-            "calendar_options": {
-                "calendar_match_rules": [{"calendar": "calendar.family", "state": "armed_away", "patterns": ["[a-"]}]
-            },
+    user_input: dict[str, Any] = {
+        CONF_ALARM_PANEL: PANEL,
+        "presence_options": {},
+        "sun_options": {},
+        "button_options": {},
+        "assist_options": {},
+        "notify_options": {"notify_action": "notify.supernotify"},
+        "time_of_day_options": {},
+        "advanced_options": {},
+        "calendar_options": {
+            "calendar_match_rules": [{"calendar": "calendar.family", "state": "armed_away", "patterns": ["[a-"]}]
         },
-    )
+    }
+
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], user_input)
 
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "invalid_pattern"}
+
+    # and once put right, set up
+    user_input["calendar_options"]["calendar_match_rules"][0]["patterns"] = ["[a-z]"]
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], user_input)
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == DOMAIN
+    assert result["options"][CONF_CALENDAR_MATCH_RULES][0]["patterns"] == ["[a-z]"]
 
 
 async def test_calendar_confirmations_switched_off(hass: HomeAssistant, mock_notify: Any) -> None:

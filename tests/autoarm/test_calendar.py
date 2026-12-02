@@ -65,7 +65,7 @@ async def test_calendar_finds_alarm_states(simple_tracked_calendar: TrackedCalen
     await simple_tracked_calendar.on_timed_poll(dt_util.now())
     assert simple_tracked_calendar.has_active_event()
     tracked_event: TrackedCalendarEvent = next(i for i in simple_tracked_calendar.tracked_events.values())
-    simple_tracked_calendar.armer.arm.assert_called_once_with(
+    cast("AsyncMock", simple_tracked_calendar.armer.arm).assert_called_once_with(
         arming_state=AlarmControlPanelState.ARMED_AWAY,
         source=ChangeSource.CALENDAR,
         change_context={

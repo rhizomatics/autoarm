@@ -50,4 +50,4 @@ Define any of these as [Supernotify Scenarios](https://supernotify.rhizomatics.o
 
 ### YAML Notification Configuration
 
-This is a left-over from when everything was in YAML, and is now deprecated. The details are in the [advanced configuration](./advanced_config.md#advanced-notifications).
+This is a left-over from when everything was in YAML, and is now deprecated. The details are in the [advanced configuration](./advanced/advanced_config.md#yaml-notifications).

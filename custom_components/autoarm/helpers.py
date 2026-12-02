@@ -1,7 +1,7 @@
 import datetime as dt
 import logging
 import re
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, override
 
 import homeassistant.util.dt as dt_util
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
@@ -124,6 +124,7 @@ class AppHealthTracker:
 
 
 class ExtendedExtendedJSONEncoder(ExtendedJSONEncoder):
+    @override
     def default(self, o: Any) -> Any:
         if isinstance(o, dt.time):
             return o.isoformat()

@@ -295,7 +295,9 @@ async def async_setup(
         try:
             fresh_config = await async_integration_yaml_config(hass, DOMAIN)
         except HomeAssistantError as err:
-            raise HomeAssistantError(f"Failed to reload YAML configuration: {err}") from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="reload_failed", translation_placeholders={"error": str(err)}
+            ) from err
         if fresh_config is not None and DOMAIN in fresh_config:
             hass.data[YAML_DATA_KEY] = fresh_config[DOMAIN]
         else:
@@ -315,7 +317,7 @@ async def async_setup(
     def supplemental_action_enquire_configuration(_call: ServiceCall) -> ConfigType:
         entries = hass.config_entries.async_entries(DOMAIN)
         if not entries:
-            raise HomeAssistantError("No config entry found for AutoArm")
+            raise ServiceValidationError(translation_domain=DOMAIN, translation_key="not_set_up")
         entry = entries[0]
         stashed_yaml = hass.data.get(YAML_DATA_KEY, {})
         data: ConfigType = {
@@ -352,7 +354,11 @@ async def async_setup(
             jsonized: str = json.dumps(obj=data, cls=ExtendedExtendedJSONEncoder)
             return cast("dict[str,Any]", json.loads(jsonized))
         except Exception as err:
-            raise HomeAssistantError(f"Failed to serialize configuration: {err}") from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="configuration_unavailable",
+                translation_placeholders={"error": str(err)},
+            ) from err
 
     # admin only, as the configuration has notification targets, such as phone numbers and email addresses
     async_register_admin_service(
@@ -396,14 +402,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: AutoArmConfigEntry) -> b
             panel_code = await async_decrypt(hass, stored_code)
         armer = _build_armer_from_entry(hass, entry, yaml_config, panel_code)
     except Exception as err:
-        raise ConfigEntryNotReady(f"Failed to initialize Auto Arm: {err}") from err
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN, translation_key="setup_failed", translation_placeholders={"error": str(err)}
+        ) from err
     entry.runtime_data = armer
     try:
         await armer.initialize()
     except Exception as err:
         # remove listeners set up before the failure, so the retry doesn't leave duplicates behind
         armer.shutdown()
-        raise ConfigEntryNotReady(f"Failed to initialize Auto Arm: {err}") from err
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN, translation_key="setup_failed", translation_placeholders={"error": str(err)}
+        ) from err
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     if remove_sentences := await async_register_sentences(
         hass,
@@ -416,7 +426,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: AutoArmConfigEntry) -> b
     return True
 
 
-async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+async def async_migrate_entry(hass: HomeAssistant, entry: AutoArmConfigEntry) -> bool:
     """Migrate options from older config entry versions."""
     if entry.version > 1:
         return False
@@ -437,13 +447,13 @@ async def async_unload_entry(hass: HomeAssistant, entry: AutoArmConfigEntry) -> 
     return unload_ok
 
 
-async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
+async def _async_update_listener(hass: HomeAssistant, entry: AutoArmConfigEntry) -> None:
     """Handle options update by reloading the entry."""
     await hass.config_entries.async_reload(entry.entry_id)
 
 
 def _build_armer_from_entry(
-    hass: HomeAssistant, entry: ConfigEntry, yaml_config: ConfigType, panel_code: str | None = None
+    hass: HomeAssistant, entry: AutoArmConfigEntry, yaml_config: ConfigType, panel_code: str | None = None
 ) -> AlarmArmer:
     """Build an AlarmArmer instance from ConfigEntry data/options merged with YAML."""
     migrate(hass)
@@ -584,7 +594,7 @@ def _buttons_from_options(options: Mapping[str, Any]) -> dict[str, ConfigType]:
     return buttons
 
 
-def _migrate_yaml_buttons(hass: HomeAssistant, entry: ConfigEntry, yaml_config: ConfigType) -> None:
+def _migrate_yaml_buttons(hass: HomeAssistant, entry: AutoArmConfigEntry, yaml_config: ConfigType) -> None:
     """Copy buttons from YAML into the options, the first time round, where they can then be changed"""
     yaml_buttons: dict[str, ConfigType] = yaml_config.get(CONF_BUTTONS) or {}
     if not yaml_buttons or any(button_option(use) in entry.options for use in BUTTON_USES):
@@ -598,7 +608,7 @@ def _migrate_yaml_buttons(hass: HomeAssistant, entry: ConfigEntry, yaml_config: 
     hass.config_entries.async_update_entry(entry, options=options)
 
 
-def _migrate_yaml_delays_and_rate_limit(hass: HomeAssistant, entry: ConfigEntry, yaml_config: ConfigType) -> None:
+def _migrate_yaml_delays_and_rate_limit(hass: HomeAssistant, entry: AutoArmConfigEntry, yaml_config: ConfigType) -> None:
     """Copy the occupancy delays and rate limit from YAML into the options, the first time round"""
     yaml_delays: dict[str, dt.timedelta] = (yaml_config.get(CONF_OCCUPANCY) or {}).get(CONF_DELAY_TIME) or {}
     yaml_rate_limit: ConfigType = yaml_config.get(CONF_RATE_LIMIT) or {}
@@ -617,7 +627,7 @@ def _migrate_yaml_delays_and_rate_limit(hass: HomeAssistant, entry: ConfigEntry,
         hass.config_entries.async_update_entry(entry, options={**entry.options, **migrated})
 
 
-def _migrate_yaml_calendar_control(hass: HomeAssistant, entry: ConfigEntry, yaml_config: ConfigType) -> None:
+def _migrate_yaml_calendar_control(hass: HomeAssistant, entry: AutoArmConfigEntry, yaml_config: ConfigType) -> None:
     """Copy the calendar match rules, poll interval and notify grace period from YAML into the options, the first time round"""
     yaml_calendar_control: ConfigType = yaml_config.get(CONF_CALENDAR_CONTROL) or {}
     yaml_calendars: list[ConfigType] = yaml_calendar_control.get(CONF_CALENDARS) or []
@@ -1015,8 +1025,8 @@ class AlarmArmer:
 
     def initialize_diurnal(self) -> None:
         # events API expects a function, however underlying HassJob is fine with coroutines
-        self.unsubscribes.append(async_track_sunrise(self.hass, self.on_sunrise, None))  # type: ignore
-        self.unsubscribes.append(async_track_sunset(self.hass, self.on_sunset, None))  # type: ignore
+        self.unsubscribes.append(async_track_sunrise(self.hass, self.on_sunrise, None))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+        self.unsubscribes.append(async_track_sunset(self.hass, self.on_sunset, None))  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
         if self.sunrise_latest:
             self.unsubscribes.append(
                 async_track_time_change(

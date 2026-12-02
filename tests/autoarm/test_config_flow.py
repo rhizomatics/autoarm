@@ -74,6 +74,7 @@ async def test_user_flow_complete(hass: HomeAssistant, mock_notify: Any) -> None
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Auto Arm"
+    assert result["result"].unique_id == DOMAIN
     assert result["data"] == {CONF_ALARM_PANEL: "alarm_control_panel.home"}
     assert result["options"][CONF_BEDTIME_ENTITIES] == ["binary_sensor.bedtime"]
     assert result["options"][CONF_CALENDAR_ENTITIES] == ["calendar.family", "calendar.work"]
@@ -210,6 +211,7 @@ async def test_user_flow_advanced_setup(hass: HomeAssistant, mock_notify: Any) -
         },
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == DOMAIN
     assert result["data"] == {CONF_ALARM_PANEL: "alarm_control_panel.home"}
     assert result["options"][CONF_SENTENCE_ARM] is False
     assert result["options"][CONF_SENTENCE_DISARM] is True

@@ -2,12 +2,13 @@
 
 import datetime as dt
 from collections.abc import AsyncGenerator, Generator
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 from unittest.mock import patch
 
 import homeassistant.util.dt as dt_util
 import pytest
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
+from homeassistant.components.schedule import Schedule
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.entity_component import DATA_INSTANCES
@@ -181,7 +182,7 @@ async def test_warning_cleared_when_next_bedtime_starts(
     await _setup(hass, WORK_NIGHTS)
     assert _gap_issue(hass) is not None
 
-    schedule = hass.data[DATA_INSTANCES]["schedule"].get_entity(BEDTIME)
+    schedule = cast("Schedule", hass.data[DATA_INSTANCES]["schedule"].get_entity(BEDTIME))
     await schedule.async_update_config({"id": "bedtime", "name": "Bedtime", **NO_GAPS})
     await _move_to(hass, freezer, _at(12, 23))
 

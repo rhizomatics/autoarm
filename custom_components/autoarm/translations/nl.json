@@ -244,7 +244,9 @@
                     "calendar_entities": "Agenda's zijn nodig voor de status Ingeschakeld vakantie, of als aanwezigheid niet beschikbaar of onbetrouwbaar is om de bezetting te bepalen. Agenda's kunnen ook elke ingeschakelde status instellen, en zo andere regelingen op basis van zon, bedtijd of bezetting overschrijven.",
                     "person_entities": "Of al deze personen wel of niet thuis zijn bepaalt de statussen Ingeschakeld afwezig, Ingeschakeld thuis en Uitgeschakeld.",
                     "panel_code": "Code die Auto Arm aan de acties van het alarmpaneel geeft bij het in- of uitschakelen, als het paneel er een nodig heeft. De code wordt versleuteld opgeslagen en nooit meer getoond. Laat leeg om de al opgeslagen code te behouden.",
-                    "frigate_enabled": "Wissel het actieve [Frigate-profiel]({frigate_profiles_url}) als de alarmstatus verandert (vereist Frigate 0.18 of later). Elke alarmstatus gebruikt het profiel met dezelfde naam, ongeacht hoofdletters, of anders een profiel met de naam armed voor alle ingeschakelde statussen. Andere kunnen worden gekozen onder Geavanceerd - Frigate."
+                    "frigate_enabled": "Wissel het actieve [Frigate-profiel]({frigate_profiles_url}) als de alarmstatus verandert (vereist Frigate 0.18 of later). Elke alarmstatus gebruikt het profiel met dezelfde naam, ongeacht hoofdletters, of anders een profiel met de naam armed voor alle ingeschakelde statussen. Andere kunnen worden gekozen onder Geavanceerd - Frigate.",
+                    "alarm_panel": "Het alarmbedieningspaneel waarvan Auto Arm de status instelt.",
+                    "panel_code_clear": "Verwijdert de opgeslagen code, zodat de eigen standaardcode van het alarmpaneel wordt gebruikt, als het die heeft."
                 },
                 "sections": {
                     "assist_options": {
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Herladen",
             "description": "Herlaadt de autoarm-configuratie."
+        },
+        "enquire_configuration": {
+            "name": "Configuratie opvragen",
+            "description": "Geeft de configuratie van Auto Arm terug, om te controleren en problemen op te lossen. Alleen voor beheerders."
+        },
+        "reset_state": {
+            "name": "Status herstellen",
+            "description": "Bepaalt de alarmstatus opnieuw en stelt die in, zoals een herstelknop doet."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm is niet geladen"
+        },
+        "not_set_up": {
+            "message": "Auto Arm is niet ingesteld"
+        },
+        "reload_failed": {
+            "message": "De YAML-configuratie van Auto Arm kon niet opnieuw worden geladen: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "De configuratie van Auto Arm kon niet worden samengesteld: {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm kon niet starten en probeert het opnieuw: {error}"
         }
     },
     "issues": {

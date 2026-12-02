@@ -3,7 +3,7 @@
 import datetime as dt
 import re
 from collections.abc import Mapping
-from typing import Any
+from typing import Any, override
 
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_ENABLED, CONF_ENTITY_ID, CONF_SERVICE
@@ -143,7 +143,7 @@ CONF_FRIGATE_ENABLED = "frigate_enabled"
 CONF_FRIGATE_PROFILE_ENTITY = "frigate_profile_entity"
 
 DEFAULT_CALENDAR_OCCUPANCY_OVERRIDE_STATES: list[str] = ["disarmed", "armed_home", "armed_night", "armed_away"]
-RECIPE_URL = "https://autoarm.rhizomatics.org.uk/configuration/examples/recommended_recipe/"
+RECIPE_URL = "https://autoarm.rhizomatics.org.uk/configuration/recommended_recipe/"
 # My Home Assistant deep links into the built-in helpers that can stand in for a missing entity,
 # a stable redirect rather than a hardcoded frontend path: https://www.home-assistant.io/integrations/my/
 ALARM_PANEL_HELP_URL = "https://my.home-assistant.io/redirect/config_flow_start/?domain=template"
@@ -637,6 +637,7 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
     # 2 split no_event_mode into armed and disarmed end modes
     MINOR_VERSION = 2
 
+    @override
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Offer a quick recommended-recipe setup, or the full set of options up front."""
         await self.async_set_unique_id(DOMAIN)
@@ -767,6 +768,7 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
     @staticmethod
+    @override
     def async_get_options_flow(config_entry: ConfigEntry) -> AutoArmOptionsFlow:
         """Get the options flow for this handler."""
         return AutoArmOptionsFlow()

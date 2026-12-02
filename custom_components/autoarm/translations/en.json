@@ -244,7 +244,9 @@
                     "calendar_entities": "Calendars are needed to drive the Armed Vacation state, or if presence is unavailable or unreliable for working out occupancy. Calendars can also set any armed state, so can override other diurnal, bedtime or occupancy controls.",
                     "person_entities": "Whether or not all of these people are home drives the Armed Away, Armed Home and Disarmed states.",
                     "panel_code": "Code for Auto Arm to give the alarm panel's actions when arming or disarming, if the panel needs one. It is stored encrypted and never shown again. Leave blank to keep the code already stored.",
-                    "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate."
+                    "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate.",
+                    "alarm_panel": "The alarm control panel whose state Auto Arm sets.",
+                    "panel_code_clear": "Removes the stored code, so the alarm panel's own default code is used, if it has one."
                 },
                 "sections": {
                     "assist_options": {
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Reload",
             "description": "Reloads autoarm configuration."
+        },
+        "enquire_configuration": {
+            "name": "Enquire configuration",
+            "description": "Returns the Auto Arm configuration, for checking and troubleshooting. Administrators only."
+        },
+        "reset_state": {
+            "name": "Reset state",
+            "description": "Works out the alarm state again and sets it, as a reset button does."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm isn't loaded"
+        },
+        "not_set_up": {
+            "message": "Auto Arm isn't set up"
+        },
+        "reload_failed": {
+            "message": "Couldn't reload the Auto Arm YAML configuration: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Couldn't put together the Auto Arm configuration: {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm couldn't start, and will try again: {error}"
         }
     },
     "issues": {

@@ -244,7 +244,9 @@
                     "calendar_entities": "Kalendarze są potrzebne dla stanu Uzbrojony na urlop, albo gdy obecność jest niedostępna lub zawodna przy ustalaniu zajętości. Kalendarze mogą też ustawić dowolny stan uzbrojenia, więc mogą nadpisać inne sterowanie według słońca, pory snu lub zajętości.",
                     "person_entities": "To, czy wszystkie te osoby są w domu, czy nie, decyduje o stanach Uzbrojony poza domem, Uzbrojony w domu i Rozbrojony.",
                     "panel_code": "Kod, który Auto Arm przekazuje akcjom panelu alarmowego podczas uzbrajania lub rozbrajania, jeśli panel go wymaga. Jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie jest wyświetlany. Pozostaw puste, aby zachować już zapisany kod.",
-                    "frigate_enabled": "Przełączaj aktywny [profil Frigate]({frigate_profiles_url}), gdy zmienia się stan alarmu (wymaga Frigate 0.18 lub nowszego). Każdy stan alarmu używa profilu o tej samej nazwie, bez względu na wielkość liter, a w przeciwnym razie profilu o nazwie armed dla wszystkich stanów uzbrojenia. Inne można wybrać w Zaawansowane - Frigate."
+                    "frigate_enabled": "Przełączaj aktywny [profil Frigate]({frigate_profiles_url}), gdy zmienia się stan alarmu (wymaga Frigate 0.18 lub nowszego). Każdy stan alarmu używa profilu o tej samej nazwie, bez względu na wielkość liter, a w przeciwnym razie profilu o nazwie armed dla wszystkich stanów uzbrojenia. Inne można wybrać w Zaawansowane - Frigate.",
+                    "alarm_panel": "Panel sterowania alarmem, którego stan ustawia Auto Arm.",
+                    "panel_code_clear": "Usuwa zapisany kod, aby użyty był własny domyślny kod panelu alarmowego, jeśli go ma."
                 },
                 "sections": {
                     "assist_options": {
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Przeładuj",
             "description": "Przeładowuje konfigurację autoarm."
+        },
+        "enquire_configuration": {
+            "name": "Sprawdź konfigurację",
+            "description": "Zwraca konfigurację Auto Arm do sprawdzenia i rozwiązywania problemów. Tylko dla administratorów."
+        },
+        "reset_state": {
+            "name": "Zresetuj stan",
+            "description": "Ponownie ustala stan alarmu i go ustawia, tak jak przycisk resetu."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm nie jest załadowany"
+        },
+        "not_set_up": {
+            "message": "Auto Arm nie jest skonfigurowany"
+        },
+        "reload_failed": {
+            "message": "Nie udało się ponownie wczytać konfiguracji YAML Auto Arm: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Nie udało się zebrać konfiguracji Auto Arm: {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm nie mógł się uruchomić i spróbuje ponownie: {error}"
         }
     },
     "issues": {

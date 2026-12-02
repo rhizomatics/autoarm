@@ -142,6 +142,13 @@ override-dependencies = [
 files = ["custom_components/autoarm", "tests", "conftest.py"]
 disallow_any_generics = true
 
+# as Home Assistant's own strict typing, for the integration but not its tests
+[[tool.mypy.overrides]]
+module = ["custom_components.autoarm.*"]
+strict = true
+warn_unreachable = true
+enable_error_code = ["deprecated", "explicit-override", "ignore-without-code", "redundant-self", "truthy-bool", "truthy-iterable"]
+
 [[tool.mypy.overrides]]
 module = ["pytest_homeassistant.*", "pytest_homeassistant_custom_component.*"]
 ignore_missing_imports = true

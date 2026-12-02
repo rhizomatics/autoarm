@@ -244,7 +244,9 @@
                     "calendar_entities": "Os calendários são necessários para o estado Armado férias, ou se a presença estiver indisponível ou não for fiável para determinar a ocupação. Os calendários também podem definir qualquer estado armado, pelo que podem substituir outros controlos por sol, hora de deitar ou ocupação.",
                     "person_entities": "O facto de todas estas pessoas estarem ou não em casa determina os estados Armado ausente, Armado em casa e Desarmado.",
                     "panel_code": "Código que o Auto Arm dá às ações do painel de alarme ao armar ou desarmar, se o painel precisar de um. É guardado encriptado e nunca mais é mostrado. Deixe em branco para manter o código já guardado.",
-                    "frigate_enabled": "Mudar o [perfil do Frigate]({frigate_profiles_url}) ativo quando o estado do alarme muda (requer Frigate 0.18 ou posterior). Cada estado de alarme usa o perfil com o mesmo nome, sem distinguir maiúsculas, ou então um perfil chamado armed para todos os estados armados. Outros podem ser escolhidos em Avançado - Frigate."
+                    "frigate_enabled": "Mudar o [perfil do Frigate]({frigate_profiles_url}) ativo quando o estado do alarme muda (requer Frigate 0.18 ou posterior). Cada estado de alarme usa o perfil com o mesmo nome, sem distinguir maiúsculas, ou então um perfil chamado armed para todos os estados armados. Outros podem ser escolhidos em Avançado - Frigate.",
+                    "alarm_panel": "O painel de controlo do alarme cujo estado o Auto Arm define.",
+                    "panel_code_clear": "Remove o código guardado, para que seja usado o código predefinido do próprio painel de alarme, se tiver um."
                 },
                 "sections": {
                     "assist_options": {
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Recarregar",
             "description": "Recarrega a configuração do autoarm."
+        },
+        "enquire_configuration": {
+            "name": "Consultar configuração",
+            "description": "Devolve a configuração do Auto Arm, para verificação e resolução de problemas. Apenas administradores."
+        },
+        "reset_state": {
+            "name": "Repor estado",
+            "description": "Volta a calcular o estado do alarme e define-o, como faz um botão de reposição."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "O AutoArm não está carregado"
+        },
+        "not_set_up": {
+            "message": "O Auto Arm não está configurado"
+        },
+        "reload_failed": {
+            "message": "Não foi possível recarregar a configuração YAML do Auto Arm: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Não foi possível reunir a configuração do Auto Arm: {error}"
+        },
+        "setup_failed": {
+            "message": "O Auto Arm não conseguiu iniciar e vai tentar novamente: {error}"
         }
     },
     "issues": {

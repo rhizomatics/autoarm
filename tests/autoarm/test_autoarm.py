@@ -485,3 +485,49 @@ async def test_each_person_change_reevaluates(hass: HomeAssistant, day: None) ->
 
         assert reset.call_count == 2
     armer.shutdown()
+
+
+async def test_startup_before_morning_waits_for_sunrise_earliest(hass: HomeAssistant, day: None) -> None:
+    """Starting up after sunrise but before sunrise earliest is still night, with morning to come at that time"""
+    autoarmer = AlarmArmer(hass, TEST_PANEL, sunrise_earliest=(dt_util.now() + dt.timedelta(hours=1)).time())
+    # as if in the early morning, whenever the test is run
+    with (
+        patch.object(autoarmer, "_has_sunrise_occurred_today", return_value=True),
+        patch.object(autoarmer, "schedule_state") as schedule_state,
+    ):
+        await autoarmer.initialize()
+    autoarmer.shutdown()
+
+    schedule_state.assert_called_once()
+    assert schedule_state.call_args.kwargs["source"] == ChangeSource.SUNRISE
+
+
+async def test_latest_times_are_listened_for(hass: HomeAssistant) -> None:
+    autoarmer = AlarmArmer(hass, TEST_PANEL, sunrise_latest=dt.time(8, 15), sunset_latest=dt.time(22, 30))
+    with patch("custom_components.autoarm.autoarming.async_track_time_change", return_value=lambda: None) as track:
+        await autoarmer.initialize()
+    autoarmer.shutdown()
+
+    times = {(call.kwargs.get("hour"), call.kwargs.get("minute")) for call in track.call_args_list}
+    assert {(8, 15), (22, 30)} <= times
+
+
+async def test_calendar_platform_failing(hass: HomeAssistant) -> None:
+    autoarmer = AlarmArmer(hass, TEST_PANEL, calendar_config={"calendars": [{"entity_id": "calendar.family"}]})
+    with patch("custom_components.autoarm.autoarming.entity_platform.async_get_platforms", side_effect=RuntimeError("broken")):
+        await autoarmer.initialize()
+    autoarmer.shutdown()
+
+    assert "calendar" in autoarmer.app_health_tracker.initialization_errors
+    assert autoarmer.calendars == []
+
+
+async def test_failure_while_arming_is_counted(hass: HomeAssistant, autoarmer: AlarmArmer) -> None:
+    hass.states.async_set(TEST_PANEL, "disarmed")
+    failures = autoarmer.app_health_tracker.failures
+
+    with patch.object(autoarmer, "is_bedtime", side_effect=RuntimeError("broken")):
+        assert await autoarmer.arm(AlarmControlPanelState.ARMED_AWAY) is None
+
+    assert autoarmer.app_health_tracker.failures == failures + 1
+    assert not autoarmer.arming_in_progress.is_set()
