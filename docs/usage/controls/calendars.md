@@ -10,4 +10,4 @@ define when and how to arm the control panel. If you don't have one, follow thes
 
 Using a [Remote Calendar](https://www.home-assistant.io/integrations/remote_calendar/), [Google Calendar](https://www.home-assistant.io/integrations/google/) or similar also means that alarm scheduling can be done remotely, even if you have no remote access to Home Assistant.
 
-Multiple calendars, of different types, can be configured, and specific alarm states / match patterns per calendar. 
+Multiple calendars, of different types, can be configured, and specific alarm states / match patterns per calendar.
