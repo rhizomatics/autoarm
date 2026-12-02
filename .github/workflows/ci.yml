@@ -73,9 +73,9 @@ jobs:
       matrix:
         # oldest supported (hacs.json) and the locked newest
         include:
-          - ha-version: "2026.5"
+          - ha-version: "2026.6"
             python-version: "3.14"
-            ha-override: "2026.5.*"
+            ha-override: "2026.6.*"
           - ha-version: "2026.11"
             python-version: "3.14"
 
