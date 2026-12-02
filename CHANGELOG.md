@@ -349,7 +349,7 @@ None of this removes existing functionality, and all of it can be overridden or 
 - Exposed `sensor.autoarm_failures` entity
 - Home Assistant Quality Scale audited and improvements started
 
-# 0.6.6
+# 0.6.6
 ## Features
 - New `reset_service` action available
 - Delay time now available for occupancy checks, separately selectable for ->`home` and ->`not_home`
