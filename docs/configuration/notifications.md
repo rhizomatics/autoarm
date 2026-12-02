@@ -38,7 +38,7 @@ It offers:
     - **Occupancy changes** - people arriving or leaving, `medium` unless changed
     - **Manual changes** - alarm panel, button, mobile action or voice, `medium` unless changed
 
-#### Scenarios
+#### Scenarios
 
 **Scenarios** are automatically sent for each notification, which a name based on the new alarm state and an `autoarm-` prefix, such as `autoarm-armed_away` or `autoarm-disarmed`. For convenience, all armed states all supply a `autoarm-armed` scenario.
 
