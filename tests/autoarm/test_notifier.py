@@ -720,6 +720,14 @@ async def test_notify_names_time_of_day_sensor(hass: HomeAssistant) -> None:
     await hass.async_block_till_done()
     assert messages[1] == "Alarm state changed from Armed Night to Disarmed by Times of the Day sensor"
 
+    await armer.arm(
+        AlarmControlPanelState.ARMED_HOME,
+        source=ChangeSource.TOD,
+        change_context={"summary": "Weekend", "entity_id": "schedule.weekend"},
+    )
+    await hass.async_block_till_done()
+    assert messages[2] == "Alarm state changed from Armed Night to Armed Home by Weekend schedule"
+
 
 async def test_notify_supernotify_action_takes_data_at_top_level(hass: HomeAssistant) -> None:
     """supernotify.notify has no nested data section, and gets the mobile actions by default."""

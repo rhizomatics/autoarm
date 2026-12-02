@@ -15,7 +15,7 @@
                 "description": "Follows the [recommended recipe]({recipe_url}), with a bedtime sensor, a calendar for vacations, and arming away when everyone is out. Only the alarm panel is required, the rest can be added later.",
                 "data": {
                     "alarm_panel": "Alarm Control Panel to manage",
-                    "time_of_day_armed_night": "Bedtime - Times of the Day Sensor",
+                    "time_of_day_armed_night": "Bedtime - Times of the Day Sensor or Schedule",
                     "calendar_entities": "Occupancy - Calendars",
                     "person_entities": "Presence - People for Occupancy Based Arming",
                     "frigate_enabled": "Frigate - Switch Profiles with the Alarm State"
@@ -23,7 +23,7 @@
                 "data_description": {
                     "alarm_panel": "No alarm panel yet? [Create a virtual one]({alarm_panel_help_url}), or in Home Assistant go to Settings → Devices & Services → Helpers → **+ Create Helper** → Template → **Alarm control panel**. Give it a name and submit; every other field is optional.",
                     "calendar_entities": "Calendars are needed to drive the Armed Vacation state, or if presence is unavailable or unreliable for working out occupancy. Calendars can also set any armed state, so can override other diurnal, bedtime or occupancy controls. No calendar yet? [Create a local calendar]({calendar_help_url}), or go to Settings → Devices & Services → **+ Add Integration** → **Local calendar**. Give it a name and leave 'Create empty calendar' selected.",
-                    "time_of_day_armed_night": "A Times of the Day sensor that's on for bedtime every day. The alarm is held at Armed Night while it's on. No bedtime sensor yet? [Create one]({bedtime_help_url}), or go to Settings → Devices & Services → Helpers → **+ Create Helper** → **Time of the Day**. Give it a name and set an After/Before time for your usual bedtime window.",
+                    "time_of_day_armed_night": "A Times of the Day sensor that's on for bedtime every day, or a Schedule if bedtime differs by day, such as at weekends. The alarm is held at Armed Night while it's on. No bedtime sensor yet? [Create one]({bedtime_help_url}), or go to Settings → Devices & Services → Helpers → **+ Create Helper** → **Time of the Day**. Give it a name and set an After/Before time for your usual bedtime window.",
                     "person_entities": "Whether or not all of these people are home drives the Armed Away, Armed Home and Disarmed states. Somebody missing? [Add a new person]({person_help_url}), or go to Settings → People → **+ Add Person**. Give them a name; linking a user account is optional.",
                     "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate."
                 }
@@ -32,7 +32,7 @@
                 "title": "Set Up Auto Arm — Advanced",
                 "data": {
                     "alarm_panel": "Alarm Control Panel to manage",
-                    "time_of_day_armed_night": "Bedtime - Times of the Day Sensor",
+                    "time_of_day_armed_night": "Bedtime - Times of the Day Sensor or Schedule",
                     "calendar_entities": "Occupancy - Calendars",
                     "person_entities": "Presence - People for Occupancy Based Arming",
                     "panel_code": "Alarm panel code",
@@ -41,7 +41,7 @@
                 "data_description": {
                     "alarm_panel": "No alarm panel yet? [Create a virtual one]({alarm_panel_help_url}), or in Home Assistant go to Settings → Devices & Services → Helpers → **+ Create Helper** → Template → **Alarm control panel**. Give it a name and submit; every other field is optional.",
                     "calendar_entities": "Calendars are needed to drive the Armed Vacation state, or if presence is unavailable or unreliable for working out occupancy. Calendars can also set any armed state, so can override other diurnal, bedtime or occupancy controls. No calendar yet? [Create a local calendar]({calendar_help_url}), or go to Settings → Devices & Services → **+ Add Integration** → **Local calendar**. Give it a name and leave 'Create empty calendar' selected.",
-                    "time_of_day_armed_night": "A Times of the Day sensor that's on for bedtime every day. The alarm is held at Armed Night while it's on. No bedtime sensor yet? [Create one]({bedtime_help_url}), or go to Settings → Devices & Services → Helpers → **+ Create Helper** → **Time of the Day**. Give it a name and set an After/Before time for your usual bedtime window.",
+                    "time_of_day_armed_night": "A Times of the Day sensor that's on for bedtime every day, or a Schedule if bedtime differs by day, such as at weekends. The alarm is held at Armed Night while it's on. No bedtime sensor yet? [Create one]({bedtime_help_url}), or go to Settings → Devices & Services → Helpers → **+ Create Helper** → **Time of the Day**. Give it a name and set an After/Before time for your usual bedtime window.",
                     "person_entities": "Whether or not all of these people are home drives the Armed Away, Armed Home and Disarmed states. Somebody missing? [Add a new person]({person_help_url}), or go to Settings → People → **+ Add Person**. Give them a name; linking a user account is optional.",
                     "panel_code": "Code for Auto Arm to give the alarm panel's actions when arming or disarming, if the panel needs one. It is stored encrypted and never shown again. Leave blank to keep the code already stored.",
                     "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate."
@@ -100,7 +100,7 @@
                             "notify_target": "Who or what to notify, as for any Supernotify notification. Leave empty for Supernotify to choose.",
                             "notify_custom_target": "Targets outside of Home Assistant, such as e-mail addresses or phone numbers.",
                             "notify_deliveries": "Limit notifications to these Supernotify deliveries. Leave empty for Supernotify to choose.",
-                            "notify_priority_scheduled": "Supernotify priority for changes made by a Times of the Day sensor, calendar, sunrise or sunset.",
+                            "notify_priority_scheduled": "Supernotify priority for changes made by a Times of the Day sensor, Schedule, calendar, sunrise or sunset.",
                             "notify_priority_occupancy": "Supernotify priority for changes made by people arriving or leaving.",
                             "notify_priority_manual": "Supernotify priority for changes made at the alarm panel, or by a button, mobile action or voice.",
                             "notify_data": "Extra data passed to the notification action, such as actions or a channel for a mobile app notification. Anything set here is overridden by a matching key in a YAML notify profile.",
@@ -131,7 +131,7 @@
                     },
                     "sun_options": {
                         "name": "Advanced - Diurnal",
-                        "description": "Morning and evening are based on sunrise and sunset times with the extra earliest/latest bounds set below. The triggers re-evaluate the alarm state at morning and evening, and are ignored during bedtime. Auto switches a trigger off on any day with a Disarmed, Armed Home or Armed Night calendar event. The earliest and latest times are most useful when no Times of the Day sensor or calendar is used for bedtime.",
+                        "description": "Morning and evening are based on sunrise and sunset times with the extra earliest/latest bounds set below. The triggers re-evaluate the alarm state at morning and evening, and are ignored during bedtime. Auto switches a trigger off on any day with a Disarmed, Armed Home or Armed Night calendar event. The earliest and latest times are most useful when no Times of the Day sensor, Schedule or calendar is used for bedtime.",
                         "data": {
                             "occupancy_default_day": "Occupied state between morning and evening",
                             "occupancy_default_after_bedtime": "Occupied state between bedtime and morning",
@@ -145,7 +145,7 @@
                         },
                         "data_description": {
                             "occupancy_default_after_bedtime": "For when bedtime ends before morning. It has no use without a bedtime sensor.",
-                            "occupancy_default_night": "Set this to Armed Home as a pre-bedtime default if a Times of the Day sensor or calendar sets Armed Night for bedtime, as in the [recommended recipe]({recipe_url}). If nothing sets Armed Night for bedtime that day, neither a bedtime sensor nor a calendar event, it's Armed Night from evening.",
+                            "occupancy_default_night": "Set this to Armed Home as a pre-bedtime default if a Times of the Day sensor, Schedule or calendar sets Armed Night for bedtime, as in the [recommended recipe]({recipe_url}). If nothing sets Armed Night for bedtime that day, neither a bedtime sensor or Schedule nor a calendar event, it's Armed Night from evening.",
                             "sunrise_trigger": "Re-evaluate the alarm state at morning",
                             "sunrise_earliest": "Morning is no earlier than this time, however early the sun rises",
                             "sunrise_latest": "Morning is no later than this time, however late the sun rises",
@@ -205,8 +205,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Advanced - Times of the Day Sensor",
-                        "description": "Times of the Day sensors for the other alarm states, each setting its state while it's on, in the same way as the bedtime sensor. When a sensor turns off, the calendar event end settings under Advanced - Calendar apply.",
+                        "name": "Advanced - Times of the Day Sensor or Schedule",
+                        "description": "Times of the Day sensors or Schedules for the other alarm states, each setting its state while it's on, in the same way as the bedtime sensor. When a sensor turns off, the calendar event end settings under Advanced - Calendar apply.",
                         "data": {
                             "time_of_day_disarmed": "Disarmed",
                             "time_of_day_armed_home": "Armed Home",
@@ -232,7 +232,7 @@
                 "description": "The [recommended recipe]({recipe_url}) explains how the bedtime sensor, calendar and people work together.",
                 "data": {
                     "alarm_panel": "Alarm Control Panel to manage",
-                    "time_of_day_armed_night": "Bedtime - Times of the Day Sensor",
+                    "time_of_day_armed_night": "Bedtime - Times of the Day Sensor or Schedule",
                     "calendar_entities": "Occupancy - Calendars",
                     "person_entities": "Presence - People for Occupancy Based Arming",
                     "panel_code": "Alarm panel code",
@@ -240,11 +240,13 @@
                     "frigate_enabled": "Frigate - Switch Profiles with the Alarm State"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "A Times of the Day sensor that's on for bedtime every day. The alarm is held at Armed Night while it's on.",
+                    "time_of_day_armed_night": "A Times of the Day sensor that's on for bedtime every day, or a Schedule if bedtime differs by day, such as at weekends. The alarm is held at Armed Night while it's on.",
                     "calendar_entities": "Calendars are needed to drive the Armed Vacation state, or if presence is unavailable or unreliable for working out occupancy. Calendars can also set any armed state, so can override other diurnal, bedtime or occupancy controls.",
                     "person_entities": "Whether or not all of these people are home drives the Armed Away, Armed Home and Disarmed states.",
                     "panel_code": "Code for Auto Arm to give the alarm panel's actions when arming or disarming, if the panel needs one. It is stored encrypted and never shown again. Leave blank to keep the code already stored.",
-                    "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate."
+                    "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate.",
+                    "alarm_panel": "The alarm control panel whose state Auto Arm sets.",
+                    "panel_code_clear": "Removes the stored code, so the alarm panel's own default code is used, if it has one."
                 },
                 "sections": {
                     "assist_options": {
@@ -300,7 +302,7 @@
                             "notify_target": "Who or what to notify, as for any Supernotify notification. Leave empty for Supernotify to choose.",
                             "notify_custom_target": "Targets outside of Home Assistant, such as e-mail addresses or phone numbers.",
                             "notify_deliveries": "Limit notifications to these Supernotify deliveries. Leave empty for Supernotify to choose.",
-                            "notify_priority_scheduled": "Supernotify priority for changes made by a Times of the Day sensor, calendar, sunrise or sunset.",
+                            "notify_priority_scheduled": "Supernotify priority for changes made by a Times of the Day sensor, Schedule, calendar, sunrise or sunset.",
                             "notify_priority_occupancy": "Supernotify priority for changes made by people arriving or leaving.",
                             "notify_priority_manual": "Supernotify priority for changes made at the alarm panel, or by a button, mobile action or voice.",
                             "notify_data": "Extra data passed to the notification action, such as actions or a channel for a mobile app notification. Anything set here is overridden by a matching key in a YAML notify profile.",
@@ -331,7 +333,7 @@
                     },
                     "sun_options": {
                         "name": "Advanced - Diurnal",
-                        "description": "Morning and evening are based on sunrise and sunset times with the extra earliest/latest bounds set below. The triggers re-evaluate the alarm state at morning and evening, and are ignored during bedtime. Auto switches a trigger off on any day with a Disarmed, Armed Home or Armed Night calendar event. The earliest and latest times are most useful when no Times of the Day sensor or calendar is used for bedtime.",
+                        "description": "Morning and evening are based on sunrise and sunset times with the extra earliest/latest bounds set below. The triggers re-evaluate the alarm state at morning and evening, and are ignored during bedtime. Auto switches a trigger off on any day with a Disarmed, Armed Home or Armed Night calendar event. The earliest and latest times are most useful when no Times of the Day sensor, Schedule or calendar is used for bedtime.",
                         "data": {
                             "occupancy_default_day": "Occupied state between morning and evening",
                             "occupancy_default_after_bedtime": "Occupied state between bedtime and morning",
@@ -345,7 +347,7 @@
                         },
                         "data_description": {
                             "occupancy_default_after_bedtime": "For when bedtime ends before morning. It has no use without a bedtime sensor.",
-                            "occupancy_default_night": "Set this to Armed Home as a pre-bedtime default if a Times of the Day sensor or calendar sets Armed Night for bedtime, as in the [recommended recipe]({recipe_url}). If nothing sets Armed Night for bedtime that day, neither a bedtime sensor nor a calendar event, it's Armed Night from evening.",
+                            "occupancy_default_night": "Set this to Armed Home as a pre-bedtime default if a Times of the Day sensor, Schedule or calendar sets Armed Night for bedtime, as in the [recommended recipe]({recipe_url}). If nothing sets Armed Night for bedtime that day, neither a bedtime sensor or Schedule nor a calendar event, it's Armed Night from evening.",
                             "sunrise_trigger": "Re-evaluate the alarm state at morning",
                             "sunrise_earliest": "Morning is no earlier than this time, however early the sun rises",
                             "sunrise_latest": "Morning is no later than this time, however late the sun rises",
@@ -405,8 +407,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Advanced - Times of the Day Sensor",
-                        "description": "Times of the Day sensors for the other alarm states, each setting its state while it's on, in the same way as the bedtime sensor. When a sensor turns off, the calendar event end settings under Advanced - Calendar apply.",
+                        "name": "Advanced - Times of the Day Sensor or Schedule",
+                        "description": "Times of the Day sensors or Schedules for the other alarm states, each setting its state while it's on, in the same way as the bedtime sensor. When a sensor turns off, the calendar event end settings under Advanced - Calendar apply.",
                         "data": {
                             "time_of_day_disarmed": "Disarmed",
                             "time_of_day_armed_home": "Armed Home",
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Reload",
             "description": "Reloads autoarm configuration."
+        },
+        "enquire_configuration": {
+            "name": "Enquire configuration",
+            "description": "Returns the Auto Arm configuration, for checking and troubleshooting. Administrators only."
+        },
+        "reset_state": {
+            "name": "Reset state",
+            "description": "Works out the alarm state again and sets it, as a reset button does."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm isn't loaded"
+        },
+        "not_set_up": {
+            "message": "Auto Arm isn't set up"
+        },
+        "reload_failed": {
+            "message": "Couldn't reload the Auto Arm YAML configuration: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Couldn't put together the Auto Arm configuration: {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm couldn't start, and will try again: {error}"
         }
     },
     "issues": {
@@ -521,6 +543,10 @@
         "panel_code_required": {
             "title": "Alarm panel needs a code",
             "description": "The alarm panel {panel} asks for a code, and Auto Arm has none to give it, so arming or disarming may fail. Set **Alarm panel code** in the Advanced section of the Auto Arm options, or a default code in the alarm panel entity's own settings, or switch off the code requirement in the panel's integration."
+        },
+        "bedtime_schedule_gap": {
+            "title": "Bedtime schedule may miss nights",
+            "description": "The bedtime schedule {schedules} goes more than 24 hours without a bedtime, so there may be nights with none. On those nights the alarm stays in its **Occupied state between evening and bedtime**, rather than going to Armed Night. Add the missing days to the schedule, or use a Times of the Day sensor, which is on every day. If this is as intended, such as for shift work, ignore this warning."
         }
     }
 }

@@ -3,7 +3,7 @@
 import datetime as dt
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, override
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -83,9 +83,11 @@ class AutoArmSensor(AutoArmEntity, SensorEntity):
         super().__init__(armer, entry, Platform.SENSOR, description)
 
     @property
-    def native_value(self) -> StateType | dt.datetime:  # type: ignore
+    @override
+    def native_value(self) -> StateType | dt.datetime:  # ty: ignore[incompatible-property-override]
         return self.entity_description.value_fn(self.armer)
 
     @property
-    def extra_state_attributes(self) -> dict[str, Any] | None:  # type: ignore
+    @override
+    def extra_state_attributes(self) -> dict[str, Any] | None:  # ty: ignore[incompatible-property-override]
         return self.entity_description.attributes_fn(self.armer)

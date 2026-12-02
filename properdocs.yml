@@ -58,9 +58,9 @@ plugins:
       sections:
         Start here:
           - index.md: Overview of what AutoArm does
-          - automated_arming.md: How the armed state is worked out, and the actions and voice commands
+          - usage/how_it_works.md: How the armed state is worked out, and the actions and voice commands
         Configuration:
-          # fnmatch's * also matches /, so this picks up configuration/examples/ too
+          # fnmatch's * also matches /, so this picks up configuration subdirs too
           - configuration/*.md
         Help:
           - help/troubleshooting.md: Diagnosing arming, calendar and notification problems

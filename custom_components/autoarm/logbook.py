@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from typing import Any
 
-from homeassistant.components.logbook import LazyEventPartialState  # type: ignore[attr-defined]
+from homeassistant.components.logbook import LazyEventPartialState
 from homeassistant.components.logbook.const import (
     LOGBOOK_ENTRY_ENTITY_ID,
     LOGBOOK_ENTRY_MESSAGE,
@@ -14,6 +14,7 @@ from homeassistant.const import ATTR_ENTITY_ID
 from homeassistant.core import HomeAssistant, callback
 
 from .const import DOMAIN, EVENT_TRIGGERED, ChangeSource
+from .helpers import time_of_day_kind
 
 
 @callback
@@ -31,7 +32,7 @@ def async_describe_events(
             # following the alarm state, as for the Frigate profile
             cause = f"alarm {data['alarm_state']}"
         if data.get("summary"):
-            kind = "times of the day sensor" if cause == ChangeSource.TOD else "calendar event"
+            kind = time_of_day_kind(data.get("source_entity_id")) if cause == ChangeSource.TOD else "calendar event"
             cause = f"{kind} {data['summary']}"
         if data.get("deferred"):
             cause = f"deferred from {cause}"

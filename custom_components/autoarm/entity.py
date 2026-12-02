@@ -1,5 +1,7 @@
 """Base entity for the AutoArm status entities."""
 
+from typing import override
+
 from homeassistant.core import Context, callback
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
@@ -28,6 +30,7 @@ class AutoArmEntity(Entity):
             entry_type=DeviceEntryType.SERVICE,
         )
 
+    @override
     async def async_added_to_hass(self) -> None:
         self.async_on_remove(async_dispatcher_connect(self.hass, SIGNAL_STATUS_UPDATED, self._on_status_updated))
 

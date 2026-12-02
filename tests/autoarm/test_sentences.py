@@ -143,6 +143,17 @@ async def test_why_after_time_of_day_sensor(hass: HomeAssistant, autoarmer: Alar
     assert explain(autoarmer).endswith("by the times of the day sensor Bedtime.")
 
 
+async def test_why_after_schedule(hass: HomeAssistant, autoarmer: AlarmArmer) -> None:
+    await _panel_starts(hass, autoarmer, "disarmed")
+    await autoarmer.arm(
+        AlarmControlPanelState.ARMED_NIGHT,
+        source=ChangeSource.TOD,
+        change_context={"summary": "Bedtime", "entity_id": "schedule.bedtime"},
+    )
+
+    assert explain(autoarmer).endswith("by the schedule Bedtime.")
+
+
 async def test_why_after_calendar_event_ended(hass: HomeAssistant, autoarmer: AlarmArmer) -> None:
     await _panel_starts(hass, autoarmer, "armed_vacation")
     await autoarmer.arm(

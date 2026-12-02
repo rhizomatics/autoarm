@@ -1,6 +1,6 @@
 import logging
 from functools import partial
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, cast, override
 
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
 from homeassistant.exceptions import ConditionError, ConditionErrorContainer
@@ -118,10 +118,12 @@ class ConditionErrorLoggingAdaptor(logging.LoggerAdapter["logging.Logger"]):
                 elif isinstance(arg, ConditionError):
                     self.condition_errors.append(arg)
 
+    @override
     def error(self, msg: Any, *args: object, **kwargs: Any) -> None:
         self.capture(args)
         self.logger.error(msg, args, kwargs)
 
+    @override
     def warning(self, msg: Any, *args: Any, **kwargs: Any) -> None:
         self.capture(args)
         self.logger.warning(msg, args, kwargs)
@@ -137,6 +139,7 @@ def force_strict_template_mode(conditions: list[ConfigType], undo: bool = False)
                 return partial(self._obj.async_render_to_info, strict=True)
             return getattr(self._obj, name)
 
+        @override
         def __setattr__(self, name: str, value: Any) -> None:
             super().__setattr__(name, value)
 

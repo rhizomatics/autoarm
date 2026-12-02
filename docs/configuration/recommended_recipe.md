@@ -11,15 +11,15 @@ A simple standard setup for a home that's lived in most days, with no YAML:
 
 ## Set Up
 
-1. Create a **Bedtime** sensor in **Settings** > **Devices & Services** > **Helpers** > **Create Helper** > **Times of the Day**, on at 23:00 and off at 07:00, or whatever suits.
-2. Have a calendar for vacations and time away. If you don't have one, see [Create a Calendar](../create_calendar.md).
+1. Create a **Bedtime** sensor in **Settings** > **Devices & Services** > **Helpers** > **Create Helper** > **Times of the Day**, on at 23:00 and off at 07:00, or whatever suits. If bedtime isn't the same every day, such as at weekends, create a [Schedule](../usage/controls/day_and_night.md#schedules) instead.
+2. Have a calendar for vacations and time away. If you don't have one, see [Create a Calendar](./create_calendar.md).
 3. Add the integration from **Settings** > **Devices & Services** > **Add Integration**, searching for **Auto Arm**, or if it's already set up, open **Settings** > **Devices & Services** > **Auto Arm** > **Configure**:
 
-| Setting                                          | Value                                                 |
-|--------------------------------------------------|-------------------------------------------------------|
-| **Bedtime - Times of the Day Sensor**            | The Bedtime sensor                                    |
-| **Occupancy - Calendars**                        | The calendar                                          |
-| **Presence - People for Occupancy Based Arming** | Everyone who lives in, already chosen on a new set up |
+| Setting                                           | Value                                                 |
+|---------------------------------------------------|-------------------------------------------------------|
+| **Bedtime - Times of the Day Sensor or Schedule** | The Bedtime sensor                                    |
+| **Occupancy - Calendars**                         | The calendar                                          |
+| **Presence - People for Occupancy Based Arming**  | Everyone who lives in, already chosen on a new set up |
 
 Everything else is left at its default on a new set up.
 
@@ -53,4 +53,4 @@ Coming home on the day the event is due to end finishes it there and then, so th
 
 When the event ends during bedtime, the alarm goes to `armed_night`, or stays `armed_away` until someone is home. When it ends at any other time, the alarm is armed away if nobody is home, otherwise disarmed during the day, or `armed_home` after sunset.
 
-Sunset still arms the alarm on a day with one of these calendar events, once the event has ended. The sunset [trigger](../../automated_arming.md#triggers) is only off by default on days with a `disarmed`, `armed_home` or `armed_night` calendar event.
+Sunset still arms the alarm on a day with one of these calendar events, once the event has ended. The sunset [trigger](../usage/how_it_works.md#triggers) is only off by default on days with a `disarmed`, `armed_home` or `armed_night` calendar event.
