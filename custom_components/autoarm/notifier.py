@@ -19,7 +19,7 @@ from custom_components.autoarm.const import (
     SUPERNOTIFY_MOBILE_ACTIONS,
     ChangeSource,
 )
-from custom_components.autoarm.helpers import AppHealthTracker, friendly_state
+from custom_components.autoarm.helpers import AppHealthTracker, friendly_state, time_of_day_kind
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -87,6 +87,7 @@ class Notifier:
         title: str | None = None,
         context: Context | None = None,
         source_name: str | None = None,
+        source_entity_id: str | None = None,
     ) -> None:
 
         try:
@@ -175,7 +176,8 @@ class Notifier:
             if message is None:
                 if from_state and to_state:
                     if source == ChangeSource.TOD:
-                        changed_by = f"{source_name} Times of the Day sensor" if source_name else "Times of the Day sensor"
+                        kind = time_of_day_kind(source_entity_id).replace("times of the day", "Times of the Day")
+                        changed_by = f"{source_name} {kind}" if source_name else kind
                     else:
                         changed_by = source.capitalize()
                     message = (

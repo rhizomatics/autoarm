@@ -15,13 +15,13 @@
                 "description": "Suit la [recette recommandée]({recipe_url}), avec un capteur d'heure de coucher, un calendrier pour les vacances et un armement lorsque tout le monde est sorti. Seul le panneau d'alarme est obligatoire, le reste peut être ajouté plus tard.",
                 "data": {
                     "alarm_panel": "Panneau de contrôle d'alarme à gérer",
-                    "time_of_day_armed_night": "Coucher - Capteur de moment de la journée",
+                    "time_of_day_armed_night": "Coucher - Capteur de moment de la journée ou planification",
                     "calendar_entities": "Occupation - Calendriers",
                     "person_entities": "Présence - Personnes pour l'armement basé sur l'occupation",
                     "frigate_enabled": "Frigate - Changer de profil selon l'état de l'alarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Un capteur de moment de la journée actif chaque jour à l'heure du coucher. Tant qu'il est actif, l'alarme reste sur Armé nuit. Pas encore de capteur d'heure de coucher ? [Créez-en un]({bedtime_help_url}), ou allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → **Heure de la journée**. Donnez-lui un nom et définissez une heure de début/fin pour votre heure de coucher habituelle.",
+                    "time_of_day_armed_night": "Un capteur de moment de la journée actif chaque jour à l'heure du coucher, ou une planification si l'heure du coucher varie selon le jour, comme le week-end. Tant qu'il est actif, l'alarme reste sur Armé nuit. Pas encore de capteur d'heure de coucher ? [Créez-en un]({bedtime_help_url}), ou allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → **Heure de la journée**. Donnez-lui un nom et définissez une heure de début/fin pour votre heure de coucher habituelle.",
                     "alarm_panel": "Pas encore de panneau d'alarme ? [Créez-en un virtuel]({alarm_panel_help_url}), ou dans Home Assistant allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → Modèle → **Panneau de contrôle d'alarme**. Donnez-lui un nom et validez ; tous les autres champs sont facultatifs.",
                     "calendar_entities": "Les calendriers sont nécessaires pour l'état Armé vacances, ou si la présence est indisponible ou peu fiable pour déterminer l'occupation. Les calendriers peuvent aussi définir n'importe quel état armé, et donc remplacer les autres contrôles selon le soleil, le coucher ou l'occupation. Pas encore de calendrier ? [Créez un calendrier local]({calendar_help_url}), ou allez dans Paramètres → Appareils et services → **+ Ajouter une intégration** → **Calendrier local**. Donnez-lui un nom et laissez « Créer un calendrier vide » sélectionné.",
                     "person_entities": "Le fait que toutes ces personnes soient ou non à la maison détermine les états Armé absence, Armé présence et Désarmé. Quelqu'un manque ? [Ajoutez une nouvelle personne]({person_help_url}), ou allez dans Paramètres → Personnes → **+ Ajouter une personne**. Donnez-lui un nom ; associer un compte utilisateur est facultatif.",
@@ -32,14 +32,14 @@
                 "title": "Configurer AutoArm — Avancé",
                 "data": {
                     "alarm_panel": "Panneau de contrôle d'alarme à gérer",
-                    "time_of_day_armed_night": "Coucher - Capteur de moment de la journée",
+                    "time_of_day_armed_night": "Coucher - Capteur de moment de la journée ou planification",
                     "calendar_entities": "Occupation - Calendriers",
                     "person_entities": "Présence - Personnes pour l'armement basé sur l'occupation",
                     "panel_code": "Code de la centrale d'alarme",
                     "frigate_enabled": "Frigate - Changer de profil selon l'état de l'alarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Un capteur de moment de la journée actif chaque jour à l'heure du coucher. Tant qu'il est actif, l'alarme reste sur Armé nuit. Pas encore de capteur d'heure de coucher ? [Créez-en un]({bedtime_help_url}), ou allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → **Heure de la journée**. Donnez-lui un nom et définissez une heure de début/fin pour votre heure de coucher habituelle.",
+                    "time_of_day_armed_night": "Un capteur de moment de la journée actif chaque jour à l'heure du coucher, ou une planification si l'heure du coucher varie selon le jour, comme le week-end. Tant qu'il est actif, l'alarme reste sur Armé nuit. Pas encore de capteur d'heure de coucher ? [Créez-en un]({bedtime_help_url}), ou allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → **Heure de la journée**. Donnez-lui un nom et définissez une heure de début/fin pour votre heure de coucher habituelle.",
                     "alarm_panel": "Pas encore de panneau d'alarme ? [Créez-en un virtuel]({alarm_panel_help_url}), ou dans Home Assistant allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → Modèle → **Panneau de contrôle d'alarme**. Donnez-lui un nom et validez ; tous les autres champs sont facultatifs.",
                     "calendar_entities": "Les calendriers sont nécessaires pour l'état Armé vacances, ou si la présence est indisponible ou peu fiable pour déterminer l'occupation. Les calendriers peuvent aussi définir n'importe quel état armé, et donc remplacer les autres contrôles selon le soleil, le coucher ou l'occupation. Pas encore de calendrier ? [Créez un calendrier local]({calendar_help_url}), ou allez dans Paramètres → Appareils et services → **+ Ajouter une intégration** → **Calendrier local**. Donnez-lui un nom et laissez « Créer un calendrier vide » sélectionné.",
                     "person_entities": "Le fait que toutes ces personnes soient ou non à la maison détermine les états Armé absence, Armé présence et Désarmé. Quelqu'un manque ? [Ajoutez une nouvelle personne]({person_help_url}), ou allez dans Paramètres → Personnes → **+ Ajouter une personne**. Donnez-lui un nom ; associer un compte utilisateur est facultatif.",
@@ -100,7 +100,7 @@
                             "notify_target": "Qui ou quoi notifier, comme pour toute notification Supernotify. Laissez vide pour laisser Supernotify choisir.",
                             "notify_custom_target": "Cibles en dehors de Home Assistant, comme des adresses e-mail ou des numéros de téléphone.",
                             "notify_deliveries": "Limiter les notifications à ces livraisons Supernotify. Laissez vide pour laisser Supernotify choisir.",
-                            "notify_priority_scheduled": "Priorité Supernotify pour les changements faits par un capteur Moments de la journée, un calendrier, le lever ou le coucher du soleil.",
+                            "notify_priority_scheduled": "Priorité Supernotify pour les changements faits par un capteur Moments de la journée, une planification, un calendrier, le lever ou le coucher du soleil.",
                             "notify_priority_occupancy": "Priorité Supernotify pour les changements dus aux arrivées ou aux départs.",
                             "notify_priority_manual": "Priorité Supernotify pour les changements faits sur le panneau d'alarme, ou par un bouton, une action mobile ou la voix.",
                             "notify_data": "Données supplémentaires transmises à l'action de notification, telles que des actions ou un canal pour une notification d'application mobile. Toute valeur définie ici est remplacée par une clé correspondante dans un profil de notification YAML.",
@@ -205,8 +205,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Avancé - Moment de la journée",
-                        "description": "Capteurs de moment de la journée pour les autres états d'alarme, qui définissent leur état tant qu'ils sont actifs, comme le capteur d'heure de coucher. Lorsqu'un capteur se désactive, les réglages de fin d'événement de calendrier de la section Avancé - Calendrier s'appliquent.",
+                        "name": "Avancé - Moment de la journée ou planification",
+                        "description": "Capteurs de moment de la journée ou planifications pour les autres états d'alarme, qui définissent leur état tant qu'ils sont actifs, comme le capteur d'heure de coucher. Lorsqu'un capteur se désactive, les réglages de fin d'événement de calendrier de la section Avancé - Calendrier s'appliquent.",
                         "data": {
                             "time_of_day_disarmed": "Désarmé",
                             "time_of_day_armed_home": "Armé présence",
@@ -232,7 +232,7 @@
                 "description": "La [recette recommandée]({recipe_url}) explique comment le capteur d'heure de coucher, le calendrier et les personnes fonctionnent ensemble.",
                 "data": {
                     "alarm_panel": "Panneau de contrôle d'alarme à gérer",
-                    "time_of_day_armed_night": "Coucher - Capteur de moment de la journée",
+                    "time_of_day_armed_night": "Coucher - Capteur de moment de la journée ou planification",
                     "calendar_entities": "Occupation - Calendriers",
                     "person_entities": "Présence - Personnes pour l'armement basé sur l'occupation",
                     "panel_code": "Code de la centrale d'alarme",
@@ -240,11 +240,13 @@
                     "frigate_enabled": "Frigate - Changer de profil selon l'état de l'alarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Un capteur de moment de la journée actif chaque jour à l'heure du coucher. Tant qu'il est actif, l'alarme reste sur Armé nuit.",
+                    "time_of_day_armed_night": "Un capteur de moment de la journée actif chaque jour à l'heure du coucher, ou une planification si l'heure du coucher varie selon le jour, comme le week-end. Tant qu'il est actif, l'alarme reste sur Armé nuit.",
                     "calendar_entities": "Les calendriers sont nécessaires pour l'état Armé vacances, ou si la présence est indisponible ou peu fiable pour déterminer l'occupation. Les calendriers peuvent aussi définir n'importe quel état armé, et donc remplacer les autres contrôles selon le soleil, le coucher ou l'occupation.",
                     "person_entities": "Le fait que toutes ces personnes soient ou non à la maison détermine les états Armé absence, Armé présence et Désarmé.",
                     "panel_code": "Code qu'Auto Arm fournit aux actions de la centrale d'alarme lors de l'armement ou du désarmement, si la centrale en exige un. Il est stocké chiffré et n'est plus jamais affiché. Laissez vide pour conserver le code déjà enregistré.",
-                    "frigate_enabled": "Changer le [profil Frigate]({frigate_profiles_url}) actif quand l'état de l'alarme change (nécessite Frigate 0.18 ou ultérieur). Chaque état d'alarme utilise le profil du même nom, sans tenir compte de la casse, ou à défaut un profil nommé armed pour tous les états armés. D'autres peuvent être choisis dans Avancé - Frigate."
+                    "frigate_enabled": "Changer le [profil Frigate]({frigate_profiles_url}) actif quand l'état de l'alarme change (nécessite Frigate 0.18 ou ultérieur). Chaque état d'alarme utilise le profil du même nom, sans tenir compte de la casse, ou à défaut un profil nommé armed pour tous les états armés. D'autres peuvent être choisis dans Avancé - Frigate.",
+                    "alarm_panel": "Le panneau de contrôle d'alarme dont Auto Arm définit l'état.",
+                    "panel_code_clear": "Supprime le code enregistré, afin que le code par défaut du panneau d'alarme lui-même soit utilisé, s'il en a un."
                 },
                 "sections": {
                     "assist_options": {
@@ -300,7 +302,7 @@
                             "notify_target": "Qui ou quoi notifier, comme pour toute notification Supernotify. Laissez vide pour laisser Supernotify choisir.",
                             "notify_custom_target": "Cibles en dehors de Home Assistant, comme des adresses e-mail ou des numéros de téléphone.",
                             "notify_deliveries": "Limiter les notifications à ces livraisons Supernotify. Laissez vide pour laisser Supernotify choisir.",
-                            "notify_priority_scheduled": "Priorité Supernotify pour les changements faits par un capteur Moments de la journée, un calendrier, le lever ou le coucher du soleil.",
+                            "notify_priority_scheduled": "Priorité Supernotify pour les changements faits par un capteur Moments de la journée, une planification, un calendrier, le lever ou le coucher du soleil.",
                             "notify_priority_occupancy": "Priorité Supernotify pour les changements dus aux arrivées ou aux départs.",
                             "notify_priority_manual": "Priorité Supernotify pour les changements faits sur le panneau d'alarme, ou par un bouton, une action mobile ou la voix.",
                             "notify_data": "Données supplémentaires transmises à l'action de notification, telles que des actions ou un canal pour une notification d'application mobile. Toute valeur définie ici est remplacée par une clé correspondante dans un profil de notification YAML.",
@@ -405,8 +407,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Avancé - Moment de la journée",
-                        "description": "Capteurs de moment de la journée pour les autres états d'alarme, qui définissent leur état tant qu'ils sont actifs, comme le capteur d'heure de coucher. Lorsqu'un capteur se désactive, les réglages de fin d'événement de calendrier de la section Avancé - Calendrier s'appliquent.",
+                        "name": "Avancé - Moment de la journée ou planification",
+                        "description": "Capteurs de moment de la journée ou planifications pour les autres états d'alarme, qui définissent leur état tant qu'ils sont actifs, comme le capteur d'heure de coucher. Lorsqu'un capteur se désactive, les réglages de fin d'événement de calendrier de la section Avancé - Calendrier s'appliquent.",
                         "data": {
                             "time_of_day_disarmed": "Désarmé",
                             "time_of_day_armed_home": "Armé présence",
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Recharger",
             "description": "Recharge la configuration d'AutoArm."
+        },
+        "enquire_configuration": {
+            "name": "Consulter la configuration",
+            "description": "Renvoie la configuration d'Auto Arm, pour la vérifier et résoudre les problèmes. Administrateurs uniquement."
+        },
+        "reset_state": {
+            "name": "Réinitialiser l'état",
+            "description": "Recalcule l'état de l'alarme et l'applique, comme un bouton de réinitialisation."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "Auto Arm n'est pas chargé"
+        },
+        "not_set_up": {
+            "message": "Auto Arm n'est pas configuré"
+        },
+        "reload_failed": {
+            "message": "Impossible de recharger la configuration YAML d'Auto Arm : {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Impossible de rassembler la configuration d'Auto Arm : {error}"
+        },
+        "setup_failed": {
+            "message": "Auto Arm n'a pas pu démarrer et va réessayer : {error}"
         }
     },
     "issues": {
@@ -521,6 +543,10 @@
         "panel_code_required": {
             "title": "La centrale d'alarme exige un code",
             "description": "La centrale d'alarme {panel} demande un code et Auto Arm n'en a aucun à lui fournir, l'armement ou le désarmement peut donc échouer. Définissez **Code de la centrale d'alarme** dans la section Avancé des options d'Auto Arm, ou un code par défaut dans les paramètres de l'entité de la centrale, ou désactivez l'exigence de code dans l'intégration de la centrale."
+        },
+        "bedtime_schedule_gap": {
+            "title": "La planification du coucher peut omettre des nuits",
+            "description": "La planification du coucher {schedules} passe plus de 24 heures sans heure de coucher, il peut donc y avoir des nuits sans. Ces nuits-là, l'alarme reste dans l'état d'occupation entre le soir et le coucher, au lieu de passer à Armé nuit. Ajoutez les jours manquants à la planification, ou utilisez un capteur de moment de la journée, actif tous les jours. Si c'est voulu, par exemple pour un travail posté, ignorez cet avertissement."
         }
     }
 }

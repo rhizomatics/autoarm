@@ -17,14 +17,14 @@ Auto Arm is set up using the Home Assistant Integrations page, with additional a
 
 1. Go to **Settings** > **Devices & Services** > **Add Integration** and search for **Auto Arm**.
 2. Select your **Alarm Control Panel** entity (any [Alarm Control Panel Integration][Alarm Control Panel Integrations] will work). If you don't have one, see [Create an Alarm Panel](configuration/create_panel.md).
-3. Optionally select a **Bedtime sensor**, **Calendar** and **Person** entities, as used by the [recommended recipe](configuration/examples/recommended_recipe.md). Everyone known to Home Assistant is selected to start with.
-4. Adjust defaults in **Options** at any time (calendar entities, person entities, times of the day sensors, triggers, occupancy defaults, calendar end modes).
+3. Optionally select a **Bedtime sensor or schedule**, **Calendar** and **Person** entities, as used by the [recommended recipe](configuration/recommended_recipe.md). Everyone known to Home Assistant is selected to start with.
+4. Adjust defaults in **Options** at any time (calendar entities, person entities, times of the day sensors and schedules, triggers, occupancy defaults, calendar end modes).
 
 ![Configuration Options](./assets/images/config_flow_options.png)
 
 ### Typical Day / Night
 
-There's a recommended [recipe](./configuration/examples/recommended_recipe.md) to follow for a classic alarm setup:
+There's a recommended [recipe](./configuration/recommended_recipe.md) to follow for a classic alarm setup:
 
 - `ARMED_NIGHT` at bedtime
 - `DISARMED` during the day

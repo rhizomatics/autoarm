@@ -1,9 +1,8 @@
 ---
 # Quality Scale tracking for the AutoArm integration
-# Updated: 2026-11-02 (2026-Q4 architecture review)
+# Updated: 2026-12-01, all rules checked against the code and docs
 # Rule set verified against https://contributors.home-assistant.io/core/quality-scale/rules/#checklist
-# (HA 2026.10.4; 54 rules). 2026-11-02: added the Bronze docs-triggers and docs-conditions
-# rules, which were missing; strict-typing set to todo ("in progress" is not a valid status).
+# (HA 2026.11; 54 rules).
 
 rules:
   # ============================================================================
@@ -39,16 +38,17 @@ rules:
   config-flow:
     status: done
     comment: |
-      Config flow implemented in config_flow.py with user flow (3 steps:
-      alarm panel, calendars, persons), YAML import flow, and options flow.
-      Advanced config (transitions, buttons, notify, diurnal, rate_limit)
-      remains in YAML.
+      A menu of quick setup, for the recommended recipe, or advanced setup with every option,
+      plus a YAML import flow and an options flow. Only the alarm panel is kept in
+      ConfigEntry.data, everything else in options. data_description is given for the setup
+      fields, and the options flow's sections describe their fields as a group.
 
   config-flow-test-coverage:
     status: done
     comment: |
-      Config flow tests in tests/autoarm/test_config_flow.py cover user flow,
-      minimal flow, duplicate abort, import flow, import abort, and options flow.
+      config_flow.py has 100% line coverage. The quick, advanced and import flows are tested,
+      with the unique ID of a created entry asserted, a second entry aborted, and the advanced
+      setup and options flows recovering from an invalid calendar pattern.
 
   dependency-transparency:
     status: done
@@ -60,8 +60,9 @@ rules:
   docs-actions:
     status: done
     comment: |
-      Services are documented in services.yaml and README.md describes the reload,
-      enquire_configuration, and reset_state actions.
+      The reset_state, enquire_configuration and reload actions are described, with what they
+      return and who can call them, in the Actions section of docs/usage/how_it_works.md.
+      None take any data.
 
   docs-conditions:
     status: exempt
@@ -145,9 +146,9 @@ rules:
   action-exceptions:
     status: done
     comment: |
-      Service handlers raise HomeAssistantError on failure: reload raises on
-      YAML parse errors, enquire_configuration raises when no entry exists or
-      serialization fails.
+      A call before Auto Arm is set up or loaded raises ServiceValidationError. A YAML
+      configuration that can't be reloaded, or a configuration that can't be returned, raises
+      HomeAssistantError.
 
   config-entry-unloading:
     status: done
@@ -158,13 +159,12 @@ rules:
   docs-configuration-parameters:
     status: done
     comment: |
-      Configuration parameters are documented in docs/automated_arming.md and
-      example configurations in docs/configuration/examples/.
+      Configuration parameters are documented in docs/usage/how_it_works.md.
 
   docs-installation-parameters:
     status: done
     comment: |
-      The config flow settings are listed in docs/configuration/examples/typical.md,
+      The config flow settings are listed in docs/configuration/options.md,
       with the alarm panel choice in docs/configuration/create_panel.md.
 
   entity-unavailable:
@@ -200,8 +200,8 @@ rules:
   test-coverage:
     status: done
     comment: |
-      Silver needs above 95%. 421 tests pass on HA 2026.10.4 with 96% line coverage
-      (2026-11-02), and pyproject.toml enforces --cov-fail-under=95.
+      Above 95% for every module (2026-12-01), the lowest being autoarming.py and
+      time_of_day.py at 95%, with 97% overall. pyproject.toml enforces --cov-fail-under=95.
 
   # ============================================================================
   # Gold Tier
@@ -234,22 +234,25 @@ rules:
   docs-data-update:
     status: done
     comment: |
-      README.md and automated_arming.md describe how data is updated via
-      event listeners, calendar polling, and manual triggers.
+      Auto Arm doesn't fetch from a device or service. It reacts to state changes of the entities
+      it's given, sun events and the times set in the options, as described in
+      docs/usage/how_it_works.md, and polls calendars every 15 minutes by default, which
+      docs/help/known_limitations.md explains.
 
   docs-examples:
     status: done
     comment: |
-      Example configurations are provided in docs/configuration/examples/
-      including minimal.md and typical.md. Mobile action examples in
-      docs/mobile_actions.md.
+      Examples of using Auto Arm with other parts of Home Assistant are in
+      docs/configuration/frigate.md (switching Frigate profiles with the alarm state),
+      docs/configuration/advanced_config.md (calling an action, such as updating an e-ink
+      label, on a state change), docs/configuration/mobile_actions.md (arming and disarming
+      from a notification) and docs/configuration/recommended_recipe.md.
 
   docs-known-limitations:
     status: done
     comment: |
-      Known limitations documented in docs/known_limitations.md covering
-      single panel, YAML-only advanced features, calendar polling, manual
-      intervention lock, and panel compatibility.
+      docs/help/known_limitations.md covers the single panel, YAML only settings, calendar
+      polling, the manual intervention lock, panel compatibility and supported versions.
 
   docs-supported-devices:
     status: exempt
@@ -262,14 +265,13 @@ rules:
     comment: |
       Supported functionality (occupancy tracking, calendar integration,
       button control, mobile actions, notifications) is documented in
-      README.md and automated_arming.md.
+      README.md and docs/usage/how_it_works.md.
 
   docs-troubleshooting:
     status: done
     comment: |
-      Troubleshooting guide in docs/troubleshooting.md covering common issues
-      with state changes, calendar detection, notifications, repair issues,
-      and debug logging.
+      docs/help/troubleshooting.md covers repair issues, reloading, debug logging, diagnostics
+      and the actions, with docs/help/faqs.md for common questions.
 
   docs-use-cases:
     status: done
@@ -307,29 +309,29 @@ rules:
       Entity names use translation keys, translated for every supported language.
 
   exception-translations:
-    status: todo
+    status: done
     comment: |
-      Repair issues and the reset_state not loaded error are translated, but the
-      HomeAssistantError exceptions raised by the reload and enquire_configuration
-      actions use English messages rather than translation keys.
+      Every exception raised by Auto Arm, from the actions and from setup, has a translation key
+      and is translated for every supported language.
 
   icon-translations:
-    status: todo
+    status: done
     comment: |
-      No icons.json; the status entities use their platform's default icons.
+      icons.json gives icons for the entities and actions. The last calculation sensor has the
+      timestamp device class icon.
 
   reconfiguration-flow:
-    status: todo
+    status: exempt
     comment: |
-      There is no reconfigure step. The options flow does let the alarm panel,
-      calendars, persons and other settings be changed, reloading the entry.
+      Everything chosen at setup, including the alarm panel kept in ConfigEntry.data, can be
+      changed in the options flow, so a reconfigure step would have nothing of its own to change.
 
   repair-issues:
     status: done
     comment: |
-      Repair issues are raised for invalid transition conditions via
-      hass_api.raise_issue() from initialize_logic(). Uses proper translation
-      keys and severity levels.
+      Repair issues are raised for invalid transition conditions, deprecated YAML, a panel that
+      needs a code with none set, and a bedtime Schedule that may miss nights, each saying what
+      to do about it.
 
   stale-devices:
     status: exempt
@@ -352,8 +354,10 @@ rules:
       No external HTTP calls requiring websession injection.
 
   strict-typing:
-    status: todo
+    status: done
     comment: |
-      Type hints are used throughout and py.typed is present. mypy passes (2026-11-02) but
-      not in strict mode: pyproject.toml only sets disallow_any_generics. Some `Any`
-      types remain due to HA ConfigType and service data patterns.
+      pyproject.toml runs mypy in strict mode on the integration, with the extra checks of
+      Home Assistant's own mypy.ini (warn_unreachable, explicit-override, ignore-without-code
+      and others), and ty in the pre-commit hook. py.typed is present, and the typed
+      AutoArmConfigEntry is used wherever the entry has runtime data. There are no
+      requirements to be typed.

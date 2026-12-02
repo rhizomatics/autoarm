@@ -34,7 +34,7 @@ tags:
     handler: python
     heading_level: 4
 
-## Times of the Day
+## Times of the Day and Schedules
 
 ::: custom_components.autoarm.time_of_day.TrackedTimeOfDay
     handler: python

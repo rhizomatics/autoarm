@@ -1,7 +1,7 @@
 import datetime as dt
 import logging
 import re
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, override
 
 import homeassistant.util.dt as dt_util
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
@@ -40,6 +40,11 @@ def change_source_as_enum(source_str: str | None) -> ChangeSource | None:
     except ValueError as e:
         _LOGGER.warning("AUTOARM Invalid change source: %s", e)
         return None
+
+
+def time_of_day_kind(entity_id: str | None) -> str:
+    """What to call the entity behind a time of day change, a Schedule or else a Times of the Day sensor"""
+    return "schedule" if entity_id and entity_id.startswith("schedule.") else "times of the day sensor"
 
 
 def child_context(parent: Context | None) -> Context:
@@ -119,6 +124,7 @@ class AppHealthTracker:
 
 
 class ExtendedExtendedJSONEncoder(ExtendedJSONEncoder):
+    @override
     def default(self, o: Any) -> Any:
         if isinstance(o, dt.time):
             return o.isoformat()

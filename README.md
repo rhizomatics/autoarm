@@ -4,7 +4,7 @@
 
 # Alarm Auto Arming
 
-[![Rhizomatics Open Source](https://img.shields.io/badge/rhizomatics%20open%20source-lightseagreen)](https://github.com/rhizomatics) [![managed by hq](https://raw.githubusercontent.com/rhizomatics/hq/main/assets/badge-managed-by-hq.svg)](https://hq.rhizomatics.org.uk/) [![Home Assistant Marketplace][marketplacebadge]][marketplace] [![Quality scale: Silver (self-assessed)](https://img.shields.io/badge/quality%20scale-silver%20(self--assessed)-a8a9ad)](https://github.com/rhizomatics/autoarm/blob/main/custom_components/autoarm/quality_scale.yaml)
+[![Rhizomatics Open Source](https://img.shields.io/badge/rhizomatics%20open%20source-lightseagreen)](https://github.com/rhizomatics) [![managed by hq](https://raw.githubusercontent.com/rhizomatics/hq/main/assets/badge-managed-by-hq.svg)](https://hq.rhizomatics.org.uk/) [![Home Assistant Marketplace][marketplacebadge]][marketplace] [![Quality scale: Platinum (self-assessed)](https://img.shields.io/badge/quality%20scale-platinum%20(self--assessed)-e5e4e2)](https://github.com/rhizomatics/autoarm/blob/main/custom_components/autoarm/quality_scale.yaml)
 
 ![py3.14](https://img.shields.io/badge/Python-3.14-blue)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/rhizomatics/autoarm)
@@ -71,6 +71,7 @@ See [Automated Arming](https://autoarm.rhizomatics.org.uk/automated_arming/) for
 - [Notifications](https://www.home-assistant.io/integrations/notify/) - Additional support for [Supernofify](https://supernotify.rhizomatics.org.uk/latest/)
 - [Person Integration][]
 - [Repairs](https://www.home-assistant.io/integrations/repairs/)- Raises repairs for invalid transition configurations
+- [Schedule](https://www.home-assistant.io/integrations/schedule/) - For a bedtime that differs by day, such as at weekends
 - [Sun Integration](https://www.home-assistant.io/integrations/sun/) - The main diurnal control, always available
 - [Times of the Day](https://www.home-assistant.io/integrations/tod/) - The easiest way to set bedtime
 - [Tools](https://www.home-assistant.io/docs/tools/dev-tools/)

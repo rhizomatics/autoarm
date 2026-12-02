@@ -15,13 +15,13 @@
                 "description": "Segue a [receita recomendada]({recipe_url}), com um sensor de hora de deitar, um calendário para férias e armar quando todos estão fora. Só o painel de alarme é obrigatório, o resto pode ser adicionado mais tarde.",
                 "data": {
                     "alarm_panel": "Painel de controlo de alarme a gerir",
-                    "time_of_day_armed_night": "Hora de deitar - Sensor de hora do dia",
+                    "time_of_day_armed_night": "Hora de deitar - Sensor de hora do dia ou horário",
                     "calendar_entities": "Ocupação - Calendários",
                     "person_entities": "Presença - Pessoas para armar com base na ocupação",
                     "frigate_enabled": "Frigate - Mudar perfis com o estado do alarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Um sensor de hora do dia que está ligado todos os dias à hora de deitar. Enquanto está ligado, o alarme mantém-se em Armado noite. Ainda não tem sensor de hora de deitar? [Crie um]({bedtime_help_url}), ou vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → **Hora do dia**. Dê-lhe um nome e defina uma hora de início/fim para a sua hora habitual de deitar.",
+                    "time_of_day_armed_night": "Um sensor de hora do dia que está ligado todos os dias à hora de deitar, ou um horário se a hora de deitar variar consoante o dia, como ao fim de semana. Enquanto está ligado, o alarme mantém-se em Armado noite. Ainda não tem sensor de hora de deitar? [Crie um]({bedtime_help_url}), ou vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → **Hora do dia**. Dê-lhe um nome e defina uma hora de início/fim para a sua hora habitual de deitar.",
                     "alarm_panel": "Ainda não tem painel de alarme? [Crie um virtual]({alarm_panel_help_url}), ou no Home Assistant vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → Modelo → **Painel de controlo de alarme**. Dê-lhe um nome e envie; todos os outros campos são opcionais.",
                     "calendar_entities": "Os calendários são necessários para o estado Armado férias, ou se a presença estiver indisponível ou não for fiável para determinar a ocupação. Os calendários também podem definir qualquer estado armado, pelo que podem substituir outros controlos por sol, hora de deitar ou ocupação. Ainda não tem calendário? [Crie um calendário local]({calendar_help_url}), ou vá a Definições → Dispositivos e serviços → **+ Adicionar integração** → **Calendário local**. Dê-lhe um nome e deixe 'Criar calendário vazio' selecionado.",
                     "person_entities": "O facto de todas estas pessoas estarem ou não em casa determina os estados Armado ausente, Armado em casa e Desarmado. Falta alguém? [Adicione uma nova pessoa]({person_help_url}), ou vá a Definições → Pessoas → **+ Adicionar pessoa**. Dê-lhe um nome; associar uma conta de utilizador é opcional.",
@@ -32,14 +32,14 @@
                 "title": "Configurar o Auto Arm — Avançado",
                 "data": {
                     "alarm_panel": "Painel de controlo de alarme a gerir",
-                    "time_of_day_armed_night": "Hora de deitar - Sensor de hora do dia",
+                    "time_of_day_armed_night": "Hora de deitar - Sensor de hora do dia ou horário",
                     "calendar_entities": "Ocupação - Calendários",
                     "person_entities": "Presença - Pessoas para armar com base na ocupação",
                     "panel_code": "Código do painel de alarme",
                     "frigate_enabled": "Frigate - Mudar perfis com o estado do alarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Um sensor de hora do dia que está ligado todos os dias à hora de deitar. Enquanto está ligado, o alarme mantém-se em Armado noite. Ainda não tem sensor de hora de deitar? [Crie um]({bedtime_help_url}), ou vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → **Hora do dia**. Dê-lhe um nome e defina uma hora de início/fim para a sua hora habitual de deitar.",
+                    "time_of_day_armed_night": "Um sensor de hora do dia que está ligado todos os dias à hora de deitar, ou um horário se a hora de deitar variar consoante o dia, como ao fim de semana. Enquanto está ligado, o alarme mantém-se em Armado noite. Ainda não tem sensor de hora de deitar? [Crie um]({bedtime_help_url}), ou vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → **Hora do dia**. Dê-lhe um nome e defina uma hora de início/fim para a sua hora habitual de deitar.",
                     "alarm_panel": "Ainda não tem painel de alarme? [Crie um virtual]({alarm_panel_help_url}), ou no Home Assistant vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → Modelo → **Painel de controlo de alarme**. Dê-lhe um nome e envie; todos os outros campos são opcionais.",
                     "calendar_entities": "Os calendários são necessários para o estado Armado férias, ou se a presença estiver indisponível ou não for fiável para determinar a ocupação. Os calendários também podem definir qualquer estado armado, pelo que podem substituir outros controlos por sol, hora de deitar ou ocupação. Ainda não tem calendário? [Crie um calendário local]({calendar_help_url}), ou vá a Definições → Dispositivos e serviços → **+ Adicionar integração** → **Calendário local**. Dê-lhe um nome e deixe 'Criar calendário vazio' selecionado.",
                     "person_entities": "O facto de todas estas pessoas estarem ou não em casa determina os estados Armado ausente, Armado em casa e Desarmado. Falta alguém? [Adicione uma nova pessoa]({person_help_url}), ou vá a Definições → Pessoas → **+ Adicionar pessoa**. Dê-lhe um nome; associar uma conta de utilizador é opcional.",
@@ -100,7 +100,7 @@
                             "notify_target": "Quem ou o que notificar, como em qualquer notificação do Supernotify. Deixe vazio para o Supernotify escolher.",
                             "notify_custom_target": "Destinos fora do Home Assistant, como endereços de e-mail ou números de telefone.",
                             "notify_deliveries": "Limitar as notificações a estas entregas do Supernotify. Deixe vazio para o Supernotify escolher.",
-                            "notify_priority_scheduled": "Prioridade do Supernotify para alterações feitas por um sensor Horas do dia, calendário, nascer ou pôr do sol.",
+                            "notify_priority_scheduled": "Prioridade do Supernotify para alterações feitas por um sensor Horas do dia, horário, calendário, nascer ou pôr do sol.",
                             "notify_priority_occupancy": "Prioridade do Supernotify para alterações por pessoas a chegar ou a sair.",
                             "notify_priority_manual": "Prioridade do Supernotify para alterações feitas no painel de alarme, ou por um botão, ação móvel ou voz.",
                             "notify_data": "Dados extra passados para a ação de notificação, como ações ou um canal para uma notificação da app móvel. Qualquer valor definido aqui é substituído por uma chave correspondente num perfil de notificação YAML.",
@@ -205,8 +205,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Avançado - Hora do dia",
-                        "description": "Sensores de hora do dia para os outros estados de alarme, que definem o seu estado enquanto estão ligados, tal como o sensor de hora de deitar. Quando um sensor se desliga, aplicam-se as definições de fim de evento de calendário em Avançado - Calendário.",
+                        "name": "Avançado - Hora do dia ou horário",
+                        "description": "Sensores de hora do dia ou horários para os outros estados de alarme, que definem o seu estado enquanto estão ligados, tal como o sensor de hora de deitar. Quando um sensor se desliga, aplicam-se as definições de fim de evento de calendário em Avançado - Calendário.",
                         "data": {
                             "time_of_day_disarmed": "Desarmado",
                             "time_of_day_armed_home": "Armado em casa",
@@ -232,7 +232,7 @@
                 "description": "A [receita recomendada]({recipe_url}) explica como o sensor de hora de deitar, o calendário e as pessoas funcionam em conjunto.",
                 "data": {
                     "alarm_panel": "Painel de controlo de alarme a gerir",
-                    "time_of_day_armed_night": "Hora de deitar - Sensor de hora do dia",
+                    "time_of_day_armed_night": "Hora de deitar - Sensor de hora do dia ou horário",
                     "calendar_entities": "Ocupação - Calendários",
                     "person_entities": "Presença - Pessoas para armar com base na ocupação",
                     "panel_code": "Código do painel de alarme",
@@ -240,11 +240,13 @@
                     "frigate_enabled": "Frigate - Mudar perfis com o estado do alarme"
                 },
                 "data_description": {
-                    "time_of_day_armed_night": "Um sensor de hora do dia que está ligado todos os dias à hora de deitar. Enquanto está ligado, o alarme mantém-se em Armado noite.",
+                    "time_of_day_armed_night": "Um sensor de hora do dia que está ligado todos os dias à hora de deitar, ou um horário se a hora de deitar variar consoante o dia, como ao fim de semana. Enquanto está ligado, o alarme mantém-se em Armado noite.",
                     "calendar_entities": "Os calendários são necessários para o estado Armado férias, ou se a presença estiver indisponível ou não for fiável para determinar a ocupação. Os calendários também podem definir qualquer estado armado, pelo que podem substituir outros controlos por sol, hora de deitar ou ocupação.",
                     "person_entities": "O facto de todas estas pessoas estarem ou não em casa determina os estados Armado ausente, Armado em casa e Desarmado.",
                     "panel_code": "Código que o Auto Arm dá às ações do painel de alarme ao armar ou desarmar, se o painel precisar de um. É guardado encriptado e nunca mais é mostrado. Deixe em branco para manter o código já guardado.",
-                    "frigate_enabled": "Mudar o [perfil do Frigate]({frigate_profiles_url}) ativo quando o estado do alarme muda (requer Frigate 0.18 ou posterior). Cada estado de alarme usa o perfil com o mesmo nome, sem distinguir maiúsculas, ou então um perfil chamado armed para todos os estados armados. Outros podem ser escolhidos em Avançado - Frigate."
+                    "frigate_enabled": "Mudar o [perfil do Frigate]({frigate_profiles_url}) ativo quando o estado do alarme muda (requer Frigate 0.18 ou posterior). Cada estado de alarme usa o perfil com o mesmo nome, sem distinguir maiúsculas, ou então um perfil chamado armed para todos os estados armados. Outros podem ser escolhidos em Avançado - Frigate.",
+                    "alarm_panel": "O painel de controlo do alarme cujo estado o Auto Arm define.",
+                    "panel_code_clear": "Remove o código guardado, para que seja usado o código predefinido do próprio painel de alarme, se tiver um."
                 },
                 "sections": {
                     "assist_options": {
@@ -300,7 +302,7 @@
                             "notify_target": "Quem ou o que notificar, como em qualquer notificação do Supernotify. Deixe vazio para o Supernotify escolher.",
                             "notify_custom_target": "Destinos fora do Home Assistant, como endereços de e-mail ou números de telefone.",
                             "notify_deliveries": "Limitar as notificações a estas entregas do Supernotify. Deixe vazio para o Supernotify escolher.",
-                            "notify_priority_scheduled": "Prioridade do Supernotify para alterações feitas por um sensor Horas do dia, calendário, nascer ou pôr do sol.",
+                            "notify_priority_scheduled": "Prioridade do Supernotify para alterações feitas por um sensor Horas do dia, horário, calendário, nascer ou pôr do sol.",
                             "notify_priority_occupancy": "Prioridade do Supernotify para alterações por pessoas a chegar ou a sair.",
                             "notify_priority_manual": "Prioridade do Supernotify para alterações feitas no painel de alarme, ou por um botão, ação móvel ou voz.",
                             "notify_data": "Dados extra passados para a ação de notificação, como ações ou um canal para uma notificação da app móvel. Qualquer valor definido aqui é substituído por uma chave correspondente num perfil de notificação YAML.",
@@ -405,8 +407,8 @@
                         }
                     },
                     "time_of_day_options": {
-                        "name": "Avançado - Hora do dia",
-                        "description": "Sensores de hora do dia para os outros estados de alarme, que definem o seu estado enquanto estão ligados, tal como o sensor de hora de deitar. Quando um sensor se desliga, aplicam-se as definições de fim de evento de calendário em Avançado - Calendário.",
+                        "name": "Avançado - Hora do dia ou horário",
+                        "description": "Sensores de hora do dia ou horários para os outros estados de alarme, que definem o seu estado enquanto estão ligados, tal como o sensor de hora de deitar. Quando um sensor se desliga, aplicam-se as definições de fim de evento de calendário em Avançado - Calendário.",
                         "data": {
                             "time_of_day_disarmed": "Desarmado",
                             "time_of_day_armed_home": "Armado em casa",
@@ -477,6 +479,14 @@
         "reload": {
             "name": "Recarregar",
             "description": "Recarrega a configuração do autoarm."
+        },
+        "enquire_configuration": {
+            "name": "Consultar configuração",
+            "description": "Devolve a configuração do Auto Arm, para verificação e resolução de problemas. Apenas administradores."
+        },
+        "reset_state": {
+            "name": "Repor estado",
+            "description": "Volta a calcular o estado do alarme e define-o, como faz um botão de reposição."
         }
     },
     "entity": {
@@ -503,6 +513,18 @@
     "exceptions": {
         "not_loaded": {
             "message": "O AutoArm não está carregado"
+        },
+        "not_set_up": {
+            "message": "O Auto Arm não está configurado"
+        },
+        "reload_failed": {
+            "message": "Não foi possível recarregar a configuração YAML do Auto Arm: {error}"
+        },
+        "configuration_unavailable": {
+            "message": "Não foi possível reunir a configuração do Auto Arm: {error}"
+        },
+        "setup_failed": {
+            "message": "O Auto Arm não conseguiu iniciar e vai tentar novamente: {error}"
         }
     },
     "issues": {
@@ -521,6 +543,10 @@
         "panel_code_required": {
             "title": "O painel de alarme precisa de um código",
             "description": "O painel de alarme {panel} pede um código e o Auto Arm não tem nenhum para lhe dar, pelo que armar ou desarmar pode falhar. Defina **Código do painel de alarme** na secção Avançado das opções do Auto Arm, ou um código predefinido nas definições da entidade do painel de alarme, ou desative a exigência de código na integração do painel."
+        },
+        "bedtime_schedule_gap": {
+            "title": "O horário da hora de deitar pode omitir noites",
+            "description": "O horário da hora de deitar {schedules} passa mais de 24 horas sem hora de deitar, pelo que pode haver noites sem ela. Nessas noites o alarme mantém-se no estado de ocupação entre o anoitecer e a hora de deitar, em vez de passar a Armado noite. Adicione os dias em falta ao horário, ou use um sensor de hora do dia, que se liga todos os dias. Se for intencional, por exemplo para trabalho por turnos, ignore este aviso."
         }
     }
 }

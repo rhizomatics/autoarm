@@ -1,3 +1,19 @@
+# 2.3.0
+
+## ✨ Enhancements
+- **Schedules**
+  - A [Schedule](https://www.home-assistant.io/integrations/schedule/) can now be used as an alternative to a [Times of the Day](https://www.home-assistant.io/integrations/tod/) sensor, for bedtime or any other alarm state, for example when bedtime is later at weekends
+  - Notifications, the logbook and spoken answers say when a Schedule made the change
+  - A warning is raised in **Repairs** if a bedtime Schedule goes more than 24 hours without a bedtime, which can be ignored if intended, such as for shift work
+  - See [Schedules](https://autoarm.rhizomatics.org.uk/usage/day_and_night.md#schedules)
+- **Home Assistant Quality Scale: Platinum** (self-assessed, up from Silver)
+  - Errors from the actions and from setup, and the action names, are now translated into every supported language
+  - Icons for the Auto Arm entities and actions
+  - All three actions are described in [Actions](https://autoarm.rhizomatics.org.uk/automated_arming/#actions)
+  - Strict type checking, and test coverage above 95% for every module
+## 📚 Documentation
+- Documentation organization improved, with new `Usage` section, and old YAML examples removed
+
 # 2.2.0
 
 ## ✨ Enhancements
@@ -66,7 +82,7 @@ Existing installations will have configuration automatically migrated where chan
 
 
 ### Recommended Recipe
-A new [recommended recipe](./configuration/examples/recommended_recipe.md) has been added, and the integration settings re-organized to make this easier to set up.
+A new [recommended recipe](./configuration/recommended_recipe.md) has been added, and the integration settings re-organized to make this easier to set up.
 
 Set up is now a single page asking for the alarm panel, bedtime sensor, calendar and people, with a link to the recipe and advanced stuff in their own boxes. Each step now instructions and an optional direct link to create any missing calendar, alarm panel or times of the day sensor
 
@@ -151,7 +167,7 @@ None of this removes existing functionality, and all of it can be overridden or 
 - New switch so that someone coming home on the last day of an `armed_away` or `armed_vacation` calendar event ends the event there and then, rather than at its end time
   - On by default, including for existing installs, and applies to one-off as well as recurring events
   - Needs an arrival that day, so someone always shown as home, for example without location sharing, doesn't end the event
-  - Part of the [recommended recipe](./configuration/examples/recommended_recipe.md)
+  - Part of the [recommended recipe](./configuration/recommended_recipe.md)
 
 ### Simplified Settings Panel
 - The options are grouped by what drives the alarm state
@@ -170,7 +186,7 @@ None of this removes existing functionality, and all of it can be overridden or 
 - The bedtime sensor, calendars and people are now **Bedtime - Times of the Day Sensor**, **Occupancy - Calendars** and **Presence - People for Occupancy Based Arming**
 
 ## 📚 Documentation
-  - New [Recommended Recipe](configuration/examples/recommended_recipe.md) for a complete set up that handles day/night, leaving home and extended vacations.
+  - New [Recommended Recipe](configuration/recommended_recipe.md) for a complete set up that handles day/night, leaving home and extended vacations.
   - Help and support section extended and re-organized
   - Configuration section extended and re-organized
   - Access for agents improved and corrected

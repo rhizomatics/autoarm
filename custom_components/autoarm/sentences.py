@@ -19,7 +19,7 @@ from homeassistant.helpers.trigger import async_initialize_triggers, async_valid
 from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN, ChangeSource
-from .helpers import alarm_state_as_enum
+from .helpers import alarm_state_as_enum, time_of_day_kind
 
 if TYPE_CHECKING:
     from .autoarming import AlarmArmer, StateChange
@@ -61,7 +61,7 @@ SPOKEN_STATES: dict[AlarmControlPanelState, str] = {
 
 SPOKEN_SOURCES: dict[ChangeSource, str] = {
     ChangeSource.CALENDAR: "from the calendar",
-    ChangeSource.TOD: "by a times of the day sensor",
+    ChangeSource.TOD: "by a times of the day sensor or schedule",
     ChangeSource.MOBILE: "from a mobile notification action",
     ChangeSource.OCCUPANCY: "after a change in who's home",
     ChangeSource.BUTTON: "when a button was pressed",
@@ -189,7 +189,7 @@ def _reason(change: StateChange) -> str:
         if change.context.get("no_event_mode"):
             return "because the calendar event ended"
     if change.source == ChangeSource.TOD and change.context.get("summary"):
-        return f"by the times of the day sensor {change.context['summary']}"
+        return f"by the {time_of_day_kind(change.context.get('entity_id'))} {change.context['summary']}"
     return SPOKEN_SOURCES.get(change.source, "") if change.source else ""
 
 

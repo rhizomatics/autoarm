@@ -51,6 +51,21 @@ async def test_describes_time_of_day_sensor(hass: HomeAssistant) -> None:
     assert described["source"] == "times of the day sensor Bedtime"
 
 
+async def test_describes_schedule(hass: HomeAssistant) -> None:
+    described = _describer(hass)(
+        Mock(
+            data={
+                "entity_id": "alarm_control_panel.home",
+                "source": "tod",
+                "summary": "Bedtime",
+                "source_entity_id": "schedule.bedtime",
+            }
+        )
+    )
+
+    assert described["name"] == "Auto Arm (schedule Bedtime)"
+
+
 async def test_describes_alarm_state(hass: HomeAssistant) -> None:
     described = _describer(hass)(Mock(data={"entity_id": "select.frigate_profile", "alarm_state": "armed_away"}))
 

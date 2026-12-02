@@ -1,4 +1,5 @@
 import logging
+from unittest.mock import patch
 
 import pytest
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
@@ -122,3 +123,22 @@ def test_condition_error_logging_adaptor_error() -> None:
     # msg needs 2 %s because impl calls logger.error(msg, args_tuple, kwargs_dict)
     adaptor.error("%s %s", container)
     assert len(adaptor.condition_errors) == 1
+
+
+async def test_build_condition_validation_failure(hass_api: HomeAssistantAPI) -> None:
+    with (
+        patch(
+            "custom_components.autoarm.hass_api.condition_helper.async_validate_conditions_config",
+            side_effect=HomeAssistantError("invalid"),
+        ),
+        pytest.raises(HomeAssistantError),
+    ):
+        await hass_api.build_condition([{"condition": "state"}], validate=True)
+
+
+async def test_build_condition_with_nothing_to_test(hass_api: HomeAssistantAPI) -> None:
+    with (
+        patch("custom_components.autoarm.hass_api.condition_helper.async_conditions_from_config", return_value=None),
+        pytest.raises(ValueError, match="Invalid condition"),
+    ):
+        await hass_api.build_condition([])

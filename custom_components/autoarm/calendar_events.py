@@ -3,7 +3,7 @@ import datetime as dt
 import logging
 import re
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, cast, override
 
 import homeassistant.util.dt as dt_util
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
@@ -35,6 +35,8 @@ from .const import (
 if TYPE_CHECKING:
     from homeassistant.core import CALLBACK_TYPE
 
+    from .autoarming import AlarmArmer
+
 _LOGGER = logging.getLogger(__name__)
 
 # how far ahead to look for events added, edited or removed, to confirm whether they set the alarm
@@ -57,7 +59,7 @@ class TrackedCalendarEvent:
         calendar_id: str,
         event: CalendarEvent,
         arming_state: AlarmControlPanelState,
-        armer: AlarmArmer,  # type: ignore # ruff:ignore[undefined-name]
+        armer: AlarmArmer,
         hass: HomeAssistant,
     ) -> None:
         self.tracked_at: dt.datetime = dt_util.now()
@@ -67,7 +69,7 @@ class TrackedCalendarEvent:
         self.arming_state: AlarmControlPanelState = arming_state
         self.start_listener: CALLBACK_TYPE | None = None
         self.end_listener: CALLBACK_TYPE | None = None
-        self.armer: AlarmArmer = armer  # type: ignore # ruff:ignore[undefined-name]
+        self.armer: AlarmArmer = armer
         self.hass: HomeAssistant = hass
         self.previous_state: AlarmControlPanelState | None = armer.armed_state()
         self.track_status: str = "pending"
@@ -266,6 +268,7 @@ class TrackedCalendarEvent:
         unlisten(self.end_listener)
         self.end_listener = None
 
+    @override
     def __eq__(self, other: object) -> bool:
         """Compare two events based on underlying calendar event"""
         if not isinstance(other, TrackedCalendarEvent):
@@ -280,7 +283,7 @@ class TrackedCalendar:
         self,
         hass: HomeAssistant,
         calendar_config: ConfigType,
-        armer: AlarmArmer,  # type: ignore # ruff:ignore[undefined-name]
+        armer: AlarmArmer,
         app_health_tracker: AppHealthTracker,
     ) -> None:
         self.enabled = False
