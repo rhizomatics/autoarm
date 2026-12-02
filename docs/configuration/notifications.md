@@ -34,7 +34,7 @@ It offers:
 #### Priority
 
 - **Priority** can be set separately for three kinds of change
-    - **Scheduled changes** - Times of the Day sensor, calendar, sunrise or sunset, `low` unless changed
+    - **Scheduled changes** - Times of the Day sensor, Schedule, calendar, sunrise or sunset, `low` unless changed
     - **Occupancy changes** - people arriving or leaving, `medium` unless changed
     - **Manual changes** - alarm panel, button, mobile action or voice, `medium` unless changed
 
@@ -50,4 +50,4 @@ Define any of these as [Supernotify Scenarios](https://supernotify.rhizomatics.o
 
 ### YAML Notification Configuration
 
-This is a left-over from when everything was in YAML, and is now deprecated. The details are in the [advanced configuration](./advanced_config.md#advanced-notifications).
+This is a left-over from when everything was in YAML, and is now deprecated. The details are in the [advanced configuration](./advanced/advanced_config.md#yaml-notifications).

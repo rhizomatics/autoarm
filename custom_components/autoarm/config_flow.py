@@ -3,7 +3,7 @@
 import datetime as dt
 import re
 from collections.abc import Mapping
-from typing import Any
+from typing import Any, override
 
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_ENABLED, CONF_ENTITY_ID, CONF_SERVICE
@@ -143,7 +143,7 @@ CONF_FRIGATE_ENABLED = "frigate_enabled"
 CONF_FRIGATE_PROFILE_ENTITY = "frigate_profile_entity"
 
 DEFAULT_CALENDAR_OCCUPANCY_OVERRIDE_STATES: list[str] = ["disarmed", "armed_home", "armed_night", "armed_away"]
-RECIPE_URL = "https://autoarm.rhizomatics.org.uk/configuration/examples/recommended_recipe/"
+RECIPE_URL = "https://autoarm.rhizomatics.org.uk/configuration/recommended_recipe/"
 # My Home Assistant deep links into the built-in helpers that can stand in for a missing entity,
 # a stable redirect rather than a hardcoded frontend path: https://www.home-assistant.io/integrations/my/
 ALARM_PANEL_HELP_URL = "https://my.home-assistant.io/redirect/config_flow_start/?domain=template"
@@ -160,7 +160,7 @@ SETUP_HELP_PLACEHOLDERS: dict[str, str] = {
     "frigate_profiles_url": FRIGATE_PROFILES_URL,
 }
 OPTIONS_HELP_PLACEHOLDERS: dict[str, str] = {"recipe_url": RECIPE_URL, "frigate_profiles_url": FRIGATE_PROFILES_URL}
-# option holding the Times of the Day sensors for each alarm state, a daily period doesn't suit vacations
+# option holding the Times of the Day sensors and Schedules for each alarm state, a daily period doesn't suit vacations
 TIME_OF_DAY_OPTIONS: dict[str, str] = {
     f"time_of_day_{state}": state for state in PUBLIC_ALARM_STATES if state != "armed_vacation"
 }
@@ -181,7 +181,7 @@ def button_delay_option(use: str) -> str:
     return f"button_{use}_delay"
 
 
-# the bedtime sensor of the recommended recipe, asked for up front rather than in the Times of the Day section
+# the bedtime sensor or schedule of the recommended recipe, asked for up front rather than in the Times of the Day section
 CONF_BEDTIME_ENTITIES = "time_of_day_armed_night"
 
 
@@ -637,6 +637,7 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
     # 2 split no_event_mode into armed and disarmed end modes
     MINOR_VERSION = 2
 
+    @override
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Offer a quick recommended-recipe setup, or the full set of options up front."""
         await self.async_set_unique_id(DOMAIN)
@@ -767,6 +768,7 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
     @staticmethod
+    @override
     def async_get_options_flow(config_entry: ConfigEntry) -> AutoArmOptionsFlow:
         """Get the options flow for this handler."""
         return AutoArmOptionsFlow()
@@ -824,7 +826,7 @@ def _alarm_state_selector() -> Selector[SelectSelectorConfig]:
 
 
 def _time_of_day_selector() -> Selector[EntitySelectorConfig]:
-    return EntitySelector(EntitySelectorConfig(integration="tod", multiple=True))
+    return EntitySelector(EntitySelectorConfig(filter=[{"integration": "tod"}, {"domain": "schedule"}], multiple=True))
 
 
 def _sun_trigger_selector() -> Selector[SelectSelectorConfig]:

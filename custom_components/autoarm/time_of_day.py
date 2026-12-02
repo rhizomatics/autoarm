@@ -1,37 +1,62 @@
 import datetime as dt
 import logging
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
-from homeassistant.const import STATE_ON
-from homeassistant.core import Context, Event, EventStateChangedData, HomeAssistant, State
+from homeassistant.const import ATTR_ENTITY_ID, STATE_ON
+from homeassistant.core import Context, Event, EventStateChangedData, HomeAssistant, ServiceResponse, State, split_entity_id
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.util import dt as dt_util
 
 from .const import NO_CAL_EVENT_MODE_AUTO, NO_CAL_EVENT_MODE_AUTO_OCCUPANCY, NO_CAL_EVENT_MODE_AUTO_SUN, ChangeSource
 from .helpers import alarm_state_as_enum, child_context
 
+if TYPE_CHECKING:
+    from .autoarming import AlarmArmer
+
 _LOGGER = logging.getLogger(__name__)
+
+# days as keyed in a Schedule, by datetime weekday
+WEEKDAYS: list[str] = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+WEEK = dt.timedelta(days=7)
+
+
+def _since_week_start(day: int, time: dt.time) -> dt.timedelta:
+    return dt.timedelta(days=day, hours=time.hour, minutes=time.minute, seconds=time.second, microseconds=time.microsecond)
+
+
+def longest_gap(periods: list[tuple[dt.timedelta, dt.timedelta]]) -> dt.timedelta:
+    """Longest time between the weekly periods, including from the last of one week to the first of the next"""
+    if not periods:
+        return WEEK
+    periods = sorted(periods)
+    longest = dt.timedelta()
+    latest_end: dt.timedelta = periods[0][1]
+    for start, end in [*periods[1:], (periods[0][0] + WEEK, periods[0][1] + WEEK)]:
+        longest = max(longest, start - latest_end)
+        latest_end = max(latest_end, end)
+    return longest
 
 
 class TrackedTimeOfDay:
-    """Generate alarm state changes for a Home Assistant Times of the Day sensor
+    """Generate alarm state changes for a Home Assistant Times of the Day sensor or Schedule
 
-    The alarm is held at the sensor's state for the period it is on, unless a calendar event is live
+    The alarm is held at the sensor's or schedule's state for the period it is on, unless a calendar event is live
     """
 
     def __init__(
         self,
         entity_id: str,
         arming_state: AlarmControlPanelState,
-        armer: AlarmArmer,  # type: ignore # ruff:ignore[undefined-name]
+        armer: AlarmArmer,
         hass: HomeAssistant,
     ) -> None:
         self.entity_id: str = entity_id
         self.name: str = entity_id
         self.arming_state: AlarmControlPanelState = arming_state
-        self.armer: AlarmArmer = armer  # type: ignore # ruff:ignore[undefined-name]
+        self.armer: AlarmArmer = armer
         self.hass: HomeAssistant = hass
         self.active: bool = False
         self.ended_at: dt.datetime | None = None
@@ -44,12 +69,31 @@ class TrackedTimeOfDay:
         if state is not None and state.state == STATE_ON:
             self.active = True
             await self.start(state, None)
-        _LOGGER.debug("AUTOARM Now tracking times of the day sensor %s for %s", self.entity_id, self.arming_state)
+        _LOGGER.debug("AUTOARM Now tracking %s for %s", self.entity_id, self.arming_state)
 
     def shutdown(self) -> None:
         if self.listener:
             self.listener()
             self.listener = None
+
+    async def schedule_periods(self) -> list[tuple[dt.timedelta, dt.timedelta]] | None:
+        """Start and end of each period since the start of the week, or None if not a Schedule that can be read"""
+        if split_entity_id(self.entity_id)[0] != "schedule":
+            return None
+        try:
+            response: ServiceResponse = await self.hass.services.async_call(
+                "schedule", "get_schedule", {ATTR_ENTITY_ID: self.entity_id}, blocking=True, return_response=True
+            )
+        except HomeAssistantError as e:
+            _LOGGER.debug("AUTOARM Unable to read schedule %s: %s", self.entity_id, e)
+            return None
+        # a schedule that isn't there raises rather than being left out of the response
+        schedule: Any = cast("dict[str, Any]", response)[self.entity_id]
+        return [
+            (_since_week_start(day, period["from"]), _since_week_start(day, period["to"]))
+            for day, name in enumerate(WEEKDAYS)
+            for period in schedule[name]
+        ]
 
     async def on_sensor_change(self, event: Event[EventStateChangedData]) -> None:
         new_state: State | None = event.data["new_state"]
@@ -64,13 +108,15 @@ class TrackedTimeOfDay:
         else:
             self.ended_at = dt_util.now()
             await self.end(context)
+        # an edit to a schedule may not change its state, so picked up here
+        await self.armer.check_bedtime_gaps()
 
     async def start(self, state: State, context: Context | None) -> None:
-        _LOGGER.debug("AUTOARM Times of the day sensor %s turned on", self.entity_id)
+        _LOGGER.debug("AUTOARM Time of day %s turned on", self.entity_id)
         self.name = state.name
         self.previous_state = self.armer.armed_state()
         if self.armer.has_active_calendar_event():
-            _LOGGER.info("AUTOARM Times of the day sensor %s on, leaving state to the live calendar event", self.entity_id)
+            _LOGGER.info("AUTOARM Time of day %s on, leaving state to the live calendar event", self.entity_id)
             return
         await self.armer.arm(
             self.armer.time_of_day_state(self),
@@ -80,7 +126,7 @@ class TrackedTimeOfDay:
         )
 
     async def end(self, context: Context) -> None:
-        _LOGGER.debug("AUTOARM Times of the day sensor %s no longer on", self.entity_id)
+        _LOGGER.debug("AUTOARM Time of day %s no longer on", self.entity_id)
         if self.armer.has_active_calendar_event():
             _LOGGER.debug("AUTOARM No action on times of day end since calendar event active")
             return
@@ -104,7 +150,7 @@ class TrackedTimeOfDay:
             "no_event_mode": end_mode,
         }
         if end_mode == NO_CAL_EVENT_MODE_AUTO_SUN:
-            context = self.armer.cause(ChangeSource.TOD, self.name, context)
+            context = self.armer.cause(ChangeSource.TOD, self.name, context, source_entity_id=self.entity_id)
             await self.armer.reset_armed_state(
                 source=ChangeSource.TOD, context=context, change_context=change_context, force=True
             )

@@ -1,6 +1,6 @@
 """Binary sensor reporting whether AutoArm initialized without errors."""
 
-from typing import Any
+from typing import Any, override
 
 from homeassistant.components.binary_sensor import BinarySensorEntity, BinarySensorEntityDescription
 from homeassistant.const import EntityCategory, Platform
@@ -30,10 +30,12 @@ class AutoArmInitializedSensor(AutoArmEntity, BinarySensorEntity):
         super().__init__(armer, entry, Platform.BINARY_SENSOR, INITIALIZED)
 
     @property
-    def is_on(self) -> bool:  # type: ignore
+    @override
+    def is_on(self) -> bool:  # ty: ignore[incompatible-property-override]
         tracker = self.armer.app_health_tracker
         return tracker.initialized and not tracker.initialization_errors
 
     @property
-    def extra_state_attributes(self) -> dict[str, Any]:  # type: ignore
+    @override
+    def extra_state_attributes(self) -> dict[str, Any]:  # ty: ignore[incompatible-property-override]
         return dict(self.armer.app_health_tracker.initialization_errors)

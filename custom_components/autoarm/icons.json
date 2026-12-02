@@ -1,0 +1,34 @@
+{
+    "entity": {
+        "binary_sensor": {
+            "initialized": {
+                "default": "mdi:shield-check",
+                "state": {
+                    "off": "mdi:shield-alert"
+                }
+            }
+        },
+        "sensor": {
+            "failures": {
+                "default": "mdi:alert-circle-outline"
+            },
+            "last_intervention": {
+                "default": "mdi:hand-back-right"
+            },
+            "last_calendar_event": {
+                "default": "mdi:calendar-clock"
+            }
+        }
+    },
+    "services": {
+        "reload": {
+            "service": "mdi:reload"
+        },
+        "enquire_configuration": {
+            "service": "mdi:information-outline"
+        },
+        "reset_state": {
+            "service": "mdi:shield-sync"
+        }
+    }
+}
