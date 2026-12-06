@@ -82,7 +82,7 @@ jobs:
           - ha-version: "2026.6"
             python-version: "3.14"
             ha-override: "2026.6.*"
-          - ha-version: "2026.11"
+          - ha-version: "2026.12"
             python-version: "3.14"
 
     steps:

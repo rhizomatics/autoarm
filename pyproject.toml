@@ -121,6 +121,7 @@ ignore = [
 preview = true
 
 [tool.uv]
+prerelease = "disallow"
 exclude-newer = "7 days"
 exclude-newer-package = { ruff = "2 days", homeassistant = "2 days", pytest-homeassistant = "2 days", uv = "2 days", hass-nabucasa = "2 days" }
 add-bounds = "major"
