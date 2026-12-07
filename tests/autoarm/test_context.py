@@ -140,7 +140,9 @@ async def test_cause_event_names_calendar_event(hass: HomeAssistant, panel_actio
     causes = _capture_causes(hass)
     armer = _armer(hass, use_alarm_service=True)
 
-    await armer.arm(AlarmControlPanelState.ARMED_VACATION, source=ChangeSource.CALENDAR, change_context={"summary": "Skiing"})
+    await armer.arm(
+        AlarmControlPanelState.ARMED_VACATION, source=ChangeSource.CALENDAR, change_context={"summary": "Skiing"}
+    )
     await hass.async_block_till_done()
 
     assert causes[0].data["summary"] == "Skiing"

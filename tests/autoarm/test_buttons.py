@@ -51,9 +51,13 @@ async def test_button_from_options(hass: HomeAssistant, mock_notify: Any) -> Non
 
 
 async def test_button_delay_from_options(hass: HomeAssistant, mock_notify: Any) -> None:
-    entry = await _setup_entry(hass, {"button_armed_away": [BUTTON], "button_armed_away_delay": 120, "button_reset": []})
+    entry = await _setup_entry(
+        hass, {"button_armed_away": [BUTTON], "button_armed_away_delay": 120, "button_reset": []}
+    )
 
-    assert entry.runtime_data.buttons == {"armed_away": {CONF_ENTITY_ID: [BUTTON], CONF_DELAY_TIME: dt.timedelta(seconds=120)}}
+    assert entry.runtime_data.buttons == {
+        "armed_away": {CONF_ENTITY_ID: [BUTTON], CONF_DELAY_TIME: dt.timedelta(seconds=120)}
+    }
 
     hass.states.async_set(BUTTON, "on")
     await hass.async_block_till_done()

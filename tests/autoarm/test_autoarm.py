@@ -29,7 +29,9 @@ async def test_direct_arm_preserves_panel_attributes(hass: HomeAssistant) -> Non
     assert panel.attributes.get("icon") == "mdi:alarm-panel"
 
 
-async def test_forced_reset_never_sets_pending(hass: HomeAssistant, autoarmer: AlarmArmer, occupied: None, day: None) -> None:
+async def test_forced_reset_never_sets_pending(
+    hass: HomeAssistant, autoarmer: AlarmArmer, occupied: None, day: None
+) -> None:
     """A forced reset works out the state afresh, without moving the panel through pending on the way"""
     hass.states.async_set(entity_id=TEST_PANEL, new_state="armed_vacation")
     await hass.async_block_till_done()
@@ -37,7 +39,9 @@ async def test_forced_reset_never_sets_pending(hass: HomeAssistant, autoarmer: A
     panel_states: list[str] = []
     hass.bus.async_listen(
         "state_changed",
-        callback(lambda e: panel_states.append(e.data["new_state"].state) if e.data["entity_id"] == TEST_PANEL else None),
+        callback(
+            lambda e: panel_states.append(e.data["new_state"].state) if e.data["entity_id"] == TEST_PANEL else None
+        ),
     )
 
     # not forced, so held in vacation by the transition conditions
@@ -229,7 +233,9 @@ async def test_sun_triggers_are_independent(hass: HomeAssistant, autoarmer: Alar
     assert autoarmer.armed_state() != AlarmControlPanelState.PENDING
 
 
-async def test_leaving_ignored_when_unoccupied_trigger_off(hass: HomeAssistant, autoarmer: AlarmArmer, day: None) -> None:
+async def test_leaving_ignored_when_unoccupied_trigger_off(
+    hass: HomeAssistant, autoarmer: AlarmArmer, day: None
+) -> None:
     hass.states.async_set("person.tester_bob", "home")
     await hass.async_block_till_done()
     settled = autoarmer.armed_state()
@@ -242,7 +248,9 @@ async def test_leaving_ignored_when_unoccupied_trigger_off(hass: HomeAssistant, 
     assert settled != AlarmControlPanelState.ARMED_AWAY
 
 
-async def test_arriving_ignored_when_occupied_trigger_off(hass: HomeAssistant, autoarmer: AlarmArmer, day: None) -> None:
+async def test_arriving_ignored_when_occupied_trigger_off(
+    hass: HomeAssistant, autoarmer: AlarmArmer, day: None
+) -> None:
     hass.states.async_set("person.tester_bob", "not_home")
     await hass.async_block_till_done()
     autoarmer.interventions = []
@@ -277,7 +285,9 @@ async def test_on_sunrise_with_earliest_active_no_interventions(
     assert autoarmer.status["last_calculation"].attributes["source"] == "deferred from sunrise"
 
 
-async def test_latest_times_stand_in_for_sunrise_and_sunset(hass: HomeAssistant, autoarmer: AlarmArmer, occupied: None) -> None:
+async def test_latest_times_stand_in_for_sunrise_and_sunset(
+    hass: HomeAssistant, autoarmer: AlarmArmer, occupied: None
+) -> None:
     """The latest time runs the trigger as the sunrise or sunset that hasn't happened yet"""
     hass.states.async_set("sun.sun", "below_horizon")
     await autoarmer.reset_armed_state(source=ChangeSource.STARTUP)
@@ -401,7 +411,9 @@ async def test_night_is_between_evening_and_morning(
     assert autoarmer.is_night() is night
 
 
-async def test_startup_before_evening_waits_for_sunset_earliest(hass: HomeAssistant, night: None, occupied: None) -> None:
+async def test_startup_before_evening_waits_for_sunset_earliest(
+    hass: HomeAssistant, night: None, occupied: None
+) -> None:
     """Starting up after sunset but before sunset earliest is still day, with evening to come at that time"""
     hass.states.async_set(TEST_PANEL, "armed_night")
     await hass.async_block_till_done()
@@ -435,7 +447,9 @@ async def test_housekeeping_prunes_calendar_events(hass: HomeAssistant, local_ca
         hass,
         TEST_PANEL,
         occupancy={"default_state": {"day": "disarmed"}, "entity_id": ["person.tester_bob"]},
-        calendar_config={"calendars": [{"entity_id": "calendar.testing_calendar", "state_patterns": {"disarmed": ".*"}}]},
+        calendar_config={
+            "calendars": [{"entity_id": "calendar.testing_calendar", "state_patterns": {"disarmed": ".*"}}]
+        },
     )
     await autoarmer.initialize()
     cal_event: TrackedCalendarEvent | None = autoarmer.active_calendar_event()
@@ -514,7 +528,9 @@ async def test_latest_times_are_listened_for(hass: HomeAssistant) -> None:
 
 async def test_calendar_platform_failing(hass: HomeAssistant) -> None:
     autoarmer = AlarmArmer(hass, TEST_PANEL, calendar_config={"calendars": [{"entity_id": "calendar.family"}]})
-    with patch("custom_components.autoarm.autoarming.entity_platform.async_get_platforms", side_effect=RuntimeError("broken")):
+    with patch(
+        "custom_components.autoarm.autoarming.entity_platform.async_get_platforms", side_effect=RuntimeError("broken")
+    ):
         await autoarmer.initialize()
     autoarmer.shutdown()
 

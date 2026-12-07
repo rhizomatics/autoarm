@@ -57,7 +57,10 @@ async def test_evaluates_with_undefined_occupancy(hass_api: HomeAssistantAPI) ->
 
 
 async def test_evaluates_ignores_missing_vars(hass_api: HomeAssistantAPI) -> None:
-    condition = cv.CONDITIONS_SCHEMA({"condition": "template", "value_template": "{{ notification_priority == 'critical' }}"})
+    condition = cv.CONDITIONS_SCHEMA({
+        "condition": "template",
+        "value_template": "{{ notification_priority == 'critical' }}",
+    })
     checker = await hass_api.build_condition(condition, strict=False)
     assert checker is not None
     assert hass_api.evaluate_condition(checker) is False
@@ -65,7 +68,10 @@ async def test_evaluates_ignores_missing_vars(hass_api: HomeAssistantAPI) -> Non
 
 async def test_evaluates_detects_missing_vars(hass_api: HomeAssistantAPI) -> None:
 
-    condition = cv.CONDITIONS_SCHEMA({"condition": "template", "value_template": "{{ notification_priority == 'critical' }}"})
+    condition = cv.CONDITIONS_SCHEMA({
+        "condition": "template",
+        "value_template": "{{ notification_priority == 'critical' }}",
+    })
     with pytest.raises(ConditionError):
         await hass_api.build_condition(condition, strict=True, validate=True)
 

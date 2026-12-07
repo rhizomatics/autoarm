@@ -160,7 +160,9 @@ async def test_notify_supernotify_scenario(hass: HomeAssistant) -> None:
         "common": {"scenario": ["urgent"], "supernotify": True},
         "backstop": {},
     }
-    armer = AlarmArmer(hass, TEST_PANEL, notify_enabled=True, notify_action="notify.supernotify", notify_profiles=notify_config)
+    armer = AlarmArmer(
+        hass, TEST_PANEL, notify_enabled=True, notify_action="notify.supernotify", notify_profiles=notify_config
+    )
     calls: list[dict[str, Any]] = []
 
     @callback
@@ -198,7 +200,9 @@ async def test_notify_strips_notify_prefix_from_service(hass: HomeAssistant) -> 
     notify_config: ConfigType = {
         "backstop": {},
     }
-    armer = AlarmArmer(hass, TEST_PANEL, notify_enabled=True, notify_action="notify.mobile_app", notify_profiles=notify_config)
+    armer = AlarmArmer(
+        hass, TEST_PANEL, notify_enabled=True, notify_action="notify.mobile_app", notify_profiles=notify_config
+    )
     calls: list[dict[str, Any]] = []
 
     @callback
@@ -684,10 +688,19 @@ async def test_notify_send_message_without_targets_warns_and_is_skipped(
     notifier.app_health_tracker.record_runtime_error.assert_not_called()  # type: ignore
 
 
-def test_notify_with_targets_or_other_action_has_no_warning(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
-    Notifier({}, hass, Mock(spec=AppHealthTracker), notify_action="notify.send_message", notify_targets=["notify.phone"])
+def test_notify_with_targets_or_other_action_has_no_warning(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture
+) -> None:
+    Notifier(
+        {}, hass, Mock(spec=AppHealthTracker), notify_action="notify.send_message", notify_targets=["notify.phone"]
+    )
     Notifier({}, hass, Mock(spec=AppHealthTracker), notify_action="supernotify.notify")
-    Notifier({"backstop": {"target": ["notify.phone"]}}, hass, Mock(spec=AppHealthTracker), notify_action="notify.send_message")
+    Notifier(
+        {"backstop": {"target": ["notify.phone"]}},
+        hass,
+        Mock(spec=AppHealthTracker),
+        notify_action="notify.send_message",
+    )
     assert "No notifications will be sent" not in caplog.text
 
 
@@ -751,7 +764,9 @@ async def test_notify_supernotify_action_takes_data_at_top_level(hass: HomeAssis
 
     hass.services.async_register("supernotify", "notify", mock_handler)
     assert armer.notifier is not None
-    await armer.notifier.notify(ChangeSource.CALENDAR, AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_AWAY)
+    await armer.notifier.notify(
+        ChangeSource.CALENDAR, AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_AWAY
+    )
     await hass.async_block_till_done()
 
     [data] = calls
@@ -770,7 +785,9 @@ async def test_notify_supernotify_action_takes_data_at_top_level(hass: HomeAssis
 
 async def test_notify_uses_options_action_over_common_default(hass: HomeAssistant) -> None:
     """The action chosen in the options is used rather than the common profile's default notify.send_message."""
-    armer = AlarmArmer(hass, TEST_PANEL, notify_enabled=True, notify_action="notify.chosen", notify_profiles=NOTIFY_SCHEMA({}))
+    armer = AlarmArmer(
+        hass, TEST_PANEL, notify_enabled=True, notify_action="notify.chosen", notify_profiles=NOTIFY_SCHEMA({})
+    )
     calls: list[str] = []
 
     @callback
@@ -780,7 +797,9 @@ async def test_notify_uses_options_action_over_common_default(hass: HomeAssistan
     hass.services.async_register("notify", "chosen", mock_handler)
     hass.services.async_register("notify", "send_message", mock_handler)
     assert armer.notifier is not None
-    await armer.notifier.notify(ChangeSource.CALENDAR, AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_AWAY)
+    await armer.notifier.notify(
+        ChangeSource.CALENDAR, AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_AWAY
+    )
     await hass.async_block_till_done()
 
     assert calls == ["chosen"]
@@ -788,7 +807,9 @@ async def test_notify_uses_options_action_over_common_default(hass: HomeAssistan
 
 async def test_notify_profile_service_beats_options_action(hass: HomeAssistant) -> None:
     notify_config: ConfigType = NOTIFY_SCHEMA({"quiet": {"service": "notify.quiet_service", "source": ["calendar"]}})
-    armer = AlarmArmer(hass, TEST_PANEL, notify_enabled=True, notify_action="notify.chosen", notify_profiles=notify_config)
+    armer = AlarmArmer(
+        hass, TEST_PANEL, notify_enabled=True, notify_action="notify.chosen", notify_profiles=notify_config
+    )
     calls: list[str] = []
 
     @callback
@@ -798,7 +819,9 @@ async def test_notify_profile_service_beats_options_action(hass: HomeAssistant) 
     hass.services.async_register("notify", "chosen", mock_handler)
     hass.services.async_register("notify", "quiet_service", mock_handler)
     assert armer.notifier is not None
-    await armer.notifier.notify(ChangeSource.CALENDAR, AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_AWAY)
+    await armer.notifier.notify(
+        ChangeSource.CALENDAR, AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_AWAY
+    )
     await hass.async_block_till_done()
 
     assert calls == ["quiet_service"]
@@ -943,7 +966,9 @@ async def test_no_state_scenarios_without_supernotify_or_state(hass: HomeAssista
         (ChangeSource.STARTUP, None),
     ],
 )
-async def test_supernotify_priority_by_kind_of_change(hass: HomeAssistant, source: ChangeSource, priority: str | None) -> None:
+async def test_supernotify_priority_by_kind_of_change(
+    hass: HomeAssistant, source: ChangeSource, priority: str | None
+) -> None:
     calls = _supernotify_calls(hass)
     notifier = Notifier(
         {"backstop": {}},
@@ -1002,7 +1027,9 @@ async def test_priorities_from_options(hass: HomeAssistant) -> None:
     assert [call.get("priority") for call in calls] == ["high", "medium", "low"]
 
 
-async def test_yaml_notify_section_raises_deprecation_repair(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
+async def test_yaml_notify_section_raises_deprecation_repair(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture
+) -> None:
     assert await async_setup_component(hass, DOMAIN, {DOMAIN: {"notify": {"quiet": {"data": {"priority": "low"}}}}})
     await hass.async_block_till_done()
 

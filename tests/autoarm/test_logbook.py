@@ -23,7 +23,9 @@ def _describer(hass: HomeAssistant) -> Callable[[Any], dict[str, Any]]:
 
 
 async def test_describes_source(hass: HomeAssistant) -> None:
-    described = _describer(hass)(Mock(data={"entity_id": "alarm_control_panel.home", "source": "sunset", "summary": None}))
+    described = _describer(hass)(
+        Mock(data={"entity_id": "alarm_control_panel.home", "source": "sunset", "summary": None})
+    )
 
     assert described == {
         "name": "Auto Arm (sunset)",
@@ -44,7 +46,9 @@ async def test_describes_calendar_event(hass: HomeAssistant) -> None:
 
 
 async def test_describes_time_of_day_sensor(hass: HomeAssistant) -> None:
-    described = _describer(hass)(Mock(data={"entity_id": "alarm_control_panel.home", "source": "tod", "summary": "Bedtime"}))
+    described = _describer(hass)(
+        Mock(data={"entity_id": "alarm_control_panel.home", "source": "tod", "summary": "Bedtime"})
+    )
 
     assert described["name"] == "Auto Arm (times of the day sensor Bedtime)"
     assert described["message"] == "triggered by times of the day sensor Bedtime"

@@ -230,7 +230,9 @@ def _top_level_fields(
 ) -> dict[Any, Any]:
     """Alarm panel plus the recommended-recipe entities, shared by every setup path and the options flow."""
     alarm_panel_marker = (
-        vol.Required(CONF_ALARM_PANEL, default=alarm_panel_default) if alarm_panel_default else vol.Required(CONF_ALARM_PANEL)
+        vol.Required(CONF_ALARM_PANEL, default=alarm_panel_default)
+        if alarm_panel_default
+        else vol.Required(CONF_ALARM_PANEL)
     )
     return {
         alarm_panel_marker: EntitySelector(EntitySelectorConfig(domain="alarm_control_panel")),
@@ -291,7 +293,9 @@ async def _section_fields(hass: HomeAssistant, options: Mapping[str, Any]) -> di
                     default=options.get(notify_priority_option(kind), NOTIFY_PRIORITY_DEFAULTS[kind]),
                 ): SelectSelector(
                     SelectSelectorConfig(
-                        options=SUPERNOTIFY_PRIORITIES, mode=SelectSelectorMode.DROPDOWN, translation_key="notify_priority"
+                        options=SUPERNOTIFY_PRIORITIES,
+                        mode=SelectSelectorMode.DROPDOWN,
+                        translation_key="notify_priority",
                     )
                 )
                 for kind in NOTIFY_PRIORITY_SOURCES
@@ -306,8 +310,14 @@ async def _section_fields(hass: HomeAssistant, options: Mapping[str, Any]) -> di
 
     return {
         # never filled in with the stored code, so that isn't sent back out to a browser
-        vol.Optional(CONF_PANEL_CODE): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="off")),
-        **({vol.Optional(CONF_PANEL_CODE_CLEAR, default=False): BooleanSelector()} if options.get(CONF_PANEL_CODE) else {}),
+        vol.Optional(CONF_PANEL_CODE): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="off")
+        ),
+        **(
+            {vol.Optional(CONF_PANEL_CODE_CLEAR, default=False): BooleanSelector()}
+            if options.get(CONF_PANEL_CODE)
+            else {}
+        ),
         vol.Required("assist_options"): section(
             vol.Schema({
                 vol.Required(
@@ -417,7 +427,9 @@ async def _section_fields(hass: HomeAssistant, options: Mapping[str, Any]) -> di
                 ),
                 vol.Optional(
                     CONF_CALENDAR_NOTIFY_GRACE_SECONDS,
-                    default=options.get(CONF_CALENDAR_NOTIFY_GRACE_SECONDS, int(DEFAULT_CALENDAR_NOTIFY_GRACE.total_seconds())),
+                    default=options.get(
+                        CONF_CALENDAR_NOTIFY_GRACE_SECONDS, int(DEFAULT_CALENDAR_NOTIFY_GRACE.total_seconds())
+                    ),
                 ): _seconds_selector(),
                 vol.Optional(
                     CONF_CALENDAR_CONFIRM_CHANGES,
@@ -483,7 +495,9 @@ async def _section_fields(hass: HomeAssistant, options: Mapping[str, Any]) -> di
                 ): BooleanSelector(),
                 vol.Optional(
                     CONF_CALENDAR_OCCUPANCY_OVERRIDE_STATES,
-                    default=options.get(CONF_CALENDAR_OCCUPANCY_OVERRIDE_STATES, DEFAULT_CALENDAR_OCCUPANCY_OVERRIDE_STATES),
+                    default=options.get(
+                        CONF_CALENDAR_OCCUPANCY_OVERRIDE_STATES, DEFAULT_CALENDAR_OCCUPANCY_OVERRIDE_STATES
+                    ),
                 ): SelectSelector(
                     SelectSelectorConfig(
                         options=PUBLIC_ALARM_STATES,
@@ -572,7 +586,9 @@ def _frigate_section(hass: HomeAssistant, options: Mapping[str, Any]) -> dict[An
 
 def _matchable_profiles(hass: HomeAssistant, options: Mapping[str, Any]) -> list[str]:
     """Profiles of the select that will be used, the Frigate integration's own unless overridden"""
-    return frigate_profiles(hass, options.get(CONF_FRIGATE_PROFILE_ENTITY) or next(iter(frigate_profile_selects(hass)), None))
+    return frigate_profiles(
+        hass, options.get(CONF_FRIGATE_PROFILE_ENTITY) or next(iter(frigate_profile_selects(hass)), None)
+    )
 
 
 def _settle_frigate_profiles(hass: HomeAssistant, data: dict[str, Any]) -> None:
@@ -725,7 +741,9 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
         occupancy_defaults = occupancy_config.get(CONF_OCCUPANCY_DEFAULT, {})
 
         calendar_config = import_data.get(CONF_CALENDAR_CONTROL, {})
-        calendar_entities = [cal[CONF_ENTITY_ID] for cal in calendar_config.get(CONF_CALENDARS, []) if CONF_ENTITY_ID in cal]
+        calendar_entities = [
+            cal[CONF_ENTITY_ID] for cal in calendar_config.get(CONF_CALENDARS, []) if CONF_ENTITY_ID in cal
+        ]
         no_event_mode = calendar_config.get(CONF_CALENDAR_NO_EVENT, NO_CAL_EVENT_MODE_AUTO)
 
         notify_config = import_data.get(CONF_NOTIFY, {})
@@ -817,7 +835,9 @@ class AutoArmOptionsFlow(OptionsFlow):
 
 
 def _seconds_selector(minimum: int = 0) -> Selector[NumberSelectorConfig]:
-    return NumberSelector(NumberSelectorConfig(min=minimum, max=3600, mode=NumberSelectorMode.BOX, unit_of_measurement="s"))
+    return NumberSelector(
+        NumberSelectorConfig(min=minimum, max=3600, mode=NumberSelectorMode.BOX, unit_of_measurement="s")
+    )
 
 
 def _alarm_state_selector() -> Selector[SelectSelectorConfig]:
@@ -830,7 +850,9 @@ def _time_of_day_selector() -> Selector[EntitySelectorConfig]:
 
 def _sun_trigger_selector() -> Selector[SelectSelectorConfig]:
     return SelectSelector(
-        SelectSelectorConfig(options=SUN_TRIGGER_OPTIONS, mode=SelectSelectorMode.DROPDOWN, translation_key="sun_trigger")
+        SelectSelectorConfig(
+            options=SUN_TRIGGER_OPTIONS, mode=SelectSelectorMode.DROPDOWN, translation_key="sun_trigger"
+        )
     )
 
 

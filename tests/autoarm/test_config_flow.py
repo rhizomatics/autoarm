@@ -110,7 +110,9 @@ async def test_quick_setup_presets_supernotify_when_installed(hass: HomeAssistan
 
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "quick_setup"})
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_ALARM_PANEL: "alarm_control_panel.home"})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_ALARM_PANEL: "alarm_control_panel.home"}
+    )
 
     assert result["options"][CONF_NOTIFY_ACTION] == "supernotify.notify"
 
@@ -120,7 +122,9 @@ async def test_quick_setup_without_supernotify(hass: HomeAssistant, mock_notify:
 
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"next_step_id": "quick_setup"})
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_ALARM_PANEL: "alarm_control_panel.home"})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_ALARM_PANEL: "alarm_control_panel.home"}
+    )
 
     assert result["options"][CONF_NOTIFY_ACTION] == "notify.send_message"
 
@@ -424,7 +428,9 @@ async def test_options_flow_limits_mobile_actions_to_users(
     hass: HomeAssistant, setup_autoarm: MockConfigEntry, hass_admin_user: MockUser
 ) -> None:
     """Users who can log in are offered, and one since removed is still shown, to be taken off"""
-    hass.config_entries.async_update_entry(setup_autoarm, options={**setup_autoarm.options, CONF_MOBILE_ACTION_USERS: ["gone"]})
+    hass.config_entries.async_update_entry(
+        setup_autoarm, options={**setup_autoarm.options, CONF_MOBILE_ACTION_USERS: ["gone"]}
+    )
     result = await hass.config_entries.options.async_init(setup_autoarm.entry_id)
 
     data_schema = result["data_schema"]
@@ -441,7 +447,8 @@ async def test_options_flow_limits_mobile_actions_to_users(
         {
             CONF_ALARM_PANEL: "alarm_control_panel.new_panel",
             **{
-                f"{name}_options": {} for name in ("assist", "button", "calendar", "sun", "presence", "advanced", "time_of_day")
+                f"{name}_options": {}
+                for name in ("assist", "button", "calendar", "sun", "presence", "advanced", "time_of_day")
             },
             "notify_options": {CONF_MOBILE_ACTION_USERS: [hass_admin_user.id]},
         },

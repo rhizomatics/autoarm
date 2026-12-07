@@ -82,7 +82,9 @@ async def test_options_offer_supernotify_fields(hass: HomeAssistant, setup_autoa
         assert fields[priority].config["options"] == ["critical", "high", "medium", "low", "minimum"]
 
 
-async def test_options_without_supernotify_keep_plain_targets(hass: HomeAssistant, setup_autoarm: MockConfigEntry) -> None:
+async def test_options_without_supernotify_keep_plain_targets(
+    hass: HomeAssistant, setup_autoarm: MockConfigEntry
+) -> None:
     fields = _notify_fields(await hass.config_entries.options.async_init(setup_autoarm.entry_id))
 
     assert CONF_NOTIFY_TARGETS in fields

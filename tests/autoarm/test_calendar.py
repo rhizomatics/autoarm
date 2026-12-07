@@ -56,7 +56,9 @@ async def calendar_with_holiday_event(
     return simple_tracked_calendar
 
 
-async def test_calendar_finds_alarm_states(simple_tracked_calendar: TrackedCalendar, local_calendar: CalendarEntity) -> None:
+async def test_calendar_finds_alarm_states(
+    simple_tracked_calendar: TrackedCalendar, local_calendar: CalendarEntity
+) -> None:
     await local_calendar.async_create_event(
         dtstart=dt_util.now() - dt.timedelta(minutes=2),
         dtend=dt_util.now() + dt.timedelta(minutes=2),
@@ -343,7 +345,9 @@ def test_calendar_matches_state_name_in_any_case(simple_tracked_calendar: Tracke
 
 
 @pytest.mark.parametrize("summary", ["Farming day", "Pending ARMING", "triggered", "rearmed_vacationer"])
-def test_calendar_ignores_transient_states_and_partial_names(simple_tracked_calendar: TrackedCalendar, summary: str) -> None:
+def test_calendar_ignores_transient_states_and_partial_names(
+    simple_tracked_calendar: TrackedCalendar, summary: str
+) -> None:
     assert simple_tracked_calendar.match_event(summary, None) is None
 
 
@@ -392,7 +396,10 @@ async def test_calendar_confirms_edits_in_and_out_and_deletion(
 
     when = f"{start:%a %d %b %H:%M}"
     for summary, message in (
-        ("Birthday on Boat armed_vacation", f"Birthday on Boat armed_vacation ({when}) will set the alarm to Armed Vacation"),
+        (
+            "Birthday on Boat armed_vacation",
+            f"Birthday on Boat armed_vacation ({when}) will set the alarm to Armed Vacation",
+        ),
         ("Birthday on Boat armed_away", f"Birthday on Boat armed_away ({when}) will set the alarm to Armed Away"),
         ("Birthday on Boat", f"Birthday on Boat ({when}) will no longer set the alarm to Armed Away"),
         ("Birthday on Boat ARMED_AWAY", f"Birthday on Boat ARMED_AWAY ({when}) will set the alarm to Armed Away"),
@@ -445,7 +452,11 @@ async def test_calendar_follows_state_change_of_live_event(
     mock_armer_real_hass.arm.reset_mock()  # type: ignore
     await local_calendar.async_update_event(
         tracked.event.uid,  # type: ignore
-        {EVENT_START: tracked.event.start_datetime_local, EVENT_END: tracked.event.end_datetime_local, "summary": "Away"},
+        {
+            EVENT_START: tracked.event.start_datetime_local,
+            EVENT_END: tracked.event.end_datetime_local,
+            "summary": "Away",
+        },
     )
     await calendar_with_holiday_event.on_timed_poll(dt_util.now())
 

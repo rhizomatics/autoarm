@@ -56,7 +56,9 @@ async def test_default_transitions_for_occupied_night(
     )
     selected: list[str] = []
     for state in ("disarmed", "armed_home", "armed_night"):
-        checker = await hass_api.build_condition(cv.CONDITIONS_SCHEMA(DEFAULT_TRANSITIONS[state]), validate=True, name=state)
+        checker = await hass_api.build_condition(
+            cv.CONDITIONS_SCHEMA(DEFAULT_TRANSITIONS[state]), validate=True, name=state
+        )
         assert checker
         if hass_api.evaluate_condition(checker, condition_variables):
             selected.append(state)

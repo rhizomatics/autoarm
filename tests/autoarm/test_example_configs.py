@@ -79,7 +79,9 @@ async def test_supplemental_config_installed(
     preconfigured_autoarm: ConfigEntry,
 ) -> None:
     """Test supplemental YAML config with pre-existing ConfigEntry picks up YAML-only settings."""
-    config: dict[Any, Any] = await hass.async_add_executor_job(load_yaml_config_file, str(EXAMPLES_ROOT / "typical.yaml"))
+    config: dict[Any, Any] = await hass.async_add_executor_job(
+        load_yaml_config_file, str(EXAMPLES_ROOT / "typical.yaml")
+    )
     assert await async_setup_component(hass, DOMAIN, config)
     await hass.async_block_till_done()
 
@@ -125,7 +127,9 @@ async def test_legacy_config_installed(
     preconfigured_autoarm: ConfigEntry,
 ) -> None:
     """Test legacy full YAML config with pre-existing ConfigEntry ignores YAML core settings."""
-    config: dict[Any, Any] = await hass.async_add_executor_job(load_yaml_config_file, str(EXAMPLES_ROOT / "legacy.yaml"))
+    config: dict[Any, Any] = await hass.async_add_executor_job(
+        load_yaml_config_file, str(EXAMPLES_ROOT / "legacy.yaml")
+    )
     assert await async_setup_component(hass, DOMAIN, config)
     await hass.async_block_till_done()
 
@@ -172,7 +176,9 @@ async def test_legacy_config_fresh_install(
     alarm_panel: str,
 ) -> None:
     """Test legacy full YAML config without ConfigEntry triggers import flow."""
-    config: dict[Any, Any] = await hass.async_add_executor_job(load_yaml_config_file, str(EXAMPLES_ROOT / "legacy.yaml"))
+    config: dict[Any, Any] = await hass.async_add_executor_job(
+        load_yaml_config_file, str(EXAMPLES_ROOT / "legacy.yaml")
+    )
     assert await async_setup_component(hass, DOMAIN, config)
     await hass.async_block_till_done()
 

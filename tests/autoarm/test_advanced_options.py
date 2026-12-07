@@ -73,7 +73,9 @@ async def test_rate_limit_from_options(hass: HomeAssistant, mock_notify: Any) ->
     assert entry.runtime_data.rate_limiter.window == dt.timedelta(seconds=30)
     assert entry.runtime_data.rate_limiter.max_calls == 2
 
-    response = await hass.services.async_call(DOMAIN, "enquire_configuration", None, blocking=True, return_response=True)
+    response = await hass.services.async_call(
+        DOMAIN, "enquire_configuration", None, blocking=True, return_response=True
+    )
     assert response is not None
     assert response["rate_limit"] == {"period": "30 seconds", "max_calls": 2}
 

@@ -52,12 +52,15 @@ class HomeAssistantAPI:
         if self._hass is None:
             raise ValueError("HomeAssistant not available")
         capturing_logger: ConditionErrorLoggingAdaptor = ConditionErrorLoggingAdaptor(_LOGGER)
-        condition_variables: ConditionVariables = ConditionVariables(None, None, False, AlarmControlPanelState.PENDING, {})
+        condition_variables: ConditionVariables = ConditionVariables(
+            None, None, False, AlarmControlPanelState.PENDING, {}
+        )
         cond_list: list[ConfigType]
         try:
             if validate:
                 cond_list = cast(
-                    "list[ConfigType]", await condition_helper.async_validate_conditions_config(self._hass, condition_config)
+                    "list[ConfigType]",
+                    await condition_helper.async_validate_conditions_config(self._hass, condition_config),
                 )
             else:
                 cond_list = condition_config
@@ -99,7 +102,9 @@ class HomeAssistantAPI:
             _LOGGER.error("AUTOARM Condition eval failed: %s", e)
             raise
 
-    def fire_event(self, event_name: str, event_data: dict[str, Any] | None = None, context: Context | None = None) -> None:
+    def fire_event(
+        self, event_name: str, event_data: dict[str, Any] | None = None, context: Context | None = None
+    ) -> None:
         if self._hass is not None:
             _LOGGER.debug("AUTOARM Firing %s event: %s", event_name, event_data)
             self._hass.bus.async_fire(f"{DOMAIN}_{event_name}", event_data, context=context)

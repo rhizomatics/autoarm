@@ -73,11 +73,15 @@ async def async_track_frigate_profile(
             return
         available: list[str] = select.attributes.get(ATTR_OPTIONS, [])
         profile = (
-            profiles[panel.state] if panel.state in profiles else match_profile(panel.state, available) or FRIGATE_NO_PROFILE
+            profiles[panel.state]
+            if panel.state in profiles
+            else match_profile(panel.state, available) or FRIGATE_NO_PROFILE
         )
         if profile not in available:
             # gone from Frigate, so back to the base config rather than staying on the profile of an earlier state
-            _LOGGER.warning("AUTOARM No Frigate profile %s on %s for alarm state %s", profile, profile_select, panel.state)
+            _LOGGER.warning(
+                "AUTOARM No Frigate profile %s on %s for alarm state %s", profile, profile_select, panel.state
+            )
             profile = FRIGATE_NO_PROFILE
         if profile == select.state:
             return
@@ -85,7 +89,9 @@ async def async_track_frigate_profile(
         context = context or Context()
         if context.origin_event is None:
             # the logbook takes the first event of a context as its cause, otherwise that's the select action
-            hass.bus.async_fire(EVENT_TRIGGERED, {ATTR_ENTITY_ID: profile_select, "alarm_state": panel.state}, context=context)
+            hass.bus.async_fire(
+                EVENT_TRIGGERED, {ATTR_ENTITY_ID: profile_select, "alarm_state": panel.state}, context=context
+            )
         try:
             await hass.services.async_call(
                 SELECT_DOMAIN,

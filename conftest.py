@@ -143,7 +143,10 @@ async def test_config_calendars(hass: HomeAssistant) -> None:
     await hass.async_block_till_done()
     for cal_name in ("family_events", "alarm_control"):
         config_entry = MockConfigEntry(
-            domain=LOCAL_CALENDAR_DOMAIN, title=cal_name, state=ConfigEntryState.LOADED, data={CONF_CALENDAR_NAME: cal_name}
+            domain=LOCAL_CALENDAR_DOMAIN,
+            title=cal_name,
+            state=ConfigEntryState.LOADED,
+            data={CONF_CALENDAR_NAME: cal_name},
         )
         config_entry.runtime_data = AsyncMock(spec=LocalCalendarStore)
         config_entry.runtime_data.async_load.return_value = ""
@@ -214,8 +217,12 @@ class MockAction(BaseNotificationService):
 @pytest.fixture
 def mock_notify(hass: HomeAssistant) -> MockAction:
     mock_action: MockAction = MockAction()
-    hass.services.async_register("notify", "send_message", mock_action.async_handle, supports_response=SupportsResponse.NONE)
-    hass.services.async_register("notify", "supernotify", mock_action.async_handle, supports_response=SupportsResponse.NONE)
+    hass.services.async_register(
+        "notify", "send_message", mock_action.async_handle, supports_response=SupportsResponse.NONE
+    )
+    hass.services.async_register(
+        "notify", "supernotify", mock_action.async_handle, supports_response=SupportsResponse.NONE
+    )
 
     return mock_action
 

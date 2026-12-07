@@ -53,7 +53,8 @@ class Notifier:
         # YAML profile data (common or per-profile) can still override individual keys
         self.notify_data: dict[str, Any] = notify_data or {}
         if (
-            (self.notify_action or self.notify_profiles.get(NOTIFY_COMMON, {}).get(CONF_SERVICE)) == "notify.send_message"
+            (self.notify_action or self.notify_profiles.get(NOTIFY_COMMON, {}).get(CONF_SERVICE))
+            == "notify.send_message"
             and not self.notify_targets
             and not self.notify_target
             and not any(profile.get(CONF_TARGET) for profile in self.notify_profiles.values())
@@ -180,9 +181,7 @@ class Notifier:
                         changed_by = f"{source_name} {kind}" if source_name else kind
                     else:
                         changed_by = source.capitalize()
-                    message = (
-                        f"Alarm state changed from {friendly_state(from_state)} to {friendly_state(to_state)} by {changed_by}"
-                    )
+                    message = f"Alarm state changed from {friendly_state(from_state)} to {friendly_state(to_state)} by {changed_by}"
                 else:
                     message = "Alarm control panel operation complete"
 
