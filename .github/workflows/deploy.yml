@@ -53,7 +53,6 @@ jobs:
       uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
     - name: Install dependencies
       run: |
-        sudo apt-get install pngquant
         uv sync
     - name: Ruff lint
       if: github.event_name != 'pull_request'
@@ -109,7 +108,6 @@ jobs:
       uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
     - name: Install dependencies
       run: |
-        sudo apt-get install pngquant
         # the docs build needs the integration's own dependencies too, as schemagen imports homeassistant
         uv sync --group docs
     - name: Download pytest test results
