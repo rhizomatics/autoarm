@@ -24,7 +24,10 @@ async def _armer(hass: HomeAssistant) -> AlarmArmer:
         TEST_PANEL,
         use_alarm_service=False,
         buttons={
-            AlarmControlPanelState.ARMED_AWAY: {CONF_ENTITY_ID: [AWAY_BUTTON], CONF_DELAY_TIME: dt.timedelta(seconds=120)},
+            AlarmControlPanelState.ARMED_AWAY: {
+                CONF_ENTITY_ID: [AWAY_BUTTON],
+                CONF_DELAY_TIME: dt.timedelta(seconds=120),
+            },
             ATTR_RESET: {CONF_ENTITY_ID: [RESET_BUTTON]},
         },
     )

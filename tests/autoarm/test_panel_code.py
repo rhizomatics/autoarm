@@ -90,7 +90,9 @@ async def test_options_flow_stores_code_encrypted_and_never_offers_it_back(
     assert entry.runtime_data._panel_code is None
 
 
-async def test_code_given_to_panel_actions_and_kept_out_of_logs(hass: HomeAssistant, caplog: pytest.LogCaptureFixture) -> None:
+async def test_code_given_to_panel_actions_and_kept_out_of_logs(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture
+) -> None:
     caplog.set_level(logging.DEBUG)
     calls = _panel_actions(hass)
     hass.states.async_set(TEST_PANEL, "disarmed")
@@ -100,7 +102,9 @@ async def test_code_given_to_panel_actions_and_kept_out_of_logs(hass: HomeAssist
     await hass.async_block_till_done()
 
     assert calls[0].data["code"] == "1234"
-    assert "1234" not in "".join(r.getMessage() for r in caplog.records if r.name.startswith("custom_components.autoarm"))
+    assert "1234" not in "".join(
+        r.getMessage() for r in caplog.records if r.name.startswith("custom_components.autoarm")
+    )
 
 
 async def test_no_code_given_when_none_set(hass: HomeAssistant) -> None:

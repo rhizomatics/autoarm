@@ -276,7 +276,9 @@ async def async_setup(
 
     if has_alarm_panel and not existing_entries:
         _LOGGER.info("AUTOARM Triggering import of YAML configuration to ConfigEntry")
-        hass.async_create_task(hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_IMPORT}, data=yaml_config))
+        hass.async_create_task(
+            hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_IMPORT}, data=yaml_config)
+        )
     elif has_alarm_panel and existing_entries:
         _LOGGER.warning("AUTOARM YAML core config present but ConfigEntry already exists; ignoring YAML core settings")
         ir.async_create_issue(
@@ -290,7 +292,9 @@ async def async_setup(
 
     async def reload_service_handler(service_call: ServiceCall) -> None:
         """Reload yaml entities."""
-        _LOGGER.info("AUTOARM Reloading %s.%s component, data %s", service_call.domain, service_call.service, service_call.data)
+        _LOGGER.info(
+            "AUTOARM Reloading %s.%s component, data %s", service_call.domain, service_call.service, service_call.data
+        )
         try:
             fresh_config = await async_integration_yaml_config(hass, DOMAIN)
         except HomeAssistantError as err:
@@ -483,7 +487,9 @@ def _build_armer_from_entry(
     calendar_list: list[ConfigType] = [
         {
             CONF_ENTITY_ID: cal_entity_id,
-            CONF_CALENDAR_POLL_INTERVAL: int(entry.options.get(CONF_CALENDAR_POLL_MINUTES, DEFAULT_CALENDAR_POLL_MINUTES)),
+            CONF_CALENDAR_POLL_INTERVAL: int(
+                entry.options.get(CONF_CALENDAR_POLL_MINUTES, DEFAULT_CALENDAR_POLL_MINUTES)
+            ),
             CONF_CALENDAR_EVENT_STATES: _calendar_state_patterns(entry.options, cal_entity_id),
             CONF_CALENDAR_CONFIRM: entry.options.get(CONF_CALENDAR_CONFIRM_CHANGES, True),
             CONF_CALENDAR_ARM_ONLY: cal_entity_id in entry.options.get(CONF_CALENDAR_ARM_ONLY_ENTITIES, []),
@@ -491,7 +497,9 @@ def _build_armer_from_entry(
         for cal_entity_id in calendar_entities
     ]
 
-    time_of_day: dict[str, list[str]] = {state: entry.options.get(option, []) for option, state in TIME_OF_DAY_OPTIONS.items()}
+    time_of_day: dict[str, list[str]] = {
+        state: entry.options.get(option, []) for option, state in TIME_OF_DAY_OPTIONS.items()
+    }
 
     calendar_config: ConfigType = {}
     # Times of the Day sensors and Schedules share the calendar end modes
@@ -541,7 +549,8 @@ def _build_armer_from_entry(
         notify_custom_target=entry.options.get(CONF_NOTIFY_CUSTOM_TARGET),
         notify_deliveries=entry.options.get(CONF_NOTIFY_DELIVERIES),
         notify_priorities={
-            kind: entry.options.get(notify_priority_option(kind), default) for kind, default in NOTIFY_PRIORITY_DEFAULTS.items()
+            kind: entry.options.get(notify_priority_option(kind), default)
+            for kind, default in NOTIFY_PRIORITY_DEFAULTS.items()
         },
         notify_data=entry.options.get(CONF_NOTIFY_DATA, {}),
         rate_limit=_rate_limit_from_options(entry.options),
@@ -578,7 +587,9 @@ def _frigate_profile_entity(hass: HomeAssistant, options: Mapping[str, Any]) -> 
         _LOGGER.warning("AUTOARM Frigate profiles on, but no Frigate profile select found")
         return None
     if len(selects) > 1:
-        _LOGGER.warning("AUTOARM Using Frigate profile select %s, choose another in the options from %s", selects[0], selects)
+        _LOGGER.warning(
+            "AUTOARM Using Frigate profile select %s, choose another in the options from %s", selects[0], selects
+        )
     return selects[0]
 
 
@@ -607,7 +618,9 @@ def _migrate_yaml_buttons(hass: HomeAssistant, entry: AutoArmConfigEntry, yaml_c
     hass.config_entries.async_update_entry(entry, options=options)
 
 
-def _migrate_yaml_delays_and_rate_limit(hass: HomeAssistant, entry: AutoArmConfigEntry, yaml_config: ConfigType) -> None:
+def _migrate_yaml_delays_and_rate_limit(
+    hass: HomeAssistant, entry: AutoArmConfigEntry, yaml_config: ConfigType
+) -> None:
     """Copy the occupancy delays and rate limit from YAML into the options, the first time round"""
     yaml_delays: dict[str, dt.timedelta] = (yaml_config.get(CONF_OCCUPANCY) or {}).get(CONF_DELAY_TIME) or {}
     yaml_rate_limit: ConfigType = yaml_config.get(CONF_RATE_LIMIT) or {}
@@ -648,7 +661,9 @@ def _migrate_yaml_calendar_control(hass: HomeAssistant, entry: AutoArmConfigEntr
             calendar.get(CONF_CALENDAR_POLL_INTERVAL, DEFAULT_CALENDAR_POLL_MINUTES) for calendar in yaml_calendars
         )
     if CONF_CALENDAR_NOTIFY_GRACE in yaml_calendar_control:
-        found[CONF_CALENDAR_NOTIFY_GRACE_SECONDS] = int(yaml_calendar_control[CONF_CALENDAR_NOTIFY_GRACE].total_seconds())
+        found[CONF_CALENDAR_NOTIFY_GRACE_SECONDS] = int(
+            yaml_calendar_control[CONF_CALENDAR_NOTIFY_GRACE].total_seconds()
+        )
     migrated: dict[str, Any] = {option: value for option, value in found.items() if option not in entry.options}
     if migrated:
         _LOGGER.info("AUTOARM Migrated calendar control from YAML to the options: %s", migrated)
@@ -909,7 +924,9 @@ class AlarmArmer:
 
     async def initialize(self) -> None:
         """Async initialization"""
-        _LOGGER.info("AUTOARM occupied=%s, state=%s, calendars=%s", self.is_occupied(), self.armed_state(), len(self.calendars))
+        _LOGGER.info(
+            "AUTOARM occupied=%s, state=%s, calendars=%s", self.is_occupied(), self.armed_state(), len(self.calendars)
+        )
 
         self.initialize_alarm_panel()
         await self.initialize_frigate()
@@ -1051,7 +1068,9 @@ class AlarmArmer:
         """Configure occupants, and listen for changes in their state"""
         if self.occupants:
             _LOGGER.info("AUTOARM Occupancy determined by %s", ",".join(self.occupants))
-            self.unsubscribes.append(async_track_state_change_event(self.hass, self.occupants, self.on_occupancy_change))
+            self.unsubscribes.append(
+                async_track_state_change_event(self.hass, self.occupants, self.on_occupancy_change)
+            )
         else:
             _LOGGER.info("AUTOARM Occupancy not configured")
 
@@ -1076,7 +1095,9 @@ class AlarmArmer:
                     setup_button(ATTR_RESET, entity_id, partial(self.on_reset_button, delay))
                 else:
                     setup_button(
-                        button_use, entity_id, partial(self.on_alarm_state_button, AlarmControlPanelState(button_use), delay)
+                        button_use,
+                        entity_id,
+                        partial(self.on_alarm_state_button, AlarmControlPanelState(button_use), delay),
                     )
 
     async def initialize_calendar(self) -> None:
@@ -1085,7 +1106,9 @@ class AlarmArmer:
         if not self.calendar_configs:
             return
         try:
-            platforms: list[entity_platform.EntityPlatform] = entity_platform.async_get_platforms(self.hass, CALENDAR_DOMAIN)
+            platforms: list[entity_platform.EntityPlatform] = entity_platform.async_get_platforms(
+                self.hass, CALENDAR_DOMAIN
+            )
             if platforms:
                 platform: entity_platform.EntityPlatform = platforms[0]
             else:
@@ -1170,7 +1193,9 @@ class AlarmArmer:
                     _LOGGER.error(f"AUTOARM Transition {state_str} conditions fails Home Assistant schema check {vi}")
                     error = f"Schema error {vi}"
                 except ConditionError as ce:
-                    _LOGGER.error(f"AUTOARM Transition {state_str} conditions fails Home Assistant condition check {ce}")
+                    _LOGGER.error(
+                        f"AUTOARM Transition {state_str} conditions fails Home Assistant condition check {ce}"
+                    )
                     if hasattr(ce, "message"):
                         error = str(ce.message)  # type: ignore[attr-defined,unused-ignore]
                     elif hasattr(ce, "error") and hasattr(ce.error, "message"):  # type: ignore[attr-defined,unused-ignore]
@@ -1179,7 +1204,9 @@ class AlarmArmer:
                         error = str(ce)
                 except Exception as e:
                     self.app_health_tracker.record_initialization_error(stage)
-                    _LOGGER.exception("AUTOARM Disabling transition %s with error validating %s", state_str, condition_config)
+                    _LOGGER.exception(
+                        "AUTOARM Disabling transition %s with error validating %s", state_str, condition_config
+                    )
                     error = f"Unknown exception {e}"
             if error:
                 _LOGGER.warning(f"AUTOARM raising report issue for {error} on {state_str}")
@@ -1260,7 +1287,8 @@ class AlarmArmer:
         """
         return (
             self.calendar_occupancy_ends_away
-            and calendar_event.arming_state in (AlarmControlPanelState.ARMED_AWAY, AlarmControlPanelState.ARMED_VACATION)
+            and calendar_event.arming_state
+            in (AlarmControlPanelState.ARMED_AWAY, AlarmControlPanelState.ARMED_VACATION)
             and calendar_event.ends_today()
             and self.is_occupied() is True
             and self.last_arrival is not None
@@ -1422,7 +1450,9 @@ class AlarmArmer:
             return AlarmControlPanelState.PENDING
         return alarm_state
 
-    def _extract_event(self, event: Event[EventStateChangedData]) -> tuple[str | None, str | None, str | None, dict[str, str]]:
+    def _extract_event(
+        self, event: Event[EventStateChangedData]
+    ) -> tuple[str | None, str | None, str | None, dict[str, str]]:
         old = new = None
         new_attributes: dict[str, str] = {}
         entity_id = event.data.get("entity_id")
@@ -1496,7 +1526,9 @@ class AlarmArmer:
                         and active_calendar_event.is_recurring()
                         and str(cal_state) in self.calendar_occupancy_override_states
                     ):
-                        _LOGGER.debug("AUTOARM Allowing occupancy reset for recurring overridable calendar event %s", cal_state)
+                        _LOGGER.debug(
+                            "AUTOARM Allowing occupancy reset for recurring overridable calendar event %s", cal_state
+                        )
                     elif intervention is None and not must_change_state:
                         # automatic resets leave the event's state, or a manual change made during it, alone
                         _LOGGER.debug("AUTOARM Ignoring reset while calendar event active")
@@ -1523,7 +1555,9 @@ class AlarmArmer:
                         end_mode: str = await self.calendar_end_mode(ended_state)
                         target_state: AlarmControlPanelState | None = None
                         if end_mode == NO_CAL_EVENT_MODE_MANUAL:
-                            _LOGGER.debug("AUTOARM Ignoring reset after a %s calendar event ended, in manual mode", ended_state)
+                            _LOGGER.debug(
+                                "AUTOARM Ignoring reset after a %s calendar event ended, in manual mode", ended_state
+                            )
                             reset_decision = "ignore_for_calendar_manual_default"
                             return existing_state
                         if end_mode == NO_CAL_EVENT_MODE_AUTO_OCCUPANCY:
@@ -1544,7 +1578,9 @@ class AlarmArmer:
                                 context=context,
                             )
                             return state
-                        _LOGGER.debug("AUTOARM Reset after a %s calendar event ended, worked out automatically", ended_state)
+                        _LOGGER.debug(
+                            "AUTOARM Reset after a %s calendar event ended, worked out automatically", ended_state
+                        )
 
             active_time_of_day: TrackedTimeOfDay | None = None if active_calendar_event else self.active_time_of_day()
             if active_time_of_day:
@@ -1571,7 +1607,10 @@ class AlarmArmer:
                 intervention
                 or source in (ChangeSource.CALENDAR, ChangeSource.TOD, ChangeSource.OCCUPANCY)
                 or must_change_state
-                or (self.is_unoccupied() and state in (AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_HOME))
+                or (
+                    self.is_unoccupied()
+                    and state in (AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_HOME)
+                )
             ):
                 _LOGGER.debug("AUTOARM Ignoring previous interventions")
             else:
@@ -1595,7 +1634,11 @@ class AlarmArmer:
                 state = await self.arm(
                     state,
                     source=source,
-                    change_context={**(change_context or {}), "reset_decision": reset_decision, "caller": "reset_armed_state"},
+                    change_context={
+                        **(change_context or {}),
+                        "reset_decision": reset_decision,
+                        "caller": "reset_armed_state",
+                    },
                     context=context,
                 )
 
@@ -1608,7 +1651,9 @@ class AlarmArmer:
                     "new_state": str(state),
                     "old_state": str(existing_state),
                     "source": f"deferred from {source}" if "deferred_from" in (change_context or {}) else str(source),
-                    "active_calendar_event": deobjectify(active_calendar_event.event) if active_calendar_event else None,
+                    "active_calendar_event": deobjectify(active_calendar_event.event)
+                    if active_calendar_event
+                    else None,
                     "occupied": self.is_occupied(),
                     "night": self.is_night(),
                     "bedtime": self.is_bedtime(),
@@ -1797,7 +1842,9 @@ class AlarmArmer:
                         context=context,
                     )
 
-                _LOGGER.info("AUTOARM Setting %s from %s to %s for %s", self.alarm_panel, existing_state, arming_state, source)
+                _LOGGER.info(
+                    "AUTOARM Setting %s from %s to %s for %s", self.alarm_panel, existing_state, arming_state, source
+                )
                 if self.notifier and source and arming_state:
                     if source == ChangeSource.CALENDAR:
                         # calendar changes often come in pairs, such as one event ending right as
@@ -2002,7 +2049,11 @@ class AlarmArmer:
         source: ChangeSource = ChangeSource.MOBILE
         context: Context = child_context(event.context)
         action: str | None = event.data.get("action")
-        if action in MOBILE_ACTIONS and self.mobile_action_users and event.context.user_id not in self.mobile_action_users:
+        if (
+            action in MOBILE_ACTIONS
+            and self.mobile_action_users
+            and event.context.user_id not in self.mobile_action_users
+        ):
             _LOGGER.warning(
                 "AUTOARM Ignoring mobile action %s from user %s, not an allowed user", action, event.context.user_id
             )
@@ -2014,7 +2065,11 @@ class AlarmArmer:
                 await self.arm(
                     AlarmControlPanelState.DISARMED,
                     source=source,
-                    change_context={"caller": "on_mobile_action", "event_data": event.data, "event_type": event.event_type},
+                    change_context={
+                        "caller": "on_mobile_action",
+                        "event_data": event.data,
+                        "event_type": event.event_type,
+                    },
                     context=context,
                 )
             case "ALARM_PANEL_RESET":
@@ -2027,7 +2082,11 @@ class AlarmArmer:
                 await self.arm(
                     AlarmControlPanelState.ARMED_AWAY,
                     source=source,
-                    change_context={"caller": "on_mobile_action", "event_data": event.data, "event_type": event.event_type},
+                    change_context={
+                        "caller": "on_mobile_action",
+                        "event_data": event.data,
+                        "event_type": event.event_type,
+                    },
                     context=context,
                 )
             case _:
@@ -2098,7 +2157,8 @@ class AlarmArmer:
         else:
             state_before: AlarmControlPanelState = self.armed_state()
             await self.reset_armed_state(
-                intervention=self.record_intervention(source=ChangeSource.BUTTON, state=None, context=context), context=context
+                intervention=self.record_intervention(source=ChangeSource.BUTTON, state=None, context=context),
+                context=context,
             )
             if self.notifier and self.armed_state() == state_before:
                 # no change of state to be notified, so the press would otherwise go unanswered
@@ -2134,14 +2194,21 @@ class AlarmArmer:
             )
             return
         _LOGGER.debug(
-            "AUTOARM Occupancy state Change: %s, state:%s->%s, event: %s, attrs:%s", entity_id, old, new, event, new_attributes
+            "AUTOARM Occupancy state Change: %s, state:%s->%s, event: %s, attrs:%s",
+            entity_id,
+            old,
+            new,
+            event,
+            new_attributes,
         )
         # every arrival or departure re-evaluates, as transitions can depend on who in particular is home
         arrived: bool = new == STATE_HOME
         if arrived and old not in (None, STATE_UNKNOWN, STATE_UNAVAILABLE):
             self.last_arrival = dt_util.now()
         if (arrived and not self.occupied_trigger) or (not arrived and not self.unoccupied_trigger):
-            _LOGGER.debug("AUTOARM Occupancy change ignored, %s trigger is off", "occupied" if arrived else "unoccupied")
+            _LOGGER.debug(
+                "AUTOARM Occupancy change ignored, %s trigger is off", "occupied" if arrived else "unoccupied"
+            )
             return
         context: Context = child_context(event.context)
         if new in self.occupied_delay:
@@ -2203,7 +2270,9 @@ class AlarmArmer:
     async def housekeeping(self, triggered_at: dt.datetime) -> None:
         _LOGGER.debug("AUTOARM Housekeeping starting, triggered at %s", triggered_at)
         now = dt_util.now()
-        self.interventions = [i for i in self.interventions if now < i.created_at + dt.timedelta(minutes=self.intervention_ttl)]
+        self.interventions = [
+            i for i in self.interventions if now < i.created_at + dt.timedelta(minutes=self.intervention_ttl)
+        ]
         for cal in self.calendars:
             async with cal.poll_lock:
                 await cal.prune_events()

@@ -94,7 +94,8 @@ async def test_unknown_command(autoarmer: AlarmArmer) -> None:
 
 async def test_help_points_at_docs(autoarmer: AlarmArmer) -> None:
     assert (
-        await async_respond(autoarmer, "help", Context()) == "Help on using Auto Arm is at https://autoarm.rhizomatics.org.uk"
+        await async_respond(autoarmer, "help", Context())
+        == "Help on using Auto Arm is at https://autoarm.rhizomatics.org.uk"
     )
 
 
@@ -107,7 +108,9 @@ async def test_why_before_any_change(hass: HomeAssistant) -> None:
     )
 
 
-async def test_why_after_occupancy_change(hass: HomeAssistant, autoarmer: AlarmArmer, day: None, unoccupied: None) -> None:
+async def test_why_after_occupancy_change(
+    hass: HomeAssistant, autoarmer: AlarmArmer, day: None, unoccupied: None
+) -> None:
     await _panel_starts(hass, autoarmer, "disarmed")
     await autoarmer.reset_armed_state(source=ChangeSource.OCCUPANCY)
     when = dt_util.now().strftime("%H:%M")
@@ -138,7 +141,9 @@ async def test_why_after_calendar_event(hass: HomeAssistant, autoarmer: AlarmArm
 
 async def test_why_after_time_of_day_sensor(hass: HomeAssistant, autoarmer: AlarmArmer) -> None:
     await _panel_starts(hass, autoarmer, "disarmed")
-    await autoarmer.arm(AlarmControlPanelState.ARMED_NIGHT, source=ChangeSource.TOD, change_context={"summary": "Bedtime"})
+    await autoarmer.arm(
+        AlarmControlPanelState.ARMED_NIGHT, source=ChangeSource.TOD, change_context={"summary": "Bedtime"}
+    )
 
     assert explain(autoarmer).endswith("by the times of the day sensor Bedtime.")
 

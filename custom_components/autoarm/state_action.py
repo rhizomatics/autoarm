@@ -34,12 +34,18 @@ async def async_track_state_action(
         _LOGGER.error("AUTOARM State change action is invalid, and won't be run: %s", e)
         return None
     # queued so that a display shows the changes in the order they happened
-    script = Script(hass, sequence, "Auto Arm state change action", DOMAIN, script_mode=SCRIPT_MODE_QUEUED, logger=_LOGGER)
+    script = Script(
+        hass, sequence, "Auto Arm state change action", DOMAIN, script_mode=SCRIPT_MODE_QUEUED, logger=_LOGGER
+    )
 
     async def on_panel_change(event: Event[EventStateChangedData]) -> None:
         old = event.data["old_state"]
         new = event.data["new_state"]
-        if new is None or new.state in (STATE_UNAVAILABLE, STATE_UNKNOWN) or (old is not None and old.state == new.state):
+        if (
+            new is None
+            or new.state in (STATE_UNAVAILABLE, STATE_UNKNOWN)
+            or (old is not None and old.state == new.state)
+        ):
             return
         _LOGGER.debug("AUTOARM Running state change action for %s-->%s", old.state if old else None, new.state)
         try:

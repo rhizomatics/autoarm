@@ -34,7 +34,12 @@ async def _setup_logbook(hass: HomeAssistant) -> None:
 
 async def _panel_entry(hass_ws_client: WebSocketGenerator, start: dt.datetime, state: str) -> dict[str, Any]:
     client = await hass_ws_client()
-    await client.send_json({"id": 1, "type": "logbook/get_events", "start_time": start.isoformat(), "entity_ids": [TEST_PANEL]})
+    await client.send_json({
+        "id": 1,
+        "type": "logbook/get_events",
+        "start_time": start.isoformat(),
+        "entity_ids": [TEST_PANEL],
+    })
     response = await client.receive_json()
     return next(e for e in response["result"] if e.get("state") == state)
 

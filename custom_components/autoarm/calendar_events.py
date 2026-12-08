@@ -147,7 +147,11 @@ class TrackedCalendarEvent:
             if (
                 occupied is False
                 and target_state
-                in (AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_HOME, AlarmControlPanelState.ARMED_NIGHT)
+                in (
+                    AlarmControlPanelState.DISARMED,
+                    AlarmControlPanelState.ARMED_HOME,
+                    AlarmControlPanelState.ARMED_NIGHT,
+                )
                 and current_state in (AlarmControlPanelState.ARMED_AWAY)
             ):
                 _LOGGER.debug(
@@ -160,7 +164,11 @@ class TrackedCalendarEvent:
                 occupied is True
                 and target_state in (AlarmControlPanelState.ARMED_AWAY)
                 and current_state
-                in (AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_HOME, AlarmControlPanelState.ARMED_NIGHT)
+                in (
+                    AlarmControlPanelState.DISARMED,
+                    AlarmControlPanelState.ARMED_HOME,
+                    AlarmControlPanelState.ARMED_NIGHT,
+                )
             ):
                 _LOGGER.debug(
                     "AUTOARM Calendar event %s: present occupancy override cancelling calendar change to %s",
@@ -231,7 +239,9 @@ class TrackedCalendarEvent:
             await self.armer.arm(target_state, source=ChangeSource.CALENDAR, change_context=change_context)
         elif end_mode in AlarmControlPanelState:
             _LOGGER.info("AUTOARM Calendar event %s ended, and returning to fixed state %s", self.id, end_mode)
-            await self.armer.arm(alarm_state_as_enum(end_mode), source=ChangeSource.CALENDAR, change_context=change_context)
+            await self.armer.arm(
+                alarm_state_as_enum(end_mode), source=ChangeSource.CALENDAR, change_context=change_context
+            )
         else:
             _LOGGER.debug("AUTOARM Reinstate previous state on calendar event end in manual mode")
             await self.armer.arm(self.previous_state, source=ChangeSource.CALENDAR, change_context=change_context)
@@ -337,7 +347,9 @@ class TrackedCalendar:
                 await self.match_events()
                 await self.confirm_changes()
                 # calendar state changes on edits affecting current or next event, so poll then too
-                self.state_listener = async_track_state_change_event(self.hass, [self.entity_id], self.on_calendar_state_change)
+                self.state_listener = async_track_state_change_event(
+                    self.hass, [self.entity_id], self.on_calendar_state_change
+                )
 
         except Exception as _e:
             self.app_health_tracker.record_runtime_error()
@@ -391,7 +403,9 @@ class TrackedCalendar:
         for event_id, (state, summary, start, _end) in current.items():
             was_state: str | None = known[event_id][0] if event_id in known else None
             if state and state != was_state:
-                await self.notify_change(f"{summary} ({start:%a %d %b %H:%M}) will set the alarm to {friendly_state(state)}")
+                await self.notify_change(
+                    f"{summary} ({start:%a %d %b %H:%M}) will set the alarm to {friendly_state(state)}"
+                )
             elif was_state and not state:
                 await self.notify_change(
                     f"{summary} ({start:%a %d %b %H:%M}) will no longer set the alarm to {friendly_state(was_state)}"
@@ -407,7 +421,10 @@ class TrackedCalendar:
         _LOGGER.info("AUTOARM Calendar %s: %s", self.entity_id, message)
         if self.armer.notifier:
             await self.armer.notifier.notify(
-                ChangeSource.CALENDAR, from_state=self.armer.armed_state(), message=message, title="Alarm calendar change"
+                ChangeSource.CALENDAR,
+                from_state=self.armer.armed_state(),
+                message=message,
+                title="Alarm calendar change",
             )
 
     def has_active_event(self) -> bool:
@@ -563,7 +580,9 @@ class TrackedCalendar:
 
         if min_start and max_end:
             live_event_ids: list[str] = [
-                e.uid for e in await self.calendar_entity.async_get_events(self.hass, min_start, max_end) if e.uid is not None
+                e.uid
+                for e in await self.calendar_entity.async_get_events(self.hass, min_start, max_end)
+                if e.uid is not None
             ]
             for tevent in self.tracked_events.values():
                 if tevent.event.uid not in live_event_ids:

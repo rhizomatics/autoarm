@@ -5,7 +5,15 @@ from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
 from homeassistant.const import ATTR_ENTITY_ID, STATE_ON
-from homeassistant.core import Context, Event, EventStateChangedData, HomeAssistant, ServiceResponse, State, split_entity_id
+from homeassistant.core import (
+    Context,
+    Event,
+    EventStateChangedData,
+    HomeAssistant,
+    ServiceResponse,
+    State,
+    split_entity_id,
+)
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.util import dt as dt_util
@@ -24,7 +32,9 @@ WEEK = dt.timedelta(days=7)
 
 
 def _since_week_start(day: int, time: dt.time) -> dt.timedelta:
-    return dt.timedelta(days=day, hours=time.hour, minutes=time.minute, seconds=time.second, microseconds=time.microsecond)
+    return dt.timedelta(
+        days=day, hours=time.hour, minutes=time.minute, seconds=time.second, microseconds=time.microsecond
+    )
 
 
 def longest_gap(periods: list[tuple[dt.timedelta, dt.timedelta]]) -> dt.timedelta:
@@ -165,4 +175,6 @@ class TrackedTimeOfDay:
             )
         else:
             _LOGGER.debug("AUTOARM Reinstate previous state on times of day end in manual mode")
-            await self.armer.arm(self.previous_state, source=ChangeSource.TOD, change_context=change_context, context=context)
+            await self.armer.arm(
+                self.previous_state, source=ChangeSource.TOD, change_context=change_context, context=context
+            )

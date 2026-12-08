@@ -119,7 +119,9 @@ def _apply_notify_defaults(config: dict[str, Any]) -> dict[str, Any]:
         # backward compatible with old fixed pair profiles
         config.setdefault(NOTIFY_QUIET, {CONF_STATE: PUBLIC_ALARM_STATES})
         config.setdefault(NOTIFY_NORMAL, {CONF_STATE: PUBLIC_ALARM_STATES})
-    sources: list[str] = [s for profile in config.values() for s in profile.get(CONF_SOURCE, []) if not profile.get(CONF_STATE)]
+    sources: list[str] = [
+        s for profile in config.values() for s in profile.get(CONF_SOURCE, []) if not profile.get(CONF_STATE)
+    ]
 
     if NOTIFY_QUIET in config:
         if not config[NOTIFY_QUIET].get(CONF_SOURCE):
@@ -193,7 +195,9 @@ CALENDAR_SCHEMA = vol.Schema({
     },
 })
 CALENDAR_CONTROL_SCHEMA = vol.Schema({
-    vol.Optional(CONF_CALENDAR_NO_EVENT, default=NO_CAL_EVENT_MODE_AUTO): vol.All(vol.Lower, vol.In(NO_CAL_EVENT_OPTIONS)),
+    vol.Optional(CONF_CALENDAR_NO_EVENT, default=NO_CAL_EVENT_MODE_AUTO): vol.All(
+        vol.Lower, vol.In(NO_CAL_EVENT_OPTIONS)
+    ),
     # override no_event_mode for events of one kind ending
     vol.Optional(CONF_CALENDAR_ARMED_END): vol.All(vol.Lower, vol.In(NO_CAL_EVENT_OPTIONS)),
     vol.Optional(CONF_CALENDAR_DISARMED_END): vol.All(vol.Lower, vol.In(NO_CAL_EVENT_OPTIONS)),
@@ -204,7 +208,10 @@ CALENDAR_CONTROL_SCHEMA = vol.Schema({
 })
 
 CONF_TRANSITIONS = "transitions"
-TRANSITION_SCHEMA = vol.Schema({vol.Optional(CONF_ALIAS): cv.string, vol.Required(CONF_CONDITIONS): cv.CONDITIONS_SCHEMA})
+TRANSITION_SCHEMA = vol.Schema({
+    vol.Optional(CONF_ALIAS): cv.string,
+    vol.Required(CONF_CONDITIONS): cv.CONDITIONS_SCHEMA,
+})
 
 CONF_BUTTONS = "buttons"
 BUTTON_OPTIONS = [ATTR_RESET, *ALARM_STATES]
@@ -229,7 +236,9 @@ CONF_OCCUPANCY_DEFAULT = "default_state"
 OCCUPANCY_SCHEMA = vol.Schema({
     vol.Optional(CONF_ENTITY_ID): vol.All(cv.ensure_list, [cv.entity_id]),
     vol.Optional(CONF_OCCUPANCY_DEFAULT): {vol.In([CONF_DAY, CONF_NIGHT]): vol.In(ALARM_STATES)},
-    vol.Optional(CONF_DELAY_TIME): {vol.In([STATE_HOME, STATE_NOT_HOME]): vol.All(cv.time_period, cv.positive_timedelta)},
+    vol.Optional(CONF_DELAY_TIME): {
+        vol.In([STATE_HOME, STATE_NOT_HOME]): vol.All(cv.time_period, cv.positive_timedelta)
+    },
 })
 
 CONF_DIURNAL = "diurnal"
@@ -283,7 +292,8 @@ DEFAULT_TRANSITIONS: dict[str, str | list[str]] = {
     "armed_home": [
         "{{ autoarm.computed }}",
         (
-            NIGHT_STATE_TEMPLATE + "{{ (autoarm.day and autoarm.occupied and autoarm.occupied_daytime_state == 'armed_home') or"
+            NIGHT_STATE_TEMPLATE
+            + "{{ (autoarm.day and autoarm.occupied and autoarm.occupied_daytime_state == 'armed_home') or"
             " ( autoarm.night and autoarm.occupied and night_state == 'armed_home' ) or"
             " ( autoarm.day and autoarm.occupied is none ) }}"
         ),

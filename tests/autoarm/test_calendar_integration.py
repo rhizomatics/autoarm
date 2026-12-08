@@ -156,7 +156,9 @@ async def test_calendar_dead_events(local_calendar: CalendarEntity, hass: HomeAs
     assert panel_state(hass) == AlarmControlPanelState.ARMED_AWAY
 
 
-async def test_calendar_near_future_event(local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any) -> None:
+async def test_calendar_near_future_event(
+    local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any
+) -> None:
     start = dt_util.now() + dt.timedelta(seconds=2)
     end = start + dt.timedelta(days=1) - dt.timedelta(seconds=1)
     await local_calendar.async_create_event(
@@ -171,7 +173,9 @@ async def test_calendar_near_future_event(local_calendar: CalendarEntity, hass: 
     assert panel_state(hass) == AlarmControlPanelState.ARMED_VACATION
 
 
-async def test_calendar_event_ending_shortly(local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any) -> None:
+async def test_calendar_event_ending_shortly(
+    local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any
+) -> None:
     hass.states.async_set("person.tenant", "home", {"friendly_name": "Jill"})
 
     start: dt.datetime = dt_util.start_of_local_day()
@@ -357,7 +361,9 @@ async def test_event_ending_uses_the_mode_for_its_kind(
     assert panel_state(hass) == AlarmControlPanelState.ARMED_AWAY
 
 
-async def test_calendar_event_ending_fixed_mode(local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any) -> None:
+async def test_calendar_event_ending_fixed_mode(
+    local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any
+) -> None:
     hass.states.async_set("person.tenant", "home", {"friendly_name": "Jill"})
 
     start = dt_util.start_of_local_day()
@@ -377,7 +383,9 @@ async def test_calendar_event_ending_fixed_mode(local_calendar: CalendarEntity, 
     assert panel_state(hass) == AlarmControlPanelState.DISARMED
 
 
-async def test_calendar_event_ending_manual_mode(local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any) -> None:
+async def test_calendar_event_ending_manual_mode(
+    local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any
+) -> None:
     hass.states.async_set("person.tenant", "home", {"friendly_name": "Jill"})
 
     start: dt.datetime = dt_util.start_of_local_day()
@@ -482,7 +490,9 @@ async def test_sunrise_trigger_off_ignores_sunrise(hass: HomeAssistant, mock_not
     assert panel_state(hass) == AlarmControlPanelState.ARMED_NIGHT
 
 
-async def test_calendar_multiple_calendars(local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any) -> None:
+async def test_calendar_multiple_calendars(
+    local_calendar: CalendarEntity, hass: HomeAssistant, mock_notify: Any
+) -> None:
     start_of_day: dt.datetime = dt_util.start_of_local_day()
     end_of_day: dt.datetime = start_of_day + dt.timedelta(days=1) - dt.timedelta(seconds=1)
     await local_calendar.async_create_event(
@@ -591,7 +601,9 @@ async def test_coming_home_ends_away_event_on_its_last_day(local_calendar: Calen
     assert not armer.has_active_calendar_event()
 
 
-async def test_only_an_arrival_ends_away_event_on_its_last_day(local_calendar: CalendarEntity, hass: HomeAssistant) -> None:
+async def test_only_an_arrival_ends_away_event_on_its_last_day(
+    local_calendar: CalendarEntity, hass: HomeAssistant
+) -> None:
     """Someone always reported as home, such as without location sharing, doesn't end the event, only a real arrival."""
     start_of_day = dt_util.start_of_local_day()
     await local_calendar.async_create_event(
@@ -746,7 +758,9 @@ async def test_reset_after_event_ended_today_uses_its_end_mode(
     assert panel_state(hass) == AlarmControlPanelState.ARMED_HOME
 
 
-async def test_calendar_event_start_not_occupied_uses_armed_away(local_calendar: CalendarEntity, hass: HomeAssistant) -> None:
+async def test_calendar_event_start_not_occupied_uses_armed_away(
+    local_calendar: CalendarEntity, hass: HomeAssistant
+) -> None:
     """Calendar event with overridable state arms to armed_away when nobody is home."""
     start_of_day = dt_util.start_of_local_day()
     end_of_day = start_of_day + dt.timedelta(days=1) - dt.timedelta(seconds=1)

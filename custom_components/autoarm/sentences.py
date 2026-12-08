@@ -30,7 +30,11 @@ _LOGGER = logging.getLogger(__name__)
 ALARM = "[the] (alarm|security system|burglar alarm)"
 AUTOARM = "(auto arm|autoarm)"
 SENTENCES: dict[str, list[str]] = {
-    AlarmControlPanelState.ARMED_AWAY: [f"arm {ALARM}", f"arm {ALARM} [in|to] away [mode]", f"set {ALARM} to away [mode]"],
+    AlarmControlPanelState.ARMED_AWAY: [
+        f"arm {ALARM}",
+        f"arm {ALARM} [in|to] away [mode]",
+        f"set {ALARM} to away [mode]",
+    ],
     AlarmControlPanelState.ARMED_HOME: [f"arm {ALARM} [in|to] home [mode]", f"set {ALARM} to home [mode]"],
     AlarmControlPanelState.ARMED_NIGHT: [f"arm {ALARM} [in|to|for] [the] night [mode]", f"set {ALARM} to night [mode]"],
     AlarmControlPanelState.ARMED_VACATION: [
@@ -97,7 +101,10 @@ async def async_register_sentences(
         # HA renamed platform to trigger in 2024.10
         config = await async_validate_trigger_config(
             hass,
-            [{"platform": "conversation", "id": str(command), "command": sentences} for command, sentences in commands.items()],
+            [
+                {"platform": "conversation", "id": str(command), "command": sentences}
+                for command, sentences in commands.items()
+            ],
         )
     except Exception as e:
         _LOGGER.warning("AUTOARM Unable to register sentences with the built-in conversation agent: %s", e)
@@ -128,7 +135,10 @@ async def async_respond(armer: AlarmArmer, command: str, context: HAContext) -> 
         return f"The alarm is already {_say(state)}"
     armer.record_intervention(source=ChangeSource.VOICE, state=state, context=context)
     new_state = await armer.arm(
-        state, source=ChangeSource.VOICE, change_context={"caller": "sentences", "user_id": context.user_id}, context=context
+        state,
+        source=ChangeSource.VOICE,
+        change_context={"caller": "sentences", "user_id": context.user_id},
+        context=context,
     )
     if new_state is None:
         return f"Sorry, the alarm couldn't be {_say(state)}"
@@ -167,7 +177,9 @@ def explain(armer: AlarmArmer) -> str:
 
     active = armer.active_calendar_event()
     if active is not None:
-        reply.append(f"The calendar event {active.event.summary} is in control until {_when(active.event.end_datetime_local)}.")
+        reply.append(
+            f"The calendar event {active.event.summary} is in control until {_when(active.event.end_datetime_local)}."
+        )
     return " ".join(reply)
 
 

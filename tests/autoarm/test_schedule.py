@@ -77,7 +77,9 @@ def _at(day: int, hour: int, minute: int = 0) -> dt.datetime:
     return dt_util.as_utc(dt.datetime(2026, 10, day, hour, minute, tzinfo=dt_util.get_default_time_zone()))
 
 
-async def _setup(hass: HomeAssistant, schedule: dict[str, Any] | None, bedtimes: list[str] | None = None) -> MockConfigEntry:
+async def _setup(
+    hass: HomeAssistant, schedule: dict[str, Any] | None, bedtimes: list[str] | None = None
+) -> MockConfigEntry:
     hass.states.async_set("person.tenant", "home")
     hass.states.async_set("sun.sun", "below_horizon")
     if schedule is not None:

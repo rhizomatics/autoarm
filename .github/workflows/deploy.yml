@@ -13,6 +13,12 @@ on:
 # Nothing by default; each job grants only what it needs (OpenSSF Scorecard Token-Permissions).
 permissions: {}
 
+# A newer push to a pull request cancels the run it supersedes. Other runs get a group of their own, so
+# they never cancel each other (one release run can call several of these workflows).
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('deploy-pr-{0}', github.event.pull_request.number) || format('deploy-{0}', github.run_id) }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,7 +36,9 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+    # HACS can't load a pull request's merge ref ("Not Found"), so it validates main, tags and the schedule only (rhizomatics/hq#30)
     - name: Marketplace Action
+      if: github.event_name != 'pull_request'
       uses: "hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa"
       with:
         category: "integration"
@@ -45,13 +53,15 @@ jobs:
       uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
     - name: Install dependencies
       run: |
-        sudo apt-get install pngquant
         uv sync
     - name: Ruff lint
+      if: github.event_name != 'pull_request'
       run: uv run ruff check custom_components tests
     - name: Ruff format
+      if: github.event_name != 'pull_request'
       run: uv run ruff format --check custom_components tests
     - name: Test with pytest
+      if: github.event_name != 'pull_request'
       run: |
         uv run pytest . --junitxml=junit/test-results-${{ matrix.python-version }}.xml --cov=custom_components.autoarm --cov-report=xml --cov-report=html
     - name: Upload pytest test results
@@ -62,7 +72,7 @@ jobs:
           junit/test-results-${{ matrix.python-version }}.xml
           coverage.xml
         # Use always() to always run this step to publish test results when there are test failures
-      if: ${{ always() }}
+      if: ${{ always() && github.event_name != 'pull_request' }}
     - name: Verify docs build
       # PRs only verify the docs build, the publish job deploys them for everything else
       if: ${{ github.event_name == 'pull_request' }}
@@ -98,7 +108,6 @@ jobs:
       uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
     - name: Install dependencies
       run: |
-        sudo apt-get install pngquant
         # the docs build needs the integration's own dependencies too, as schemagen imports homeassistant
         uv sync --group docs
     - name: Download pytest test results

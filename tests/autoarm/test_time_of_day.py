@@ -166,7 +166,9 @@ async def test_recipe_bedtime_ending_before_sunrise(
     assert panel_state(hass) == AlarmControlPanelState.ARMED_NIGHT
 
 
-async def test_recipe_disarmed_after_bedtime(hass: HomeAssistant, mock_notify: Any, freezer: FrozenDateTimeFactory) -> None:
+async def test_recipe_disarmed_after_bedtime(
+    hass: HomeAssistant, mock_notify: Any, freezer: FrozenDateTimeFactory
+) -> None:
     _clock(freezer, 23)
     hass.states.async_set("person.tenant", "home")
     hass.states.async_set("sun.sun", "below_horizon")
@@ -179,7 +181,9 @@ async def test_recipe_disarmed_after_bedtime(hass: HomeAssistant, mock_notify: A
     assert panel_state(hass) == AlarmControlPanelState.DISARMED
 
 
-async def test_bedtime_at_any_time_of_day(hass: HomeAssistant, mock_notify: Any, freezer: FrozenDateTimeFactory) -> None:
+async def test_bedtime_at_any_time_of_day(
+    hass: HomeAssistant, mock_notify: Any, freezer: FrozenDateTimeFactory
+) -> None:
     """A shift worker's bedtime is armed night in daylight, with sunset ignored during it"""
     _clock(freezer, 9)
     hass.states.async_set("person.tenant", "home")
@@ -424,7 +428,9 @@ async def test_sensor_turning_off_by_occupancy_and_sun(hass: HomeAssistant, mock
     hass.states.async_set("person.tenant", "home")
     hass.states.async_set("sun.sun", "below_horizon")
     hass.states.async_set(BEDTIME, "on", BEDTIME_ATTRS)
-    entry = await _setup_entry(hass, {CONF_CALENDAR_ARMED_END_MODE: "auto_sun", CONF_OCCUPANCY_DEFAULT_NIGHT: "armed_home"})
+    entry = await _setup_entry(
+        hass, {CONF_CALENDAR_ARMED_END_MODE: "auto_sun", CONF_OCCUPANCY_DEFAULT_NIGHT: "armed_home"}
+    )
     armer = entry.runtime_data
     armer.notifier = AsyncMock(spec=Notifier)
     assert panel_state(hass) == AlarmControlPanelState.ARMED_NIGHT

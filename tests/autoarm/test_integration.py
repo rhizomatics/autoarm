@@ -119,7 +119,9 @@ async def test_exposed_entities(hass: HomeAssistant, mock_notify: Any) -> None:
 async def test_actions(hass: HomeAssistant, mock_notify: Any) -> None:
     await _setup_entry(hass)
 
-    config: Any = await hass.services.async_call("autoarm", "enquire_configuration", None, blocking=True, return_response=True)
+    config: Any = await hass.services.async_call(
+        "autoarm", "enquire_configuration", None, blocking=True, return_response=True
+    )
     assert config is not None
     assert "error" not in config
     assert config["alarm_panel"] == "alarm_panel.testing"
@@ -166,7 +168,9 @@ async def test_broken_condition_raises_issue(
 ) -> None:
     yaml_config = {
         CONF_TRANSITIONS: {
-            "armed_home": {CONF_CONDITIONS: cv.CONDITIONS_SCHEMA("{{ autoarm.morning_coffee and not autoarm.occupied }}")}
+            "armed_home": {
+                CONF_CONDITIONS: cv.CONDITIONS_SCHEMA("{{ autoarm.morning_coffee and not autoarm.occupied }}")
+            }
         },
     }
     await _setup_entry(hass, yaml_config=yaml_config)
@@ -261,7 +265,9 @@ async def test_button_reconnecting_is_not_a_press(hass: HomeAssistant, mock_noti
 async def test_disarm_on_button_entity_press(hass: HomeAssistant, mock_notify: Any) -> None:
     hass.states.async_set("alarm_panel.testing", "armed_away")
     hass.states.async_set("button.disarm", "2026-09-26T20:00:00+00:00")
-    await _setup_entry(hass, yaml_config={CONF_BUTTONS: {AlarmControlPanelState.DISARMED: {CONF_ENTITY_ID: ["button.disarm"]}}})
+    await _setup_entry(
+        hass, yaml_config={CONF_BUTTONS: {AlarmControlPanelState.DISARMED: {CONF_ENTITY_ID: ["button.disarm"]}}}
+    )
 
     # a button entity's state is the time it was last pressed
     hass.states.async_set("button.disarm", "2026-09-26T21:37:55+00:00")

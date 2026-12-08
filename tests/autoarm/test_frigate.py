@@ -89,7 +89,9 @@ async def test_already_on_profile_not_reselected(hass: HomeAssistant, tracking: 
     assert chosen == []
 
 
-async def test_missing_profile_resets_to_base(hass: HomeAssistant, tracking: None, caplog: pytest.LogCaptureFixture) -> None:
+async def test_missing_profile_resets_to_base(
+    hass: HomeAssistant, tracking: None, caplog: pytest.LogCaptureFixture
+) -> None:
     chosen = _register_select(hass)
     hass.states.async_set(PROFILE_SELECT, "vigilant", {"options": ["none", "vigilant"]})
 
@@ -188,7 +190,9 @@ OTHER_SECTIONS = (
 )
 
 
-def _frigate_select(hass: HomeAssistant, entity_registry: er.EntityRegistry, options: list[str], name: str = "profile") -> str:
+def _frigate_select(
+    hass: HomeAssistant, entity_registry: er.EntityRegistry, options: list[str], name: str = "profile"
+) -> str:
     """The Frigate integration's profile select, as registered for a Frigate server"""
     entry = entity_registry.async_get_or_create(
         "select", "frigate", f"frigate_{name}:select:profile", suggested_object_id=f"frigate_{name}"
@@ -199,7 +203,9 @@ def _frigate_select(hass: HomeAssistant, entity_registry: er.EntityRegistry, opt
 
 async def _setup_entry(hass: HomeAssistant, options: dict[str, Any]) -> MockConfigEntry:
     hass.data[YAML_DATA_KEY] = {}
-    entry = MockConfigEntry(domain=DOMAIN, data={CONF_ALARM_PANEL: PANEL}, options={CONF_USE_ALARM_SERVICE: False, **options})
+    entry = MockConfigEntry(
+        domain=DOMAIN, data={CONF_ALARM_PANEL: PANEL}, options={CONF_USE_ALARM_SERVICE: False, **options}
+    )
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
@@ -224,7 +230,9 @@ async def test_frigate_select_found_when_enabled(
     assert entry.runtime_data.frigate_profiles == {}
 
 
-async def test_frigate_off_unless_enabled(hass: HomeAssistant, mock_notify: Any, entity_registry: er.EntityRegistry) -> None:
+async def test_frigate_off_unless_enabled(
+    hass: HomeAssistant, mock_notify: Any, entity_registry: er.EntityRegistry
+) -> None:
     _frigate_select(hass, entity_registry, ["none", "Disarmed"])
 
     entry = await _setup_entry(hass, {})
@@ -256,7 +264,9 @@ async def test_first_of_several_selects_used(
     assert "choose another" in caplog.text
 
 
-async def test_enabled_without_frigate_warns(hass: HomeAssistant, mock_notify: Any, caplog: pytest.LogCaptureFixture) -> None:
+async def test_enabled_without_frigate_warns(
+    hass: HomeAssistant, mock_notify: Any, caplog: pytest.LogCaptureFixture
+) -> None:
     entry = await _setup_entry(hass, {CONF_FRIGATE_ENABLED: True})
 
     assert entry.runtime_data.frigate_profile_entity is None
@@ -333,7 +343,9 @@ async def test_options_flow_fills_in_matched_profiles(
         CONF_FRIGATE_PROFILE_ENTITY,
     ]
     assert _field(data_schema, "frigate_options", CONF_FRIGATE_PROFILE_ENTITY).description["suggested_value"] is None
-    suggested = {str(k): k.description["suggested_value"] for k in frigate_section if str(k) != CONF_FRIGATE_PROFILE_ENTITY}
+    suggested = {
+        str(k): k.description["suggested_value"] for k in frigate_section if str(k) != CONF_FRIGATE_PROFILE_ENTITY
+    }
     assert suggested == {
         "frigate_profile_disarmed": "Disarmed",
         "frigate_profile_armed_home": "armed",
@@ -464,7 +476,9 @@ async def test_overrides_kept_while_off(
     assert setup_autoarm.runtime_data.frigate_profile_entity is None
 
 
-async def test_quick_setup_offers_frigate(hass: HomeAssistant, mock_notify: Any, entity_registry: er.EntityRegistry) -> None:
+async def test_quick_setup_offers_frigate(
+    hass: HomeAssistant, mock_notify: Any, entity_registry: er.EntityRegistry
+) -> None:
     _frigate_select(hass, entity_registry, ["none", "Disarmed", "armed"])
     hass.data[YAML_DATA_KEY] = {}
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
