@@ -1,7 +1,6 @@
 
 <img src="https://autoarm.rhizomatics.org.uk/assets/images/autoarm-dark-256x256.png" alt="Auto Arm" width="128" align="left">
 
-
 # Alarm Auto Arming
 
 [![Rhizomatics Open Source](https://img.shields.io/badge/rhizomatics%20open%20source-lightseagreen)](https://github.com/rhizomatics) [![managed by hq](https://raw.githubusercontent.com/rhizomatics/hq/main/assets/badge-managed-by-hq.svg)](https://hq.rhizomatics.org.uk/) [![Home Assistant Marketplace][marketplacebadge]][marketplace] [![Quality scale: Platinum (self-assessed)](https://img.shields.io/badge/quality%20scale-platinum%20(self--assessed)-e5e4e2)](https://github.com/rhizomatics/autoarm/blob/main/custom_components/autoarm/quality_scale.yaml)
