@@ -1,5 +1,5 @@
 
-![Auto Arm](https://autoarm.rhizomatics.org.uk/assets/images/autoarm-dark-256x256.png){ align=left }
+<img src="https://autoarm.rhizomatics.org.uk/assets/images/autoarm-dark-256x256.png" alt="Auto Arm" width="128" align="left">
 
 
 # Alarm Auto Arming
