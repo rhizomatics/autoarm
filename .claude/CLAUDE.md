@@ -76,6 +76,13 @@ custom domain of autoarm.rhizomatics.org.
 
 While this is a Marketplace component, it should be built wherever possible to adhere to the [Home Assistant Integration Quality Scale](https://developers.home-assistant.io/docs/core/integration-quality-scale/) at the highest level. This also means all dependencies must be consistent with the set of Home Assistant production dependencies, and test coverage maintained above 90%, with regression tests for bug fixes and new tests for all new features.
 
+### Checking against a running Home Assistant
+
+Check how AutoArm really behaves on a running instance rather than guessing from source, with `ha-repl` (the `ha-repl`
+skill, from the `homeassistant-repl` plugin in the rhizomatics/agent-plugins marketplace; set-up in
+docs/developer/ha_repl.md). Use a development instance with `ha_repl_server` installed. Use any other instance only
+when the user asks, and read-only unless told otherwise.
+
 ### Project Commands
 
 Common commands:
