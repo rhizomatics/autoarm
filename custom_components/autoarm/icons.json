@@ -18,6 +18,31 @@
             "last_calendar_event": {
                 "default": "mdi:calendar-clock"
             }
+        },
+        "switch": {
+            "notify_enabled": {
+                "default": "mdi:bell",
+                "state": {
+                    "off": "mdi:bell-off"
+                }
+            },
+            "calendar_confirm_changes": {
+                "default": "mdi:calendar-check",
+                "state": {
+                    "off": "mdi:calendar-remove"
+                }
+            },
+            "sentence_arm": {
+                "default": "mdi:microphone",
+                "state": {
+                    "off": "mdi:microphone-off"
+                }
+            }
+        },
+        "button": {
+            "reset": {
+                "default": "mdi:shield-sync"
+            }
         }
     },
     "services": {

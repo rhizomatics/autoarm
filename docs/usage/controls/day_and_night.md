@@ -33,7 +33,7 @@ Sunrise and sunset are acted on as day and night as they happen, without waiting
 
 A sunrise before the earliest time is held back until then, and the latest time is morning even if the sun isn't up yet. Starting Home Assistant in between leaves it as night, with morning still to come at the earliest time.
 
-A change held back like this, or by an occupancy or button delay, is shown as deferred from its source, such as `deferred from sunrise`, in the logbook and the **Last calculation** sensor.
+A change held back like this, or by an occupancy or button delay, is shown as deferred from its source, as *deferred from Sunrise* in the logbook, and `deferred from sunrise` in the **Last calculation** sensor.
 
 ![Diurnal Overrides in Configuration](../../assets/images/config_flow_options_diurnal.png){width=500}
 

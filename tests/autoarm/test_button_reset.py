@@ -33,7 +33,8 @@ async def _armer(hass: HomeAssistant) -> AlarmArmer:
     )
     await armer.initialize_logic()
     armer.initialize_buttons()
-    armer.notifier = AsyncMock(spec=Notifier)
+    armer.notifier = Notifier(None, hass, armer.app_health_tracker, None)
+    armer.notifier.notify = AsyncMock()  # type: ignore[method-assign]
     return armer
 
 
@@ -57,12 +58,24 @@ async def test_reset_button_answers_and_calls_off_delayed_arm(hass: HomeAssistan
     armer.notifier.notify.assert_called_once()  # type: ignore
     notified = armer.notifier.notify.call_args.kwargs  # type: ignore
     assert notified["title"] == "Alarm reset"
-    assert notified["message"] == "Alarm reset, staying Armed Home, and the change to Armed Away is cancelled"
+    assert notified["message"] == "Alarm reset, staying Armed home, and the change to Armed away is cancelled"
 
     async_fire_time_changed(hass, dt_util.utcnow() + dt.timedelta(seconds=130))
     await hass.async_block_till_done()
     assert armer.armed_state() == AlarmControlPanelState.ARMED_HOME
     assert armer.pending_arm is None
+    armer.shutdown()
+
+
+async def test_delayed_button_says_when(hass: HomeAssistant) -> None:
+    armer = await _armer(hass)
+
+    await _press(hass, AWAY_BUTTON)
+
+    assert armer.notifier is not None
+    notified = armer.notifier.notify.call_args.kwargs  # type: ignore
+    assert notified["title"] == "Arm set to Armed away process starting"
+    assert notified["message"] == "Alarm will be set to Armed away in 0:02:00"
     armer.shutdown()
 
 
@@ -72,7 +85,7 @@ async def test_reset_button_answers_when_nothing_to_change(hass: HomeAssistant) 
     await _press(hass, RESET_BUTTON)
 
     assert armer.notifier is not None
-    assert armer.notifier.notify.call_args.kwargs["message"] == "Alarm reset, staying Armed Home"  # type: ignore
+    assert armer.notifier.notify.call_args.kwargs["message"] == "Alarm reset, staying Armed home"  # type: ignore
     armer.shutdown()
 
 

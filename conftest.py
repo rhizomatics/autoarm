@@ -169,7 +169,9 @@ def mock_armer_real_hass(hass: HomeAssistant) -> AlarmArmer:
     mocked: AlarmArmer = AsyncMock(spec=AlarmArmer)
     mocked.hass = hass
     mocked.app_health_tracker = Mock(spec=AppHealthTracker)
-    mocked.notifier = AsyncMock(spec=Notifier)
+    # real notification text, with only the sending mocked
+    mocked.notifier = Notifier(None, hass, mocked.app_health_tracker, None)
+    mocked.notifier.notify = AsyncMock()  # type: ignore[method-assign]
     mocked.calendar_occupancy_override_states = DEFAULT_CALENDAR_OCCUPANCY_OVERRIDE_STATES
     mocked.occupied_defaults = {}
     return mocked

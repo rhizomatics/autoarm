@@ -181,6 +181,7 @@ from .const import (
     ConditionVariables,
 )
 from .crypto import async_decrypt
+from .dashboard import async_setup_dashboard
 from .frigate import async_track_frigate_profile, frigate_profile_selects
 from .helpers import (
     AppHealthTracker,
@@ -189,7 +190,6 @@ from .helpers import (
     alarm_state_as_enum,
     child_context,
     deobjectify,
-    friendly_state,
     safe_state,
 )
 from .sentences import async_register_sentences
@@ -220,7 +220,7 @@ YAML_NOTIFY_ISSUE = "yaml_notify_deprecated"
 # options holding the seconds to wait after a person changes to each state
 OCCUPANCY_DELAY_OPTIONS = {STATE_HOME: CONF_OCCUPIED_DELAY, STATE_NOT_HOME: CONF_UNOCCUPIED_DELAY}
 NS_MOBILE_ACTIONS = "mobile_actions"
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SENSOR, Platform.SWITCH]
 
 
 # Map alarm states to alarm_control_panel service names.
@@ -266,6 +266,7 @@ async def async_setup(
     config: ConfigType,
 ) -> bool:
     _ = CONFIG_SCHEMA
+    await async_setup_dashboard(hass)
     yaml_config: ConfigType = config.get(DOMAIN, {})
     if yaml_config or YAML_DATA_KEY not in hass.data:
         hass.data[YAML_DATA_KEY] = yaml_config
@@ -940,9 +941,17 @@ class AlarmArmer:
         self.initialize_integration()
         self.initialize_housekeeping()
         self.initialize_home_assistant()
+        await self.initialize_sun_earliest()
 
-        # morning or evening is still to come where the sun got there before the earliest time,
-        # and its own sunrise or sunset has already been and gone
+        await self.reset_armed_state(source=ChangeSource.STARTUP)
+
+        _LOGGER.info("AUTOARM Initialized, state: %s", self.armed_state())
+
+    async def initialize_sun_earliest(self) -> None:
+        """Schedule a morning or evening still to come today
+
+        Where the sun got there before the earliest time, its own sunrise or sunset has already been and gone
+        """
         now = dt_util.now()
         if self.is_sun_down():
             if (
@@ -971,10 +980,6 @@ class AlarmArmer:
                 state=None,
                 source=ChangeSource.SUNRISE,
             )
-
-        await self.reset_armed_state(source=ChangeSource.STARTUP)
-
-        _LOGGER.info("AUTOARM Initialized, state: %s", self.armed_state())
 
     def initialize_home_assistant(self) -> None:
         self.stop_listener = self.hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, self.async_shutdown)
@@ -2120,8 +2125,10 @@ class AlarmArmer:
                     ChangeSource.BUTTON,
                     from_state=self.armed_state(),
                     to_state=state,
-                    message=f"Alarm will be set to {friendly_state(state)} in {delay}",
-                    title=f"Arm set to {friendly_state(state)} process starting",
+                    message=await self.notifier.text(
+                        "message_button_delay", state=await self.notifier.state_name(state), delay=str(delay)
+                    ),
+                    title=await self.notifier.text("title_button_delay", state=await self.notifier.state_name(state)),
                     context=context,
                 )
         else:
@@ -2150,8 +2157,8 @@ class AlarmArmer:
             if self.notifier:
                 await self.notifier.notify(
                     ChangeSource.BUTTON,
-                    message=f"Alarm will be reset in {delay}",
-                    title="Alarm reset wait initiated",
+                    message=await self.notifier.text("message_reset_delay", delay=str(delay)),
+                    title=await self.notifier.text("title_reset_delay"),
                     context=context,
                 )
         else:
@@ -2162,15 +2169,21 @@ class AlarmArmer:
             )
             if self.notifier and self.armed_state() == state_before:
                 # no change of state to be notified, so the press would otherwise go unanswered
-                message: str = f"Alarm reset, staying {friendly_state(state_before)}"
-                if called_off:
-                    message += f", and the change to {friendly_state(called_off)} is cancelled"
+                message: str = (
+                    await self.notifier.text(
+                        "message_reset_cancelled",
+                        state=await self.notifier.state_name(state_before),
+                        cancelled_state=await self.notifier.state_name(called_off),
+                    )
+                    if called_off
+                    else await self.notifier.text("message_reset", state=await self.notifier.state_name(state_before))
+                )
                 await self.notifier.notify(
                     ChangeSource.BUTTON,
                     from_state=state_before,
                     to_state=state_before,
                     message=message,
-                    title="Alarm reset",
+                    title=await self.notifier.text("title_reset"),
                     context=context,
                 )
 

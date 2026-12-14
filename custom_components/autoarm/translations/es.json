@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "Hora de acostarse - Sensor de hora del día o programación",
                     "calendar_entities": "Ocupación - Calendarios",
                     "person_entities": "Presencia - Personas para el armado basado en ocupación",
-                    "frigate_enabled": "Frigate - Cambiar perfiles con el estado de la alarma"
+                    "frigate_enabled": "Frigate - Cambiar perfiles con el estado de la alarma",
+                    "create_alarm_panel": "Crear un panel de alarma para mí"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Un sensor de hora del día que está encendido a la hora de acostarse cada día, o una programación si la hora de acostarse varía según el día, como los fines de semana. Mientras está encendido, la alarma se mantiene en Armado noche. ¿Aún no tienes sensor de hora de acostarse? [Crea uno]({bedtime_help_url}), o ve a Configuración → Dispositivos y servicios → Auxiliares → **+ Crear auxiliar** → **Hora del día**. Dale un nombre y define una hora de inicio/fin para tu horario habitual de dormir.",
-                    "alarm_panel": "¿Aún no tienes panel de alarma? [Crea uno virtual]({alarm_panel_help_url}), o en Home Assistant ve a Configuración → Dispositivos y servicios → Auxiliares → **+ Crear auxiliar** → Plantilla → **Panel de control de alarma**. Dale un nombre y envía; los demás campos son opcionales.",
+                    "alarm_panel": "¿Aún no tienes panel de alarma? Deja esto vacío, con **Crear un panel de alarma para mí** activado, y Auto Arm creará uno. Para crearlo tú mismo, consulta [Crear un panel de alarma]({create_panel_help_url}): un panel Template debe configurarse de una forma concreta para que Auto Arm pueda armarlo.",
                     "calendar_entities": "Los calendarios son necesarios para el estado Armado vacaciones, o si la presencia no está disponible o no es fiable para determinar la ocupación. Los calendarios también pueden establecer cualquier estado armado, por lo que pueden anular otros controles por sol, hora de acostarse u ocupación. ¿Aún no tienes calendario? [Crea un calendario local]({calendar_help_url}), o ve a Configuración → Dispositivos y servicios → **+ Añadir integración** → **Calendario local**. Dale un nombre y deja seleccionado 'Crear calendario vacío'.",
                     "person_entities": "Que todas estas personas estén o no en casa determina los estados Armado ausente, Armado en casa y Desarmado. ¿Falta alguien? [Añade una nueva persona]({person_help_url}), o ve a Configuración → Personas → **+ Añadir persona**. Dale un nombre; vincular una cuenta de usuario es opcional.",
-                    "frigate_enabled": "Cambiar el [perfil de Frigate]({frigate_profiles_url}) activo cuando cambia el estado de la alarma (requiere Frigate 0.18 o posterior). Cada estado de alarma usa el perfil del mismo nombre, sin distinguir mayúsculas, o si no, un perfil llamado armed para cualquiera de los estados armados. Se pueden elegir otros en Avanzado - Frigate."
+                    "frigate_enabled": "Cambiar el [perfil de Frigate]({frigate_profiles_url}) activo cuando cambia el estado de la alarma (requiere Frigate 0.18 o posterior). Cada estado de alarma usa el perfil del mismo nombre, sin distinguir mayúsculas, o si no, un perfil llamado armed para cualquiera de los estados armados. Se pueden elegir otros en Avanzado - Frigate.",
+                    "create_alarm_panel": "Aún no hay ningún panel de alarma, así que Auto Arm puede crear uno: un panel de alarma Template llamado Alarma de casa, sin código, que solo guarda su estado. Es un ayudante normal tuyo, que se conserva si se elimina Auto Arm. Déjalo desactivado para elegir un panel arriba."
                 }
             },
             "advanced_setup": {
@@ -36,15 +38,17 @@
                     "calendar_entities": "Ocupación - Calendarios",
                     "person_entities": "Presencia - Personas para el armado basado en ocupación",
                     "panel_code": "Código del panel de alarma",
-                    "frigate_enabled": "Frigate - Cambiar perfiles con el estado de la alarma"
+                    "frigate_enabled": "Frigate - Cambiar perfiles con el estado de la alarma",
+                    "create_alarm_panel": "Crear un panel de alarma para mí"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Un sensor de hora del día que está encendido a la hora de acostarse cada día, o una programación si la hora de acostarse varía según el día, como los fines de semana. Mientras está encendido, la alarma se mantiene en Armado noche. ¿Aún no tienes sensor de hora de acostarse? [Crea uno]({bedtime_help_url}), o ve a Configuración → Dispositivos y servicios → Auxiliares → **+ Crear auxiliar** → **Hora del día**. Dale un nombre y define una hora de inicio/fin para tu horario habitual de dormir.",
-                    "alarm_panel": "¿Aún no tienes panel de alarma? [Crea uno virtual]({alarm_panel_help_url}), o en Home Assistant ve a Configuración → Dispositivos y servicios → Auxiliares → **+ Crear auxiliar** → Plantilla → **Panel de control de alarma**. Dale un nombre y envía; los demás campos son opcionales.",
+                    "alarm_panel": "¿Aún no tienes panel de alarma? Deja esto vacío, con **Crear un panel de alarma para mí** activado, y Auto Arm creará uno. Para crearlo tú mismo, consulta [Crear un panel de alarma]({create_panel_help_url}): un panel Template debe configurarse de una forma concreta para que Auto Arm pueda armarlo.",
                     "calendar_entities": "Los calendarios son necesarios para el estado Armado vacaciones, o si la presencia no está disponible o no es fiable para determinar la ocupación. Los calendarios también pueden establecer cualquier estado armado, por lo que pueden anular otros controles por sol, hora de acostarse u ocupación. ¿Aún no tienes calendario? [Crea un calendario local]({calendar_help_url}), o ve a Configuración → Dispositivos y servicios → **+ Añadir integración** → **Calendario local**. Dale un nombre y deja seleccionado 'Crear calendario vacío'.",
                     "person_entities": "Que todas estas personas estén o no en casa determina los estados Armado ausente, Armado en casa y Desarmado. ¿Falta alguien? [Añade una nueva persona]({person_help_url}), o ve a Configuración → Personas → **+ Añadir persona**. Dale un nombre; vincular una cuenta de usuario es opcional.",
                     "panel_code": "Código que Auto Arm da a las acciones del panel de alarma al armar o desarmar, si el panel lo necesita. Se guarda cifrado y no se vuelve a mostrar. Déjalo en blanco para conservar el código ya guardado.",
-                    "frigate_enabled": "Cambiar el [perfil de Frigate]({frigate_profiles_url}) activo cuando cambia el estado de la alarma (requiere Frigate 0.18 o posterior). Cada estado de alarma usa el perfil del mismo nombre, sin distinguir mayúsculas, o si no, un perfil llamado armed para cualquiera de los estados armados. Se pueden elegir otros en Avanzado - Frigate."
+                    "frigate_enabled": "Cambiar el [perfil de Frigate]({frigate_profiles_url}) activo cuando cambia el estado de la alarma (requiere Frigate 0.18 o posterior). Cada estado de alarma usa el perfil del mismo nombre, sin distinguir mayúsculas, o si no, un perfil llamado armed para cualquiera de los estados armados. Se pueden elegir otros en Avanzado - Frigate.",
+                    "create_alarm_panel": "Aún no hay ningún panel de alarma, así que Auto Arm puede crear uno: un panel de alarma Template llamado Alarma de casa, sin código, que solo guarda su estado. Es un ayudante normal tuyo, que se conserva si se elimina Auto Arm. Déjalo desactivado para elegir un panel arriba."
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "Una regla de coincidencia de calendario tiene un patrón que no es una expresión regular válida.",
-            "invalid_action": "La acción a llamar cuando cambia el estado de la alarma no es válida."
+            "invalid_action": "La acción a llamar cuando cambia el estado de la alarma no es válida.",
+            "alarm_panel_required": "Elige un panel de alarma, o deja que Auto Arm cree uno.",
+            "alarm_panel_create_failed": "No se pudo crear el panel de alarma. Crea uno tú mismo con el enlace en Panel de alarma y luego elígelo."
         },
         "abort": {
             "already_configured": "Auto Arm ya está configurado"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "Configuración base"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "Desarmado",
+                "armed_home": "Armado en casa",
+                "armed_away": "Armado ausente",
+                "armed_night": "Armado noche",
+                "armed_vacation": "Armado vacaciones",
+                "armed_custom_bypass": "Armado personalizado"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "Calendario",
+                "tod": "Sensor de momentos del día / Programación",
+                "occupancy": "Ocupación",
+                "sunrise": "Amanecer",
+                "sunset": "Atardecer",
+                "button": "Botón",
+                "mobile": "Móvil",
+                "voice": "Voz",
+                "action": "Acción",
+                "startup": "Inicio",
+                "zombification": "Zombificación"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "Último evento del calendario"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "Armar y explicar por voz"
+            },
+            "notify_enabled": {
+                "name": "Notificaciones activadas"
+            },
+            "calendar_confirm_changes": {
+                "name": "Confirmar cambios del calendario"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "Restablecer estado"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "La programación de la hora de acostarse puede omitir noches",
             "description": "La programación de la hora de acostarse {schedules} pasa más de 24 horas sin hora de acostarse, por lo que puede haber noches sin ella. Esas noches la alarma permanece en el estado con ocupación entre el anochecer y la hora de acostarse, en lugar de pasar a Armado noche. Añade los días que faltan a la programación, o usa un sensor de hora del día, que se enciende todos los días. Si es intencionado, por ejemplo por trabajo a turnos, ignora este aviso."
+        }
+    },
+    "common": {
+        "title_state": "Alarma ahora {state}",
+        "title_panel_change": "Cambio en el panel de alarma",
+        "message_state_changed": "El estado de la alarma cambió de {from_state} a {to_state} por {changed_by}",
+        "message_operation_complete": "Operación del panel de alarma completada",
+        "title_button_delay": "Iniciando el cambio a {state}",
+        "message_button_delay": "La alarma pasará a {state} en {delay}",
+        "title_reset_delay": "Espera para restablecer la alarma iniciada",
+        "message_reset_delay": "La alarma se restablecerá en {delay}",
+        "title_reset": "Alarma restablecida",
+        "message_reset": "Alarma restablecida, sigue en {state}",
+        "message_reset_cancelled": "Alarma restablecida, sigue en {state}, y se cancela el cambio a {cancelled_state}",
+        "title_calendar_change": "Cambio en el calendario de la alarma",
+        "message_calendar_added": "{summary} ({start}) pondrá la alarma en {state}",
+        "message_calendar_dropped": "{summary} ({start}) ya no pondrá la alarma en {state}",
+        "message_calendar_removed": "{summary} ({start}) se eliminó y ya no pondrá la alarma en {state}",
+        "changed_by_calendar": "Calendario",
+        "changed_by_tod": "Sensor de momentos del día",
+        "changed_by_schedule": "Programación",
+        "changed_by_named_tod": "Sensor de momentos del día {name}",
+        "changed_by_named_schedule": "Programación {name}",
+        "changed_by_mobile": "Móvil",
+        "changed_by_occupancy": "Ocupación",
+        "changed_by_alarm_panel": "Panel de alarma",
+        "changed_by_button": "Botón",
+        "changed_by_action": "Acción",
+        "changed_by_sunrise": "Amanecer",
+        "changed_by_sunset": "Atardecer",
+        "changed_by_zombification": "Zombificación",
+        "changed_by_voice": "Voz",
+        "changed_by_startup": "Inicio",
+        "changed_by_unknown": "Desconocido",
+        "changed_by_named_calendar": "Evento del calendario {name}",
+        "logbook_name": "Auto Arm ({cause})",
+        "logbook_message": "activado por {cause}",
+        "logbook_deferred": "aplazado desde {cause}",
+        "logbook_alarm": "alarma {state}",
+        "default_alarm_panel_name": "Alarma de casa",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "Dispositivo",
+        "dashboard_integration": "Integración",
+        "dashboard_help": "Ayuda",
+        "dashboard_last_change": "Último cambio"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Estado de la alarma cambiado por Auto Arm",
+            "description": "Se activa cuando Auto Arm cambia el estado de la alarma, sea cual sea el motivo.",
+            "fields": {
+                "to_state": {
+                    "name": "Al estado",
+                    "description": "Solo se activa con cambios a estos estados. Déjalo vacío para cualquier estado."
+                },
+                "source": {
+                    "name": "Causado por",
+                    "description": "Solo se activa con cambios con estas causas. Déjalo vacío para cualquier causa."
+                }
+            }
         }
     }
 }

@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "Bedtime - Times of the Day Sensor or Schedule",
                     "calendar_entities": "Occupancy - Calendars",
                     "person_entities": "Presence - People for Occupancy Based Arming",
-                    "frigate_enabled": "Frigate - Switch Profiles with the Alarm State"
+                    "frigate_enabled": "Frigate - Switch Profiles with the Alarm State",
+                    "create_alarm_panel": "Create an alarm panel for me"
                 },
                 "data_description": {
-                    "alarm_panel": "No alarm panel yet? [Create a virtual one]({alarm_panel_help_url}), or in Home Assistant go to Settings → Devices & Services → Helpers → **+ Create Helper** → Template → **Alarm control panel**. Give it a name and submit; every other field is optional.",
+                    "alarm_panel": "No alarm panel yet? Leave this empty, with **Create an alarm panel for me** on, and Auto Arm creates one. To make one yourself, see [Create an Alarm Panel]({create_panel_help_url}): a Template panel has to be set up a particular way for Auto Arm to arm it.",
                     "calendar_entities": "Calendars are needed to drive the Armed Vacation state, or if presence is unavailable or unreliable for working out occupancy. Calendars can also set any armed state, so can override other diurnal, bedtime or occupancy controls. No calendar yet? [Create a local calendar]({calendar_help_url}), or go to Settings → Devices & Services → **+ Add Integration** → **Local calendar**. Give it a name and leave 'Create empty calendar' selected.",
                     "time_of_day_armed_night": "A Times of the Day sensor that's on for bedtime every day, or a Schedule if bedtime differs by day, such as at weekends. The alarm is held at Armed Night while it's on. No bedtime sensor yet? [Create one]({bedtime_help_url}), or go to Settings → Devices & Services → Helpers → **+ Create Helper** → **Time of the Day**. Give it a name and set an After/Before time for your usual bedtime window.",
                     "person_entities": "Whether or not all of these people are home drives the Armed Away, Armed Home and Disarmed states. Somebody missing? [Add a new person]({person_help_url}), or go to Settings → People → **+ Add Person**. Give them a name; linking a user account is optional.",
-                    "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate."
+                    "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate.",
+                    "create_alarm_panel": "There's no alarm panel yet, so Auto Arm can create one: a Template alarm panel called Home Alarm, with no code, that just keeps its state. It's an ordinary helper of yours, kept if Auto Arm is removed. Leave this off to pick a panel above instead."
                 }
             },
             "advanced_setup": {
@@ -36,15 +38,17 @@
                     "calendar_entities": "Occupancy - Calendars",
                     "person_entities": "Presence - People for Occupancy Based Arming",
                     "panel_code": "Alarm panel code",
-                    "frigate_enabled": "Frigate - Switch Profiles with the Alarm State"
+                    "frigate_enabled": "Frigate - Switch Profiles with the Alarm State",
+                    "create_alarm_panel": "Create an alarm panel for me"
                 },
                 "data_description": {
-                    "alarm_panel": "No alarm panel yet? [Create a virtual one]({alarm_panel_help_url}), or in Home Assistant go to Settings → Devices & Services → Helpers → **+ Create Helper** → Template → **Alarm control panel**. Give it a name and submit; every other field is optional.",
+                    "alarm_panel": "No alarm panel yet? Leave this empty, with **Create an alarm panel for me** on, and Auto Arm creates one. To make one yourself, see [Create an Alarm Panel]({create_panel_help_url}): a Template panel has to be set up a particular way for Auto Arm to arm it.",
                     "calendar_entities": "Calendars are needed to drive the Armed Vacation state, or if presence is unavailable or unreliable for working out occupancy. Calendars can also set any armed state, so can override other diurnal, bedtime or occupancy controls. No calendar yet? [Create a local calendar]({calendar_help_url}), or go to Settings → Devices & Services → **+ Add Integration** → **Local calendar**. Give it a name and leave 'Create empty calendar' selected.",
                     "time_of_day_armed_night": "A Times of the Day sensor that's on for bedtime every day, or a Schedule if bedtime differs by day, such as at weekends. The alarm is held at Armed Night while it's on. No bedtime sensor yet? [Create one]({bedtime_help_url}), or go to Settings → Devices & Services → Helpers → **+ Create Helper** → **Time of the Day**. Give it a name and set an After/Before time for your usual bedtime window.",
                     "person_entities": "Whether or not all of these people are home drives the Armed Away, Armed Home and Disarmed states. Somebody missing? [Add a new person]({person_help_url}), or go to Settings → People → **+ Add Person**. Give them a name; linking a user account is optional.",
                     "panel_code": "Code for Auto Arm to give the alarm panel's actions when arming or disarming, if the panel needs one. It is stored encrypted and never shown again. Leave blank to keep the code already stored.",
-                    "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate."
+                    "frigate_enabled": "Switch the active [Frigate profile]({frigate_profiles_url}) as the alarm state changes (needs Frigate 0.18 or later). Each alarm state uses the profile of the same name, ignoring case, or else a profile named armed for any of the armed states. Others can be chosen under Advanced - Frigate.",
+                    "create_alarm_panel": "There's no alarm panel yet, so Auto Arm can create one: a Template alarm panel called Home Alarm, with no code, that just keeps its state. It's an ordinary helper of yours, kept if Auto Arm is removed. Leave this off to pick a panel above instead."
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "A calendar match rule has a pattern that isn't a valid regular expression.",
-            "invalid_action": "The action to call when the alarm state changes isn't valid."
+            "invalid_action": "The action to call when the alarm state changes isn't valid.",
+            "alarm_panel_required": "Pick an alarm panel, or let Auto Arm create one.",
+            "alarm_panel_create_failed": "The alarm panel couldn't be created. Create one yourself with the link under Alarm Control Panel, then pick it."
         },
         "abort": {
             "already_configured": "Service is already configured"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "Base Config"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "Disarmed",
+                "armed_home": "Armed Home",
+                "armed_away": "Armed Away",
+                "armed_night": "Armed Night",
+                "armed_vacation": "Armed Vacation",
+                "armed_custom_bypass": "Armed Custom Bypass"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "Calendar",
+                "tod": "Times of the Day sensor / Schedule",
+                "occupancy": "Occupancy",
+                "sunrise": "Sunrise",
+                "sunset": "Sunset",
+                "button": "Button",
+                "mobile": "Mobile",
+                "voice": "Voice",
+                "action": "Action",
+                "startup": "Startup",
+                "zombification": "Zombification"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "Last calendar event"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "Arm and explain by voice"
+            },
+            "notify_enabled": {
+                "name": "Notifications Enabled"
+            },
+            "calendar_confirm_changes": {
+                "name": "Confirm calendar changes"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "Reset state"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "Bedtime schedule may miss nights",
             "description": "The bedtime schedule {schedules} goes more than 24 hours without a bedtime, so there may be nights with none. On those nights the alarm stays in its **Occupied state between evening and bedtime**, rather than going to Armed Night. Add the missing days to the schedule, or use a Times of the Day sensor, which is on every day. If this is as intended, such as for shift work, ignore this warning."
+        }
+    },
+    "common": {
+        "title_state": "Alarm now {state}",
+        "title_panel_change": "Alarm Panel Change",
+        "message_state_changed": "Alarm state changed from {from_state} to {to_state} by {changed_by}",
+        "message_operation_complete": "Alarm control panel operation complete",
+        "title_button_delay": "Arm set to {state} process starting",
+        "message_button_delay": "Alarm will be set to {state} in {delay}",
+        "title_reset_delay": "Alarm reset wait initiated",
+        "message_reset_delay": "Alarm will be reset in {delay}",
+        "title_reset": "Alarm reset",
+        "message_reset": "Alarm reset, staying {state}",
+        "message_reset_cancelled": "Alarm reset, staying {state}, and the change to {cancelled_state} is cancelled",
+        "title_calendar_change": "Alarm calendar change",
+        "message_calendar_added": "{summary} ({start}) will set the alarm to {state}",
+        "message_calendar_dropped": "{summary} ({start}) will no longer set the alarm to {state}",
+        "message_calendar_removed": "{summary} ({start}) was removed, and will no longer set the alarm to {state}",
+        "changed_by_calendar": "Calendar",
+        "changed_by_tod": "Times of the Day sensor",
+        "changed_by_schedule": "Schedule",
+        "changed_by_named_tod": "{name} Times of the Day sensor",
+        "changed_by_named_schedule": "{name} schedule",
+        "changed_by_mobile": "Mobile",
+        "changed_by_occupancy": "Occupancy",
+        "changed_by_alarm_panel": "Alarm panel",
+        "changed_by_button": "Button",
+        "changed_by_action": "Action",
+        "changed_by_sunrise": "Sunrise",
+        "changed_by_sunset": "Sunset",
+        "changed_by_zombification": "Zombification",
+        "changed_by_voice": "Voice",
+        "changed_by_startup": "Startup",
+        "changed_by_unknown": "Unknown",
+        "changed_by_named_calendar": "{name} calendar event",
+        "logbook_name": "Auto Arm ({cause})",
+        "logbook_message": "triggered by {cause}",
+        "logbook_deferred": "deferred from {cause}",
+        "logbook_alarm": "alarm {state}",
+        "default_alarm_panel_name": "Home Alarm",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "Device",
+        "dashboard_integration": "Integration",
+        "dashboard_help": "Help",
+        "dashboard_last_change": "Last change"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Alarm state changed by Auto Arm",
+            "description": "Triggers when Auto Arm changes the alarm state, whatever made it do so.",
+            "fields": {
+                "to_state": {
+                    "name": "To state",
+                    "description": "Only trigger for changes to these states. Leave empty for any state."
+                },
+                "source": {
+                    "name": "Caused by",
+                    "description": "Only trigger for changes with these causes. Leave empty for any cause."
+                }
+            }
         }
     }
 }

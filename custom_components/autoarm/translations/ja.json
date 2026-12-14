@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "就寝時間 - 時間帯センサーまたはスケジュール",
                     "calendar_entities": "在室 - カレンダー",
                     "person_entities": "在宅 - 在室ベースの警戒に使用する人物",
-                    "frigate_enabled": "Frigate - アラーム状態でプロファイルを切り替え"
+                    "frigate_enabled": "Frigate - アラーム状態でプロファイルを切り替え",
+                    "create_alarm_panel": "アラームパネルを作成する"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "毎日の就寝時間にオンになる時間帯センサー、または週末など曜日によって就寝時間が異なる場合はスケジュールです。オンの間、アラームは夜間警戒に保たれます。 まだ就寝時間センサーがありませんか? [作成する]({bedtime_help_url})か、設定 → デバイスとサービス → ヘルパー → **+ ヘルパーを作成** → **時間帯** に進んでください。名前を付けて、通常の就寝時間帯のAfter/Beforeを設定してください。",
-                    "alarm_panel": "まだアラームパネルがありませんか? [仮想のものを作成]({alarm_panel_help_url})するか、Home Assistant で 設定 → デバイスとサービス → ヘルパー → **+ ヘルパーを作成** → テンプレート → **アラームコントロールパネル** に進んでください。名前を付けて送信してください。他のフィールドはすべて省略可能です。",
+                    "alarm_panel": "アラームパネルがまだありませんか？ここを空欄のまま「アラームパネルを作成する」をオンにすると、Auto Arm が作成します。自分で作成する場合は[アラームパネルの作成]({create_panel_help_url})を参照してください。Auto Arm が警戒にできるよう、Template パネルは決まった方法で設定する必要があります。",
                     "calendar_entities": "カレンダーは休暇警戒の状態に必要です。また、在宅情報が利用できない、または在室の判断に信頼できない場合にも必要です。カレンダーは任意の警戒状態を設定できるため、昼夜、就寝時間、在室による他の制御をオーバーライドできます。 まだカレンダーがありませんか? [ローカルカレンダーを作成]({calendar_help_url})するか、設定 → デバイスとサービス → **+ 統合を追加** → **ローカルカレンダー** に進んでください。名前を付けて、「空のカレンダーを作成」を選択したままにしてください。",
                     "person_entities": "これらの人物が全員在宅かどうかによって、外出警戒、在宅警戒、解除の状態が決まります。 誰か足りませんか? [新しい人物を追加]({person_help_url})するか、設定 → 人物 → **+ 人物を追加** に進んでください。名前を付けてください。ユーザーアカウントとの連携は省略可能です。",
-                    "frigate_enabled": "アラーム状態が変わったときに、アクティブな [Frigate プロファイル]({frigate_profiles_url}) を切り替えます（Frigate 0.18 以降が必要）。各アラーム状態は大文字と小文字を区別せず同じ名前のプロファイルを使い、なければすべての警戒状態に armed という名前のプロファイルを使います。その他は 詳細設定 - Frigate で選択できます。"
+                    "frigate_enabled": "アラーム状態が変わったときに、アクティブな [Frigate プロファイル]({frigate_profiles_url}) を切り替えます（Frigate 0.18 以降が必要）。各アラーム状態は大文字と小文字を区別せず同じ名前のプロファイルを使い、なければすべての警戒状態に armed という名前のプロファイルを使います。その他は 詳細設定 - Frigate で選択できます。",
+                    "create_alarm_panel": "アラームパネルがまだないため、Auto Arm が作成できます。状態を保持するだけの、コードなしの「ホームアラーム」という名前の Template アラームパネルです。通常のヘルパーとして作成され、Auto Arm を削除しても残ります。上でパネルを選ぶ場合はオフのままにしてください。"
                 }
             },
             "advanced_setup": {
@@ -36,15 +38,17 @@
                     "calendar_entities": "在室 - カレンダー",
                     "person_entities": "在宅 - 在室ベースの警戒に使用する人物",
                     "panel_code": "アラームパネルのコード",
-                    "frigate_enabled": "Frigate - アラーム状態でプロファイルを切り替え"
+                    "frigate_enabled": "Frigate - アラーム状態でプロファイルを切り替え",
+                    "create_alarm_panel": "アラームパネルを作成する"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "毎日の就寝時間にオンになる時間帯センサー、または週末など曜日によって就寝時間が異なる場合はスケジュールです。オンの間、アラームは夜間警戒に保たれます。 まだ就寝時間センサーがありませんか? [作成する]({bedtime_help_url})か、設定 → デバイスとサービス → ヘルパー → **+ ヘルパーを作成** → **時間帯** に進んでください。名前を付けて、通常の就寝時間帯のAfter/Beforeを設定してください。",
-                    "alarm_panel": "まだアラームパネルがありませんか? [仮想のものを作成]({alarm_panel_help_url})するか、Home Assistant で 設定 → デバイスとサービス → ヘルパー → **+ ヘルパーを作成** → テンプレート → **アラームコントロールパネル** に進んでください。名前を付けて送信してください。他のフィールドはすべて省略可能です。",
+                    "alarm_panel": "アラームパネルがまだありませんか？ここを空欄のまま「アラームパネルを作成する」をオンにすると、Auto Arm が作成します。自分で作成する場合は[アラームパネルの作成]({create_panel_help_url})を参照してください。Auto Arm が警戒にできるよう、Template パネルは決まった方法で設定する必要があります。",
                     "calendar_entities": "カレンダーは休暇警戒の状態に必要です。また、在宅情報が利用できない、または在室の判断に信頼できない場合にも必要です。カレンダーは任意の警戒状態を設定できるため、昼夜、就寝時間、在室による他の制御をオーバーライドできます。 まだカレンダーがありませんか? [ローカルカレンダーを作成]({calendar_help_url})するか、設定 → デバイスとサービス → **+ 統合を追加** → **ローカルカレンダー** に進んでください。名前を付けて、「空のカレンダーを作成」を選択したままにしてください。",
                     "person_entities": "これらの人物が全員在宅かどうかによって、外出警戒、在宅警戒、解除の状態が決まります。 誰か足りませんか? [新しい人物を追加]({person_help_url})するか、設定 → 人物 → **+ 人物を追加** に進んでください。名前を付けてください。ユーザーアカウントとの連携は省略可能です。",
                     "panel_code": "パネルがコードを必要とする場合に、警戒・解除時に Auto Arm がアラームパネルのアクションへ渡すコードです。暗号化して保存され、再表示されることはありません。保存済みのコードをそのまま使う場合は空欄にしてください。",
-                    "frigate_enabled": "アラーム状態が変わったときに、アクティブな [Frigate プロファイル]({frigate_profiles_url}) を切り替えます（Frigate 0.18 以降が必要）。各アラーム状態は大文字と小文字を区別せず同じ名前のプロファイルを使い、なければすべての警戒状態に armed という名前のプロファイルを使います。その他は 詳細設定 - Frigate で選択できます。"
+                    "frigate_enabled": "アラーム状態が変わったときに、アクティブな [Frigate プロファイル]({frigate_profiles_url}) を切り替えます（Frigate 0.18 以降が必要）。各アラーム状態は大文字と小文字を区別せず同じ名前のプロファイルを使い、なければすべての警戒状態に armed という名前のプロファイルを使います。その他は 詳細設定 - Frigate で選択できます。",
+                    "create_alarm_panel": "アラームパネルがまだないため、Auto Arm が作成できます。状態を保持するだけの、コードなしの「ホームアラーム」という名前の Template アラームパネルです。通常のヘルパーとして作成され、Auto Arm を削除しても残ります。上でパネルを選ぶ場合はオフのままにしてください。"
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "カレンダーの一致ルールに、正しい正規表現ではないパターンがあります。",
-            "invalid_action": "アラーム状態の変化時に呼び出すアクションが無効です。"
+            "invalid_action": "アラーム状態の変化時に呼び出すアクションが無効です。",
+            "alarm_panel_required": "アラームパネルを選ぶか、Auto Arm に作成させてください。",
+            "alarm_panel_create_failed": "アラームパネルを作成できませんでした。アラームコントロールパネルの下のリンクから自分で作成し、選択してください。"
         },
         "abort": {
             "already_configured": "Auto Arm はすでに設定済みです"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "基本設定"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "解除",
+                "armed_home": "在宅警戒",
+                "armed_away": "外出警戒",
+                "armed_night": "夜間警戒",
+                "armed_vacation": "休暇警戒",
+                "armed_custom_bypass": "カスタム警戒"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "カレンダー",
+                "tod": "時間帯センサー / スケジュール",
+                "occupancy": "在宅状況",
+                "sunrise": "日の出",
+                "sunset": "日の入り",
+                "button": "ボタン",
+                "mobile": "モバイル",
+                "voice": "音声",
+                "action": "アクション",
+                "startup": "起動",
+                "zombification": "ゾンビ化"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "最終カレンダーイベント"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "音声で警戒と理由の説明"
+            },
+            "notify_enabled": {
+                "name": "通知を有効にする"
+            },
+            "calendar_confirm_changes": {
+                "name": "カレンダーの変更を確認"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "状態をリセット"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "就寝時間のスケジュールに抜けている夜がある可能性があります",
             "description": "就寝時間のスケジュール {schedules} には就寝時間のない期間が24時間を超えてあるため、就寝時間のない夜があるかもしれません。そのような夜は、アラームは夜間警戒にならず、夕方から就寝時間までの在宅時の状態のままになります。スケジュールに足りない曜日を追加するか、毎日オンになる時間帯センサーを使用してください。シフト勤務など意図したものである場合は、この警告を無視してください。"
+        }
+    },
+    "common": {
+        "title_state": "アラームは{state}になりました",
+        "title_panel_change": "アラームパネルの変更",
+        "message_state_changed": "アラームの状態が{changed_by}により{from_state}から{to_state}に変わりました",
+        "message_operation_complete": "アラームパネルの操作が完了しました",
+        "title_button_delay": "{state}への切り替えを開始します",
+        "message_button_delay": "{delay}後にアラームを{state}にします",
+        "title_reset_delay": "アラームのリセット待ちを開始しました",
+        "message_reset_delay": "{delay}後にアラームをリセットします",
+        "title_reset": "アラームをリセットしました",
+        "message_reset": "アラームをリセットしました。{state}のままです",
+        "message_reset_cancelled": "アラームをリセットしました。{state}のままで、{cancelled_state}への変更は取り消されました",
+        "title_calendar_change": "アラームカレンダーの変更",
+        "message_calendar_added": "{summary}（{start}）はアラームを{state}にします",
+        "message_calendar_dropped": "{summary}（{start}）はアラームを{state}にしなくなりました",
+        "message_calendar_removed": "{summary}（{start}）は削除されたため、アラームを{state}にしなくなりました",
+        "changed_by_calendar": "カレンダー",
+        "changed_by_tod": "時間帯センサー",
+        "changed_by_schedule": "スケジュール",
+        "changed_by_named_tod": "時間帯センサー {name}",
+        "changed_by_named_schedule": "スケジュール {name}",
+        "changed_by_mobile": "モバイル",
+        "changed_by_occupancy": "在宅状況",
+        "changed_by_alarm_panel": "アラームパネル",
+        "changed_by_button": "ボタン",
+        "changed_by_action": "アクション",
+        "changed_by_sunrise": "日の出",
+        "changed_by_sunset": "日の入り",
+        "changed_by_zombification": "ゾンビ化",
+        "changed_by_voice": "音声",
+        "changed_by_startup": "起動",
+        "changed_by_unknown": "不明",
+        "changed_by_named_calendar": "カレンダーの予定 {name}",
+        "logbook_name": "Auto Arm（{cause}）",
+        "logbook_message": "{cause}によりトリガー",
+        "logbook_deferred": "{cause}から延期",
+        "logbook_alarm": "アラーム {state}",
+        "default_alarm_panel_name": "ホームアラーム",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "デバイス",
+        "dashboard_integration": "統合",
+        "dashboard_help": "ヘルプ",
+        "dashboard_last_change": "最終変更"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Auto Arm によるアラーム状態の変更",
+            "description": "理由にかかわらず、Auto Arm がアラームの状態を変えたときにトリガーします。",
+            "fields": {
+                "to_state": {
+                    "name": "変更後の状態",
+                    "description": "これらの状態への変更のときだけトリガーします。空欄ならすべての状態が対象です。"
+                },
+                "source": {
+                    "name": "原因",
+                    "description": "これらの原因による変更のときだけトリガーします。空欄ならすべての原因が対象です。"
+                }
+            }
         }
     }
 }

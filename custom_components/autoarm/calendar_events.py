@@ -18,7 +18,7 @@ from homeassistant.helpers.event import (
 )
 from homeassistant.helpers.typing import ConfigType
 
-from custom_components.autoarm.helpers import AppHealthTracker, alarm_state_as_enum, friendly_state
+from custom_components.autoarm.helpers import AppHealthTracker, alarm_state_as_enum
 
 from .const import (
     ARM_ONLY_STATES,
@@ -403,28 +403,24 @@ class TrackedCalendar:
         for event_id, (state, summary, start, _end) in current.items():
             was_state: str | None = known[event_id][0] if event_id in known else None
             if state and state != was_state:
-                await self.notify_change(
-                    f"{summary} ({start:%a %d %b %H:%M}) will set the alarm to {friendly_state(state)}"
-                )
+                await self.notify_change("message_calendar_added", summary, start, state)
             elif was_state and not state:
-                await self.notify_change(
-                    f"{summary} ({start:%a %d %b %H:%M}) will no longer set the alarm to {friendly_state(was_state)}"
-                )
+                await self.notify_change("message_calendar_dropped", summary, start, was_state)
         for event_id, (was_state, summary, start, end) in known.items():
             if was_state and event_id not in current and end > now:
-                await self.notify_change(
-                    f"{summary} ({start:%a %d %b %H:%M}) was removed, and will no longer set the alarm to "
-                    f"{friendly_state(was_state)}"
-                )
+                await self.notify_change("message_calendar_removed", summary, start, was_state)
 
-    async def notify_change(self, message: str) -> None:
-        _LOGGER.info("AUTOARM Calendar %s: %s", self.entity_id, message)
+    async def notify_change(self, key: str, summary: str, start: dt.datetime, state: str) -> None:
+        _LOGGER.info("AUTOARM Calendar %s: %s for %s at %s, %s", self.entity_id, key, summary, start, state)
         if self.armer.notifier:
+            message: str = await self.armer.notifier.text(
+                key, summary=summary, start=f"{start:%Y-%m-%d %H:%M}", state=await self.armer.notifier.state_name(state)
+            )
             await self.armer.notifier.notify(
                 ChangeSource.CALENDAR,
                 from_state=self.armer.armed_state(),
                 message=message,
-                title="Alarm calendar change",
+                title=await self.armer.notifier.text("title_calendar_change"),
             )
 
     def has_active_event(self) -> bool:

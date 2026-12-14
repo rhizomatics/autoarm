@@ -1,10 +1,26 @@
 # Create an Alarm Panel
 
-If you don't already have an alarm panel, set up a default manual as below, which creates the
-state machine for armed/disarmed status. This is all you need in the way of alarm support for Auto Arm to function.
+If you don't already have an alarm panel, Auto Arm can create one for you. When there's no alarm panel at all,
+setup offers **Create an alarm panel for me**, on to start with. Leave the alarm panel empty and submit, and Auto Arm
+creates a [Template](https://www.home-assistant.io/integrations/template/) alarm panel called *Home Alarm*, which
+keeps its state, including across restarts, and needs no code. That's all the alarm support Auto Arm needs.
 
-You can also choose whether a PIN code is needed or not to arm or disarm. Auto Arm has its own delay time
-handling for buttons, so recommended to keep the times at zero if not needed for any other purposes.
+The panel is an ordinary helper, in **Settings** > **Devices & Services** > **Helpers**, so it can be renamed or
+changed there, and it stays if Auto Arm is removed.
+
+To create one yourself instead, go to **Settings** > **Devices & Services** > **Helpers** > **Create Helper** >
+**Template** > **Alarm control panel**, give it a name, turn off **Code arm required** and set **Code format** to
+*No code format*. Otherwise the panel wants a code, which Auto Arm then needs too, see
+[Panels That Need a Code](#panels-that-need-a-code).
+
+A Template panel only accepts the arm modes it has an action for, such as **Actions on arm away**, so one made with no
+actions can't be armed through its actions, which is how Auto Arm changes it. The panel Auto Arm creates has an
+action for each mode that does nothing, leaving the panel to keep the state. For one made yourself, either give it
+actions, or turn off **Change state using the alarm panel's actions**, see
+[How Auto Arm Changes the Panel](#how-auto-arm-changes-the-panel).
+
+A *manual* panel works as well, set up in YAML. Auto Arm has its own delay time handling for buttons, so it's best
+to keep the times at zero unless needed for other purposes.
 
 ```yaml
 alarm_control_panel:
@@ -16,7 +32,6 @@ alarm_control_panel:
     disarm_after_trigger: false
     trigger_time: 0
 ```
-
 
 ## Selecting the Alarm Panel in Auto Arm
 

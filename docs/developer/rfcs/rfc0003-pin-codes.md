@@ -5,7 +5,7 @@
 Auto Arm can already drive a panel that needs a code. The **Alarm panel code** option is stored encrypted and
 passed to the `alarm_control_panel` actions, or the panel's own default code is used. A repair is raised when the
 panel wants a code and has none, judged from its `code_format` and `code_arm_required` attributes. See
-[Panels That Need a Code](../configuration/create_panel.md#panels-that-need-a-code).
+[Panels That Need a Code](../../configuration/create_panel.md#panels-that-need-a-code).
 
 Still to do:
 

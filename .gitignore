@@ -178,3 +178,4 @@ docs/schemas/
 
 # Claude Code: personal permissions stay local; share only deliberate project settings in settings.json
 .claude/settings.local.json
+tests/testing_config/
