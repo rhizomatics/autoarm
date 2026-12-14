@@ -74,6 +74,7 @@ class TrackedCalendarEvent:
         self.previous_state: AlarmControlPanelState | None = armer.armed_state()
         self.track_status: str = "pending"
         self.ended_early: bool = False
+        self.shut_down: bool = False
 
     async def initialize(self) -> None:
         if self.event.end_datetime_local < self.tracked_at:
@@ -88,6 +89,9 @@ class TrackedCalendarEvent:
             )
         else:
             await self.on_calendar_event_start(dt_util.now())
+            if self.shut_down:
+                # shut down, e.g. by an unload, while the start was underway
+                return
         if self.event.end_datetime_local > self.tracked_at:
             self.end_listener = async_track_point_in_time(
                 self.hass,
@@ -273,6 +277,7 @@ class TrackedCalendarEvent:
         return self.event.start_datetime_local > now_local
 
     def shutdown(self) -> None:
+        self.shut_down = True
         unlisten(self.start_listener)
         self.start_listener = None
         unlisten(self.end_listener)

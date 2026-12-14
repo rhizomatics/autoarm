@@ -282,6 +282,28 @@ async def test_calendar_deleted_event_started_by_listener_is_ended(
     assert not simple_tracked_calendar.has_active_event()
 
 
+async def test_calendar_shutdown_while_event_starting_leaves_no_listener(
+    simple_tracked_calendar: TrackedCalendar, local_calendar: CalendarEntity
+) -> None:
+    """An unload while an event already underway is being started must not leave its end listener behind"""
+    started: list[TrackedCalendarEvent] = []
+
+    async def start_then_unload(tracked_event: TrackedCalendarEvent, _triggered_at: dt.datetime) -> None:
+        started.append(tracked_event)
+        simple_tracked_calendar.shutdown()
+
+    with patch.object(TrackedCalendarEvent, "on_calendar_event_start", start_then_unload):
+        await local_calendar.async_create_event(
+            dtstart=dt_util.now() - dt.timedelta(minutes=5),
+            dtend=dt_util.now() + dt.timedelta(minutes=30),
+            summary="Holiday stopover",
+        )
+        # the calendar's state change starts tracking the event
+        await simple_tracked_calendar.hass.async_block_till_done()
+    assert len(started) == 1
+    assert started[0].end_listener is None
+
+
 @pytest.mark.skipif(sys.version_info < (3, 14, 2), reason="flaky with old home assistant")
 async def test_calendar_prunes_ended_event_deleted_from_calendar(
     simple_tracked_calendar: TrackedCalendar, local_calendar: CalendarEntity
