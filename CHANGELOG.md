@@ -1,3 +1,10 @@
+# 2.3.1
+
+## 📝 Other changes
+- Built and tested against Home Assistant 2026.12.2
+## 📚 Documentation
+- New autoarm specific icon
+
 # 2.3.0
 
 ## ✨ Enhancements
@@ -24,7 +31,7 @@
 - **State change action**
   - Run any Home Assistant actions when the alarm state changes, for example to show it on a Gicisky e-ink label or a smart display
   - Set in the **Advanced - Other** section of the options, with the same action editor as automations
-  - See [State Change Action](https://autoarm.rhizomatics.org.uk/configuration/configuration/advanced_config/#state-change-action)
+  - See [State Change Action](https://autoarm.rhizomatics.org.uk/configuration/advanced_config/#state-change-action)
 - **Calendar state names in any case**
   - An alarm state's own name in an event now matches in any case, so `armed_vacation` works as well as `ARMED_VACATION`
   - Only whole state names that can be set match, so `Pending` or `Farming` no longer set a transient state

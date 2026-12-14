@@ -1,6 +1,6 @@
 ---
-tags:
-  - developer
+icon: material/road-variant
+description: Future plans and ideas for AutoArm
 ---
 # Roadmap
 

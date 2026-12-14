@@ -3,4 +3,4 @@ description: Developer documentation for Auto Arm, its classes, test coverage an
 ---
 # Developer Documentation
 
-{{ pagetree(siblings) }}
+{{ child_pills }}

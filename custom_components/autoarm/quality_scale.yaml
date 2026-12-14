@@ -237,7 +237,7 @@ rules:
       Auto Arm doesn't fetch from a device or service. It reacts to state changes of the entities
       it's given, sun events and the times set in the options, as described in
       docs/usage/how_it_works.md, and polls calendars every 15 minutes by default, which
-      docs/help/known_limitations.md explains.
+      docs/help/troubleshooting.md#known_limitations explains.
 
   docs-examples:
     status: done
@@ -251,7 +251,7 @@ rules:
   docs-known-limitations:
     status: done
     comment: |
-      docs/help/known_limitations.md covers the single panel, YAML only settings, calendar
+      docs/help/troubleshooting.md#known_limitations covers the single panel, YAML only settings, calendar
       polling, the manual intervention lock, panel compatibility and supported versions.
 
   docs-supported-devices:

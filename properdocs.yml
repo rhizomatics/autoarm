@@ -63,8 +63,10 @@ plugins:
           # fnmatch's * also matches /, so this picks up configuration subdirs too
           - configuration/*.md
         Help:
-          - help/troubleshooting.md: Diagnosing arming, calendar and notification problems
-          - help/known_limitations.md: What Auto Arm doesn't do, or does with caveats
+          - help/troubleshooting.md: Diagnosing arming, calendar and notification problems, known limitations and caveats
+          - help/ai_help.md: Using AI assistants to help with configuration and troubleshooting
+          - help/faq.md: Frequently asked questions
+          - help/roadmap.md: Planned features
         # changelog, roadmap and developer pages left out - old or planned behaviour an agent would
         # take as current
   - minify:
