@@ -25,4 +25,4 @@ With the config flow, most settings are now managed in the UI:
 | Buttons | UI (options, Buttons) | Physical button entities and delays, copied from YAML if already there |
 | Notifications | UI (options) | Notification service and targets, and priorities for Supernotify |
 | Notification Profiles | YAML | **Deprecated**, replaced by deeper Supernotify integration in the options, and will be removed when Home Assistant 2027.4 is released |
-| Rate limit | YAML | Throttling for arm calls |
+| Rate limit | UI (options, Advanced - Other) | Throttling for arm calls, copied from YAML if already there |
