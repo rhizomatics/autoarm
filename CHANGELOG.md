@@ -4,6 +4,7 @@
 - **Automation trigger**
   - **Alarm state changed by Auto Arm** starts your own automations whenever Auto Arm changes the alarm state
   - Optionally only for some states, such as *Armed away*, or some causes, such as a calendar event or a button
+  - Shown with its own icon in the automation editor
   - See [Automation Triggers](https://autoarm.rhizomatics.org.uk/usage/triggers/)
 - **Dashboard**
   - An Auto Arm dashboard for everyone in the house, not only administrators: the alarm panel, its activity, Auto Arm's controls, diagnostics and sensors, and badges for the state, when it last changed and when Auto Arm last worked it out
@@ -21,6 +22,9 @@
   - Notification titles and messages, including calendar change confirmations and button delays, and the logbook's record of what caused a change, are now in the language Home Assistant is set to, in every supported language
   - Alarm states are named as Home Assistant names them, so *Armed away* rather than *Armed Away*
   - Calendar change confirmations give the event's start as `2026-12-18 09:30`, the same in every language, rather than `Fri 18 Dec 09:30`
+
+## 🐛 Bug fixes
+- A calendar event already underway when Auto Arm was reloaded or removed could leave a timer behind for the event's end
 
 ## 📝 Other changes
 - Built and tested against Home Assistant 2026.12.2

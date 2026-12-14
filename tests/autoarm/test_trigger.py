@@ -5,6 +5,7 @@ from typing import Any
 import pytest
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
 from homeassistant.core import HomeAssistant, ServiceCall, callback
+from homeassistant.helpers.icon import async_get_icons
 from homeassistant.helpers.trigger import async_validate_trigger_config
 from homeassistant.setup import async_setup_component
 from homeassistant.util.yaml import load_yaml_dict
@@ -125,3 +126,10 @@ def test_triggers_described_and_translated() -> None:
         for field in description["fields"].values():
             select: dict[str, Any] = field["selector"]["select"]
             assert set(select["options"]) == set(translated["selector"][select["translation_key"]]["options"])
+
+
+async def test_triggers_have_icons(hass: HomeAssistant) -> None:
+    """The automation editor shows each trigger with the icon from icons.json"""
+    icons: dict[str, Any] = await async_get_icons(hass, "triggers", ["autoarm"])
+    assert set(icons["autoarm"]) == set(TRIGGERS)
+    assert all(icon["trigger"].startswith("mdi:") for icon in icons["autoarm"].values())

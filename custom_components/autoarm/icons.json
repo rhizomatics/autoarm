@@ -55,5 +55,10 @@
         "reset_state": {
             "service": "mdi:shield-sync"
         }
+    },
+    "triggers": {
+        "state_changed": {
+            "trigger": "mdi:shield-home"
+        }
     }
 }
