@@ -304,6 +304,21 @@ async def test_calendar_shutdown_while_event_starting_leaves_no_listener(
     assert started[0].end_listener is None
 
 
+async def test_calendar_poll_after_shutdown_tracks_nothing(
+    simple_tracked_calendar: TrackedCalendar, local_calendar: CalendarEntity
+) -> None:
+    """A poll still queued behind the poll lock when the calendar is shut down must not track events again"""
+    await local_calendar.async_create_event(
+        dtstart=dt_util.now() + dt.timedelta(minutes=5),
+        dtend=dt_util.now() + dt.timedelta(hours=1),
+        summary="Holiday stopover",
+    )
+    await simple_tracked_calendar.hass.async_block_till_done()
+    simple_tracked_calendar.shutdown()
+    await simple_tracked_calendar.on_timed_poll(dt_util.now())
+    assert not simple_tracked_calendar.tracked_events
+
+
 @pytest.mark.skipif(sys.version_info < (3, 14, 2), reason="flaky with old home assistant")
 async def test_calendar_prunes_ended_event_deleted_from_calendar(
     simple_tracked_calendar: TrackedCalendar, local_calendar: CalendarEntity

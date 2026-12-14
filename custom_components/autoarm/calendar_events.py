@@ -507,6 +507,9 @@ class TrackedCalendar:
         events: list[CalendarEvent] = await self.calendar_entity.async_get_events(self.hass, start_dt, end_dt)
 
         for event in events:
+            if not self.enabled:
+                # shut down, e.g. by an unload, while this poll was waiting or underway
+                return
             # presume the events are sorted by start time
             event_id = TrackedCalendarEvent.event_id(self.calendar_entity.entity_id, event)
             _LOGGER.debug("AUTOARM Calendar Event: %s [%s]", event.summary, event_id)

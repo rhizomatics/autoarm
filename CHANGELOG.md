@@ -24,7 +24,7 @@
   - Calendar change confirmations give the event's start as `2026-12-18 09:30`, the same in every language, rather than `Fri 18 Dec 09:30`
 
 ## 🐛 Bug fixes
-- A calendar event already underway when Auto Arm was reloaded or removed could leave a timer behind for the event's end
+- A calendar event starting, or a calendar check still waiting to run, when Auto Arm was reloaded or removed could leave a timer behind for the event's start or end
 
 ## 📝 Other changes
 - Built and tested against Home Assistant 2026.12.2
