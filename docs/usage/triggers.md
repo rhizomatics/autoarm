@@ -4,10 +4,11 @@ description: Run your own automations when Auto Arm changes the alarm state
 
 # Automation Triggers
 
-The **Alarm state changed by Auto Arm** trigger starts an automation whenever Auto Arm sets the alarm panel to a new
-state. In the automation editor, pick **Add trigger**, then **Auto Arm**.
+The **Alarm state changed by Auto Arm** trigger starts an automation whenever Auto Arm sets the alarm panel to a new state. In the automation editor, pick **Add trigger**, then **Auto Arm**.
 
-It doesn't trigger when someone changes the panel themselves, at the panel or from its card. Use a **State**
+This could be useful to get notified whenever anyone overrides the alarm state by a voice chat, mobile phone action etc.
+
+It doesn't trigger when someone changes the panel themselves, at the panel or from its card. Use **State**
 trigger on the panel for those.
 
 Two optional fields narrow it down. Leave them empty to trigger on every change:
