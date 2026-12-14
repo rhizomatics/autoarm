@@ -151,16 +151,17 @@ CONF_FRIGATE_PROFILE_ENTITY = "frigate_profile_entity"
 
 DEFAULT_CALENDAR_OCCUPANCY_OVERRIDE_STATES: list[str] = ["disarmed", "armed_home", "armed_night", "armed_away"]
 RECIPE_URL = "https://autoarm.rhizomatics.org.uk/configuration/recommended_recipe/"
+# a Template panel needs setting up a particular way for Auto Arm to change it, so the docs rather than its own setup
+CREATE_PANEL_HELP_URL = "https://autoarm.rhizomatics.org.uk/configuration/create_panel/"
 # My Home Assistant deep links into the built-in helpers that can stand in for a missing entity,
 # a stable redirect rather than a hardcoded frontend path: https://www.home-assistant.io/integrations/my/
-ALARM_PANEL_HELP_URL = "https://my.home-assistant.io/redirect/config_flow_start/?domain=template"
 CALENDAR_HELP_URL = "https://my.home-assistant.io/redirect/config_flow_start/?domain=local_calendar"
 TIME_OF_DAY_HELP_URL = "https://my.home-assistant.io/redirect/config_flow_start/?domain=tod"
 PERSON_HELP_URL = "https://my.home-assistant.io/redirect/people/"
 FRIGATE_PROFILES_URL = "https://docs.frigate.video/configuration/profiles/"
 SETUP_HELP_PLACEHOLDERS: dict[str, str] = {
     "recipe_url": RECIPE_URL,
-    "alarm_panel_help_url": ALARM_PANEL_HELP_URL,
+    "create_panel_help_url": CREATE_PANEL_HELP_URL,
     "calendar_help_url": CALENDAR_HELP_URL,
     "bedtime_help_url": TIME_OF_DAY_HELP_URL,
     "person_help_url": PERSON_HELP_URL,
@@ -292,7 +293,7 @@ async def _create_alarm_panel(hass: HomeAssistant) -> str | None:
     try:
         result = await hass.config_entries.flow.async_init("template", context={"source": SOURCE_USER})
         flow_id = result["flow_id"]
-        result = await hass.config_entries.flow.async_configure(flow_id, {"next_step_id": "alarm_control_panel"})
+        await hass.config_entries.flow.async_configure(flow_id, {"next_step_id": "alarm_control_panel"})
         result = await hass.config_entries.flow.async_configure(
             flow_id, {CONF_NAME: name, "code_arm_required": False, "code_format": "no_code", **TEMPLATE_PANEL_ACTIONS}
         )
