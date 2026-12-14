@@ -5,11 +5,11 @@
   - A [Schedule](https://www.home-assistant.io/integrations/schedule/) can now be used as an alternative to a [Times of the Day](https://www.home-assistant.io/integrations/tod/) sensor, for bedtime or any other alarm state, for example when bedtime is later at weekends
   - Notifications, the logbook and spoken answers say when a Schedule made the change
   - A warning is raised in **Repairs** if a bedtime Schedule goes more than 24 hours without a bedtime, which can be ignored if intended, such as for shift work
-  - See [Schedules](https://autoarm.rhizomatics.org.uk/usage/day_and_night.md#schedules)
+  - See [Schedules](https://autoarm.rhizomatics.org.uk/usage/controls/day_and_night/#schedules)
 - **Home Assistant Quality Scale: Platinum** (self-assessed, up from Silver)
   - Errors from the actions and from setup, and the action names, are now translated into every supported language
   - Icons for the Auto Arm entities and actions
-  - All three actions are described in [Actions](https://autoarm.rhizomatics.org.uk/automated_arming/#actions)
+  - All three actions are described in [Actions](https://autoarm.rhizomatics.org.uk/usage/controls/actions)
   - Strict type checking, and test coverage above 95% for every module
 ## 📚 Documentation
 - Documentation organization improved, with new `Usage` section, and old YAML examples removed
@@ -24,7 +24,7 @@
 - **State change action**
   - Run any Home Assistant actions when the alarm state changes, for example to show it on a Gicisky e-ink label or a smart display
   - Set in the **Advanced - Other** section of the options, with the same action editor as automations
-  - See [State Change Action](https://autoarm.rhizomatics.org.uk/configuration/advanced_config/#state-change-action)
+  - See [State Change Action](https://autoarm.rhizomatics.org.uk/configuration/configuration/advanced_config/#state-change-action)
 - **Calendar state names in any case**
   - An alarm state's own name in an event now matches in any case, so `armed_vacation` works as well as `ARMED_VACATION`
   - Only whole state names that can be set match, so `Pending` or `Farming` no longer set a transient state
@@ -131,7 +131,7 @@ None of this removes existing functionality, and all of it can be overridden or 
 
 ### Alarm Panels That Need a Code
 - New **Alarm panel code** in the **Advanced** section of the options, passed to the alarm panel's actions when arming or disarming
-  - Stored encrypted, never shown again once set, and left out of logs and diagnostics, see [Panels That Need a Code](configuration/create_panel.md#panels-that-need-a-code) for what that does and doesn't protect against
+  - Stored encrypted, never shown again once set, and left out of logs and diagnostics, see [Panels That Need a Code](https://autoarm.rhizomatics.org.uk/configuration/create_panel/) for what that does and doesn't protect against
 - A repair is raised if the alarm panel wants a code and there isn't one, either set in Auto Arm or as the Home Assistant default code for the panel
 
 ### Notifications
@@ -167,7 +167,7 @@ None of this removes existing functionality, and all of it can be overridden or 
 - New switch so that someone coming home on the last day of an `armed_away` or `armed_vacation` calendar event ends the event there and then, rather than at its end time
   - On by default, including for existing installs, and applies to one-off as well as recurring events
   - Needs an arrival that day, so someone always shown as home, for example without location sharing, doesn't end the event
-  - Part of the [recommended recipe](./configuration/recommended_recipe.md)
+  - Part of the [recommended recipe](https://autoarm.rhizomatics.org.uk/configuration/recommended_recipe/)
 
 ### Simplified Settings Panel
 - The options are grouped by what drives the alarm state

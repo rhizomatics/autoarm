@@ -99,6 +99,7 @@ hooks:
   # shared by every docs site, from hq (policies/docs_toolchain.md): child pills, external link icons
   - docs_hooks/child_pills.py
   - docs_hooks/external_links.py
+  - docs_hooks/serve_link_check.py
 
 watch:
   - custom_components/autoarm

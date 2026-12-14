@@ -58,7 +58,7 @@ These are the checks and decisions controlling arming:
   - Has someone hit a physical 'disarm' button?
   - Is there a real alarm panel that has changed state?
 
-See [Automated Arming](https://autoarm.rhizomatics.org.uk/automated_arming/) for the various mechanisms, options and how to configure.
+See [Automated Arming](https://autoarm.rhizomatics.org.uk/usage/how_it_works/) for the various mechanisms, options and how to configure.
 
 ## Home Assistant Features Supported
 
