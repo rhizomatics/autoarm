@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "就寝时间 - 时段传感器或计划表",
                     "calendar_entities": "占用 - 日历",
                     "person_entities": "在家状态 - 用于基于在家状态布防的人员",
-                    "frigate_enabled": "Frigate - 随警报状态切换配置文件"
+                    "frigate_enabled": "Frigate - 随警报状态切换配置文件",
+                    "create_alarm_panel": "为我创建警报面板"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "每天就寝时间开启的时段传感器；如果就寝时间因日期而异（例如周末），则使用计划表。开启期间,警报保持在夜间布防。 还没有就寝时间传感器?[创建一个]({bedtime_help_url}),或前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → **时段**。为其命名,并为平常的就寝时间设置起止时间。",
                     "alarm_panel": "还没有警报面板?[创建一个虚拟面板]({alarm_panel_help_url}),或在 Home Assistant 中前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → 模板 → **警报控制面板**。为其命名并提交;其余字段均为可选。",
                     "calendar_entities": "度假布防状态需要日历;当在家状态不可用或不足以可靠判断是否有人时,也需要日历。日历还可以设置任何布防状态,因此可以覆盖其他基于日出日落、就寝时间或在家状态的控制。 还没有日历?[创建本地日历]({calendar_help_url}),或前往 设置 → 设备与服务 → **+ 添加集成** → **本地日历**。为其命名,并保持选中“创建空日历”。",
                     "person_entities": "这些人员是否全部在家,决定离家布防、在家布防和撤防状态。 少了谁?[添加新成员]({person_help_url}),或前往 设置 → 人员 → **+ 添加人员**。为其命名;关联用户账户为可选项。",
-                    "frigate_enabled": "警报状态变化时切换活动的 [Frigate 配置文件]({frigate_profiles_url})（需要 Frigate 0.18 或更高版本）。每个警报状态使用同名配置文件（不区分大小写），否则所有布防状态使用名为 armed 的配置文件。其他配置文件可在 高级 - Frigate 中选择。"
+                    "frigate_enabled": "警报状态变化时切换活动的 [Frigate 配置文件]({frigate_profiles_url})（需要 Frigate 0.18 或更高版本）。每个警报状态使用同名配置文件（不区分大小写），否则所有布防状态使用名为 armed 的配置文件。其他配置文件可在 高级 - Frigate 中选择。",
+                    "create_alarm_panel": "目前还没有警报面板，Auto Arm 可以为你创建一个：名为“家庭警报”的 Template 警报面板，无需代码，只保存自身状态。它是你的普通辅助元素，移除 Auto Arm 后仍会保留。若要在上方选择面板，请保持关闭。"
                 }
             },
             "advanced_setup": {
@@ -36,7 +38,8 @@
                     "calendar_entities": "占用 - 日历",
                     "person_entities": "在家状态 - 用于基于在家状态布防的人员",
                     "panel_code": "报警面板密码",
-                    "frigate_enabled": "Frigate - 随警报状态切换配置文件"
+                    "frigate_enabled": "Frigate - 随警报状态切换配置文件",
+                    "create_alarm_panel": "为我创建警报面板"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "每天就寝时间开启的时段传感器；如果就寝时间因日期而异（例如周末），则使用计划表。开启期间,警报保持在夜间布防。 还没有就寝时间传感器?[创建一个]({bedtime_help_url}),或前往 设置 → 设备与服务 → 辅助 → **+ 创建辅助** → **时段**。为其命名,并为平常的就寝时间设置起止时间。",
@@ -44,7 +47,8 @@
                     "calendar_entities": "度假布防状态需要日历;当在家状态不可用或不足以可靠判断是否有人时,也需要日历。日历还可以设置任何布防状态,因此可以覆盖其他基于日出日落、就寝时间或在家状态的控制。 还没有日历?[创建本地日历]({calendar_help_url}),或前往 设置 → 设备与服务 → **+ 添加集成** → **本地日历**。为其命名,并保持选中“创建空日历”。",
                     "person_entities": "这些人员是否全部在家,决定离家布防、在家布防和撤防状态。 少了谁?[添加新成员]({person_help_url}),或前往 设置 → 人员 → **+ 添加人员**。为其命名;关联用户账户为可选项。",
                     "panel_code": "如果面板需要密码，Auto Arm 在布防或撤防时提供给报警面板操作的密码。密码加密存储，且不会再次显示。留空则保留已存储的密码。",
-                    "frigate_enabled": "警报状态变化时切换活动的 [Frigate 配置文件]({frigate_profiles_url})（需要 Frigate 0.18 或更高版本）。每个警报状态使用同名配置文件（不区分大小写），否则所有布防状态使用名为 armed 的配置文件。其他配置文件可在 高级 - Frigate 中选择。"
+                    "frigate_enabled": "警报状态变化时切换活动的 [Frigate 配置文件]({frigate_profiles_url})（需要 Frigate 0.18 或更高版本）。每个警报状态使用同名配置文件（不区分大小写），否则所有布防状态使用名为 armed 的配置文件。其他配置文件可在 高级 - Frigate 中选择。",
+                    "create_alarm_panel": "目前还没有警报面板，Auto Arm 可以为你创建一个：名为“家庭警报”的 Template 警报面板，无需代码，只保存自身状态。它是你的普通辅助元素，移除 Auto Arm 后仍会保留。若要在上方选择面板，请保持关闭。"
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "某条日历匹配规则中的模式不是有效的正则表达式。",
-            "invalid_action": "警报状态变化时调用的动作无效。"
+            "invalid_action": "警报状态变化时调用的动作无效。",
+            "alarm_panel_required": "请选择一个警报面板，或让 Auto Arm 创建一个。",
+            "alarm_panel_create_failed": "无法创建警报面板。请通过“警报控制面板”下的链接自行创建，然后选择它。"
         },
         "abort": {
             "already_configured": "Auto Arm 已配置"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "基础配置"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "撤防",
+                "armed_home": "在家布防",
+                "armed_away": "离家布防",
+                "armed_night": "夜间布防",
+                "armed_vacation": "度假布防",
+                "armed_custom_bypass": "自定义布防"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "日历",
+                "tod": "时段传感器 / 计划",
+                "occupancy": "在家状态",
+                "sunrise": "日出",
+                "sunset": "日落",
+                "button": "按钮",
+                "mobile": "移动设备",
+                "voice": "语音",
+                "action": "动作",
+                "startup": "启动",
+                "zombification": "僵尸化"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "上次日历事件"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "语音布防和解释"
+            },
+            "notify_enabled": {
+                "name": "启用通知"
+            },
+            "calendar_confirm_changes": {
+                "name": "确认日历变更"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "重置状态"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "就寝计划表可能会漏掉某些夜晚",
             "description": "就寝计划表 {schedules} 有超过 24 小时没有就寝时间，因此某些夜晚可能没有就寝时间。在这些夜晚，警报会保持在傍晚到就寝之间的有人状态，而不会转为夜间布防。请在计划表中补上缺少的日期，或使用每天都会开启的时段传感器。如果这是有意为之（例如轮班工作），请忽略此警告。"
+        }
+    },
+    "common": {
+        "title_state": "警报现为{state}",
+        "title_panel_change": "警报面板变更",
+        "message_state_changed": "警报状态已由{changed_by}从{from_state}更改为{to_state}",
+        "message_operation_complete": "警报控制面板操作完成",
+        "title_button_delay": "开始切换到{state}",
+        "message_button_delay": "警报将在{delay}后设为{state}",
+        "title_reset_delay": "已开始等待重置警报",
+        "message_reset_delay": "警报将在{delay}后重置",
+        "title_reset": "警报已重置",
+        "message_reset": "警报已重置，保持{state}",
+        "message_reset_cancelled": "警报已重置，保持{state}，并取消切换到{cancelled_state}",
+        "title_calendar_change": "警报日历变更",
+        "message_calendar_added": "{summary}（{start}）将把警报设为{state}",
+        "message_calendar_dropped": "{summary}（{start}）将不再把警报设为{state}",
+        "message_calendar_removed": "{summary}（{start}）已删除，将不再把警报设为{state}",
+        "changed_by_calendar": "日历",
+        "changed_by_tod": "时段传感器",
+        "changed_by_schedule": "计划",
+        "changed_by_named_tod": "时段传感器 {name}",
+        "changed_by_named_schedule": "计划 {name}",
+        "changed_by_mobile": "移动设备",
+        "changed_by_occupancy": "在家状态",
+        "changed_by_alarm_panel": "警报面板",
+        "changed_by_button": "按钮",
+        "changed_by_action": "动作",
+        "changed_by_sunrise": "日出",
+        "changed_by_sunset": "日落",
+        "changed_by_zombification": "僵尸化",
+        "changed_by_voice": "语音",
+        "changed_by_startup": "启动",
+        "changed_by_unknown": "未知",
+        "changed_by_named_calendar": "日历事件 {name}",
+        "logbook_name": "Auto Arm（{cause}）",
+        "logbook_message": "由{cause}触发",
+        "logbook_deferred": "从{cause}延后",
+        "logbook_alarm": "警报 {state}",
+        "default_alarm_panel_name": "家庭警报",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "设备",
+        "dashboard_integration": "集成",
+        "dashboard_help": "帮助",
+        "dashboard_last_change": "上次更改"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Auto Arm 更改了警报状态",
+            "description": "无论原因如何，Auto Arm 更改警报状态时触发。",
+            "fields": {
+                "to_state": {
+                    "name": "目标状态",
+                    "description": "仅在更改为这些状态时触发。留空则适用于任何状态。"
+                },
+                "source": {
+                    "name": "原因",
+                    "description": "仅在由这些原因引起的更改时触发。留空则适用于任何原因。"
+                }
+            }
         }
     }
 }

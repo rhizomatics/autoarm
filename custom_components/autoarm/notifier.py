@@ -19,7 +19,7 @@ from custom_components.autoarm.const import (
     SUPERNOTIFY_MOBILE_ACTIONS,
     ChangeSource,
 )
-from custom_components.autoarm.helpers import AppHealthTracker, friendly_state, time_of_day_kind
+from custom_components.autoarm.helpers import AppHealthTracker, friendly_state
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -62,6 +62,28 @@ class Notifier:
             _LOGGER.warning(
                 "AUTOARM No notifications will be sent, as notify.send_message needs Notification Targets, set in the options"
             )
+
+    async def text(self, key: str, **placeholders: str) -> str:
+        """Notification text in the Home Assistant language, from the common section of the translations"""
+        strings: dict[str, str] = await translation.async_get_translations(
+            self.hass, self.hass.config.language, "common", [DOMAIN]
+        )
+        return strings.get(f"component.{DOMAIN}.common.{key}", key).format(**placeholders)
+
+    async def state_name(self, state: str) -> str:
+        """Alarm state as Home Assistant shows it, in its language"""
+        states: dict[str, str] = await translation.async_get_translations(
+            self.hass, self.hass.config.language, "entity_component", ["alarm_control_panel"]
+        )
+        return states.get(f"component.alarm_control_panel.entity_component._.state.{state}", friendly_state(state))
+
+    async def _changed_by(self, source: ChangeSource, source_name: str | None, source_entity_id: str | None) -> str:
+        if source == ChangeSource.TOD:
+            kind: str = "schedule" if source_entity_id and source_entity_id.startswith("schedule.") else "tod"
+            if source_name:
+                return await self.text(f"changed_by_named_{kind}", name=source_name)
+            return await self.text(f"changed_by_{kind}")
+        return await self.text(f"changed_by_{source}")
 
     async def _mobile_actions(
         self, actions: list[dict[str, Any]], state: AlarmControlPanelState | None
@@ -173,17 +195,21 @@ class Notifier:
                 return
 
             if title is None:
-                title = f"Alarm now {friendly_state(to_state)}" if to_state else "Alarm Panel Change"
+                title = (
+                    await self.text("title_state", state=await self.state_name(to_state))
+                    if to_state
+                    else await self.text("title_panel_change")
+                )
             if message is None:
                 if from_state and to_state:
-                    if source == ChangeSource.TOD:
-                        kind = time_of_day_kind(source_entity_id).replace("times of the day", "Times of the Day")
-                        changed_by = f"{source_name} {kind}" if source_name else kind
-                    else:
-                        changed_by = source.capitalize()
-                    message = f"Alarm state changed from {friendly_state(from_state)} to {friendly_state(to_state)} by {changed_by}"
+                    message = await self.text(
+                        "message_state_changed",
+                        from_state=await self.state_name(from_state),
+                        to_state=await self.state_name(to_state),
+                        changed_by=await self._changed_by(source, source_name, source_entity_id),
+                    )
                 else:
-                    message = "Alarm control panel operation complete"
+                    message = await self.text("message_operation_complete")
 
             if notify_action and merged_profile:
                 service_data: dict[str, Any] = {"message": message, "title": title}

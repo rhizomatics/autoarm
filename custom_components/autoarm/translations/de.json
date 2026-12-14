@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "Schlafenszeit - Tageszeit-Sensor oder Zeitplan",
                     "calendar_entities": "Belegung - Kalender",
                     "person_entities": "Anwesenheit - Personen für die belegungsbasierte Scharfschaltung",
-                    "frigate_enabled": "Frigate - Profile mit dem Alarmzustand wechseln"
+                    "frigate_enabled": "Frigate - Profile mit dem Alarmzustand wechseln",
+                    "create_alarm_panel": "Eine Alarmzentrale für mich erstellen"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Ein Tageszeit-Sensor, der jeden Tag zur Schlafenszeit eingeschaltet ist, oder ein Zeitplan, wenn die Schlafenszeit je nach Tag abweicht, etwa am Wochenende. Solange er an ist, bleibt der Alarm auf 'Scharf Nacht'. Noch keinen Schlafenszeit-Sensor? [Erstellen Sie einen]({bedtime_help_url}), oder gehen Sie zu Einstellungen → Geräte & Dienste → Helfer → **+ Helfer erstellen** → **Tageszeit**. Geben Sie ihm einen Namen und legen Sie eine Nach-/Vor-Uhrzeit für Ihre übliche Schlafenszeit fest.",
                     "alarm_panel": "Noch keine Alarmzentrale? [Erstellen Sie eine virtuelle]({alarm_panel_help_url}), oder gehen Sie in Home Assistant zu Einstellungen → Geräte & Dienste → Helfer → **+ Helfer erstellen** → Template → **Alarmzentrale**. Geben Sie ihr einen Namen und bestätigen Sie; alle anderen Felder sind optional.",
                     "calendar_entities": "Kalender werden für den Zustand 'Scharf Urlaub' benötigt, oder wenn die Anwesenheit nicht verfügbar oder unzuverlässig ist, um die Belegung zu ermitteln. Kalender können auch jeden scharfen Zustand setzen und so andere Steuerungen nach Tageslicht, Schlafenszeit oder Belegung überschreiben. Noch keinen Kalender? [Erstellen Sie einen lokalen Kalender]({calendar_help_url}), oder gehen Sie zu Einstellungen → Geräte & Dienste → **+ Integration hinzufügen** → **Lokaler Kalender**. Geben Sie ihm einen Namen und lassen Sie „Leeren Kalender erstellen“ ausgewählt.",
                     "person_entities": "Ob alle diese Personen zu Hause sind oder nicht, bestimmt die Zustände 'Scharf abwesend', 'Scharf zu Hause' und 'Unscharf'. Fehlt jemand? [Fügen Sie eine neue Person hinzu]({person_help_url}), oder gehen Sie zu Einstellungen → Personen → **+ Person hinzufügen**. Geben Sie ihr einen Namen; die Verknüpfung mit einem Benutzerkonto ist optional.",
-                    "frigate_enabled": "Das aktive [Frigate-Profil]({frigate_profiles_url}) wechseln, wenn sich der Alarmzustand ändert (erfordert Frigate 0.18 oder neuer). Jeder Alarmzustand nutzt das gleichnamige Profil, ohne Beachtung der Groß-/Kleinschreibung, oder sonst für alle Scharf-Zustände ein Profil namens armed. Andere können unter Erweitert - Frigate gewählt werden."
+                    "frigate_enabled": "Das aktive [Frigate-Profil]({frigate_profiles_url}) wechseln, wenn sich der Alarmzustand ändert (erfordert Frigate 0.18 oder neuer). Jeder Alarmzustand nutzt das gleichnamige Profil, ohne Beachtung der Groß-/Kleinschreibung, oder sonst für alle Scharf-Zustände ein Profil namens armed. Andere können unter Erweitert - Frigate gewählt werden.",
+                    "create_alarm_panel": "Es gibt noch keine Alarmzentrale, daher kann Auto Arm eine erstellen: eine Template-Alarmzentrale namens Hausalarm, ohne Code, die nur ihren Zustand hält. Sie ist ein normaler Helfer von dir und bleibt erhalten, wenn Auto Arm entfernt wird. Lass dies aus, um oben eine Alarmzentrale auszuwählen."
                 }
             },
             "advanced_setup": {
@@ -36,7 +38,8 @@
                     "calendar_entities": "Belegung - Kalender",
                     "person_entities": "Anwesenheit - Personen für die belegungsbasierte Scharfschaltung",
                     "panel_code": "Code der Alarmzentrale",
-                    "frigate_enabled": "Frigate - Profile mit dem Alarmzustand wechseln"
+                    "frigate_enabled": "Frigate - Profile mit dem Alarmzustand wechseln",
+                    "create_alarm_panel": "Eine Alarmzentrale für mich erstellen"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Ein Tageszeit-Sensor, der jeden Tag zur Schlafenszeit eingeschaltet ist, oder ein Zeitplan, wenn die Schlafenszeit je nach Tag abweicht, etwa am Wochenende. Solange er an ist, bleibt der Alarm auf 'Scharf Nacht'. Noch keinen Schlafenszeit-Sensor? [Erstellen Sie einen]({bedtime_help_url}), oder gehen Sie zu Einstellungen → Geräte & Dienste → Helfer → **+ Helfer erstellen** → **Tageszeit**. Geben Sie ihm einen Namen und legen Sie eine Nach-/Vor-Uhrzeit für Ihre übliche Schlafenszeit fest.",
@@ -44,7 +47,8 @@
                     "calendar_entities": "Kalender werden für den Zustand 'Scharf Urlaub' benötigt, oder wenn die Anwesenheit nicht verfügbar oder unzuverlässig ist, um die Belegung zu ermitteln. Kalender können auch jeden scharfen Zustand setzen und so andere Steuerungen nach Tageslicht, Schlafenszeit oder Belegung überschreiben. Noch keinen Kalender? [Erstellen Sie einen lokalen Kalender]({calendar_help_url}), oder gehen Sie zu Einstellungen → Geräte & Dienste → **+ Integration hinzufügen** → **Lokaler Kalender**. Geben Sie ihm einen Namen und lassen Sie „Leeren Kalender erstellen“ ausgewählt.",
                     "person_entities": "Ob alle diese Personen zu Hause sind oder nicht, bestimmt die Zustände 'Scharf abwesend', 'Scharf zu Hause' und 'Unscharf'. Fehlt jemand? [Fügen Sie eine neue Person hinzu]({person_help_url}), oder gehen Sie zu Einstellungen → Personen → **+ Person hinzufügen**. Geben Sie ihr einen Namen; die Verknüpfung mit einem Benutzerkonto ist optional.",
                     "panel_code": "Code, den Auto Arm den Aktionen der Alarmzentrale beim Scharf- oder Unscharfschalten übergibt, falls die Zentrale einen verlangt. Er wird verschlüsselt gespeichert und nie wieder angezeigt. Leer lassen, um den bereits gespeicherten Code zu behalten.",
-                    "frigate_enabled": "Das aktive [Frigate-Profil]({frigate_profiles_url}) wechseln, wenn sich der Alarmzustand ändert (erfordert Frigate 0.18 oder neuer). Jeder Alarmzustand nutzt das gleichnamige Profil, ohne Beachtung der Groß-/Kleinschreibung, oder sonst für alle Scharf-Zustände ein Profil namens armed. Andere können unter Erweitert - Frigate gewählt werden."
+                    "frigate_enabled": "Das aktive [Frigate-Profil]({frigate_profiles_url}) wechseln, wenn sich der Alarmzustand ändert (erfordert Frigate 0.18 oder neuer). Jeder Alarmzustand nutzt das gleichnamige Profil, ohne Beachtung der Groß-/Kleinschreibung, oder sonst für alle Scharf-Zustände ein Profil namens armed. Andere können unter Erweitert - Frigate gewählt werden.",
+                    "create_alarm_panel": "Es gibt noch keine Alarmzentrale, daher kann Auto Arm eine erstellen: eine Template-Alarmzentrale namens Hausalarm, ohne Code, die nur ihren Zustand hält. Sie ist ein normaler Helfer von dir und bleibt erhalten, wenn Auto Arm entfernt wird. Lass dies aus, um oben eine Alarmzentrale auszuwählen."
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "Eine Kalender-Zuordnungsregel enthält ein Muster, das kein gültiger regulärer Ausdruck ist.",
-            "invalid_action": "Die Aktion bei Änderung des Alarmzustands ist ungültig."
+            "invalid_action": "Die Aktion bei Änderung des Alarmzustands ist ungültig.",
+            "alarm_panel_required": "Wähle eine Alarmzentrale aus oder lass Auto Arm eine erstellen.",
+            "alarm_panel_create_failed": "Die Alarmzentrale konnte nicht erstellt werden. Erstelle selbst eine über den Link unter Alarmzentrale und wähle sie dann aus."
         },
         "abort": {
             "already_configured": "Auto Arm ist bereits konfiguriert"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "Basiskonfiguration"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "Unscharf",
+                "armed_home": "Scharf zu Hause",
+                "armed_away": "Scharf abwesend",
+                "armed_night": "Scharf Nacht",
+                "armed_vacation": "Scharf Urlaub",
+                "armed_custom_bypass": "Scharf benutzerdefiniert"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "Kalender",
+                "tod": "Tageszeit-Sensor / Zeitplan",
+                "occupancy": "Anwesenheit",
+                "sunrise": "Sonnenaufgang",
+                "sunset": "Sonnenuntergang",
+                "button": "Taster",
+                "mobile": "Mobilgerät",
+                "voice": "Sprache",
+                "action": "Aktion",
+                "startup": "Start",
+                "zombification": "Zombifizierung"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "Letztes Kalenderereignis"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "Scharfschalten und erklären per Sprache"
+            },
+            "notify_enabled": {
+                "name": "Benachrichtigungen aktiviert"
+            },
+            "calendar_confirm_changes": {
+                "name": "Kalenderänderungen bestätigen"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "Zustand zurücksetzen"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "Zeitplan für die Schlafenszeit lässt möglicherweise Nächte aus",
             "description": "Der Zeitplan für die Schlafenszeit {schedules} hat mehr als 24 Stunden lang keine Schlafenszeit, sodass es Nächte ohne geben kann. In diesen Nächten bleibt der Alarm im Zustand für Anwesenheit zwischen Abend und Schlafenszeit, statt auf Scharf Nacht zu wechseln. Ergänzen Sie die fehlenden Tage im Zeitplan, oder verwenden Sie einen Tageszeit-Sensor, der jeden Tag eingeschaltet ist. Wenn dies beabsichtigt ist, etwa bei Schichtarbeit, ignorieren Sie diese Warnung."
+        }
+    },
+    "common": {
+        "title_state": "Alarm jetzt {state}",
+        "title_panel_change": "Änderung an der Alarmzentrale",
+        "message_state_changed": "Alarmzustand von {from_state} zu {to_state} geändert durch {changed_by}",
+        "message_operation_complete": "Vorgang an der Alarmzentrale abgeschlossen",
+        "title_button_delay": "Wechsel zu {state} wird gestartet",
+        "message_button_delay": "Alarm wird in {delay} auf {state} gesetzt",
+        "title_reset_delay": "Warten auf Zurücksetzen des Alarms gestartet",
+        "message_reset_delay": "Alarm wird in {delay} zurückgesetzt",
+        "title_reset": "Alarm zurückgesetzt",
+        "message_reset": "Alarm zurückgesetzt, bleibt {state}",
+        "message_reset_cancelled": "Alarm zurückgesetzt, bleibt {state}, und der Wechsel zu {cancelled_state} wird abgebrochen",
+        "title_calendar_change": "Änderung im Alarmkalender",
+        "message_calendar_added": "{summary} ({start}) setzt den Alarm auf {state}",
+        "message_calendar_dropped": "{summary} ({start}) setzt den Alarm nicht mehr auf {state}",
+        "message_calendar_removed": "{summary} ({start}) wurde entfernt und setzt den Alarm nicht mehr auf {state}",
+        "changed_by_calendar": "Kalender",
+        "changed_by_tod": "Tageszeit-Sensor",
+        "changed_by_schedule": "Zeitplan",
+        "changed_by_named_tod": "Tageszeit-Sensor {name}",
+        "changed_by_named_schedule": "Zeitplan {name}",
+        "changed_by_mobile": "Mobilgerät",
+        "changed_by_occupancy": "Anwesenheit",
+        "changed_by_alarm_panel": "Alarmzentrale",
+        "changed_by_button": "Taster",
+        "changed_by_action": "Aktion",
+        "changed_by_sunrise": "Sonnenaufgang",
+        "changed_by_sunset": "Sonnenuntergang",
+        "changed_by_zombification": "Zombifizierung",
+        "changed_by_voice": "Sprache",
+        "changed_by_startup": "Start",
+        "changed_by_unknown": "Unbekannt",
+        "changed_by_named_calendar": "Kalendertermin {name}",
+        "logbook_name": "Auto Arm ({cause})",
+        "logbook_message": "ausgelöst durch {cause}",
+        "logbook_deferred": "verzögert von {cause}",
+        "logbook_alarm": "Alarm {state}",
+        "default_alarm_panel_name": "Hausalarm",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "Gerät",
+        "dashboard_integration": "Integration",
+        "dashboard_help": "Hilfe",
+        "dashboard_last_change": "Letzte Änderung"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Alarmzustand von Auto Arm geändert",
+            "description": "Löst aus, wenn Auto Arm den Alarmzustand ändert, egal aus welchem Grund.",
+            "fields": {
+                "to_state": {
+                    "name": "Zu Zustand",
+                    "description": "Nur bei Wechseln zu diesen Zuständen auslösen. Leer lassen für jeden Zustand."
+                },
+                "source": {
+                    "name": "Ausgelöst durch",
+                    "description": "Nur bei Wechseln mit diesen Ursachen auslösen. Leer lassen für jede Ursache."
+                }
+            }
         }
     }
 }

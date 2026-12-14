@@ -1,3 +1,9 @@
+---
+icon: material/compass-outline
+title: Design Principles
+description: Guiding principles for the design and implementation of AutoArm, including what it intentionally does not do.
+---
+
 # Design Principles
 
 The principles autoarm is designed by. They start from the [Rhizomatics HQ policies](https://hq.rhizomatics.org.uk/policies/) that every

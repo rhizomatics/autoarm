@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "Bedtijd - Tijdstip-van-de-dag-sensor of schema",
                     "calendar_entities": "Bezetting - Agenda's",
                     "person_entities": "Aanwezigheid - Personen voor aanwezigheid-gebaseerd inschakelen",
-                    "frigate_enabled": "Frigate - Profielen wisselen met de alarmstatus"
+                    "frigate_enabled": "Frigate - Profielen wisselen met de alarmstatus",
+                    "create_alarm_panel": "Maak een alarmpaneel voor mij"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Een tijdstip-van-de-dag-sensor die elke dag aan staat tijdens bedtijd, of een schema als de bedtijd per dag verschilt, zoals in het weekend. Zolang hij aan staat, blijft het alarm op Ingeschakeld nacht. Nog geen bedtijdsensor? [Maak er een]({bedtime_help_url}), of ga naar Instellingen → Apparaten en diensten → Hulpmiddelen → **+ Hulpmiddel aanmaken** → **Tijdstip van de dag**. Geef hem een naam en stel een Na/Voor-tijd in voor uw gebruikelijke bedtijd.",
                     "alarm_panel": "Nog geen alarmpaneel? [Maak een virtueel paneel]({alarm_panel_help_url}), of ga in Home Assistant naar Instellingen → Apparaten en diensten → Hulpmiddelen → **+ Hulpmiddel aanmaken** → Sjabloon → **Alarmcentrale**. Geef het een naam en bevestig; alle andere velden zijn optioneel.",
                     "calendar_entities": "Agenda's zijn nodig voor de status Ingeschakeld vakantie, of als aanwezigheid niet beschikbaar of onbetrouwbaar is om de bezetting te bepalen. Agenda's kunnen ook elke ingeschakelde status instellen, en zo andere regelingen op basis van zon, bedtijd of bezetting overschrijven. Nog geen agenda? [Maak een lokale agenda]({calendar_help_url}), of ga naar Instellingen → Apparaten en diensten → **+ Integratie toevoegen** → **Lokale agenda**. Geef hem een naam en laat 'Lege agenda aanmaken' geselecteerd.",
                     "person_entities": "Of al deze personen wel of niet thuis zijn bepaalt de statussen Ingeschakeld afwezig, Ingeschakeld thuis en Uitgeschakeld. Mist er iemand? [Voeg een nieuwe persoon toe]({person_help_url}), of ga naar Instellingen → Personen → **+ Persoon toevoegen**. Geef diegene een naam; koppelen aan een gebruikersaccount is optioneel.",
-                    "frigate_enabled": "Wissel het actieve [Frigate-profiel]({frigate_profiles_url}) als de alarmstatus verandert (vereist Frigate 0.18 of later). Elke alarmstatus gebruikt het profiel met dezelfde naam, ongeacht hoofdletters, of anders een profiel met de naam armed voor alle ingeschakelde statussen. Andere kunnen worden gekozen onder Geavanceerd - Frigate."
+                    "frigate_enabled": "Wissel het actieve [Frigate-profiel]({frigate_profiles_url}) als de alarmstatus verandert (vereist Frigate 0.18 of later). Elke alarmstatus gebruikt het profiel met dezelfde naam, ongeacht hoofdletters, of anders een profiel met de naam armed voor alle ingeschakelde statussen. Andere kunnen worden gekozen onder Geavanceerd - Frigate.",
+                    "create_alarm_panel": "Er is nog geen alarmpaneel, dus Auto Arm kan er een maken: een Template-alarmpaneel met de naam Huisalarm, zonder code, dat alleen zijn status bijhoudt. Het is een gewone helper van jou, die blijft als Auto Arm wordt verwijderd. Laat dit uit om hierboven een paneel te kiezen."
                 }
             },
             "advanced_setup": {
@@ -36,7 +38,8 @@
                     "calendar_entities": "Bezetting - Agenda's",
                     "person_entities": "Aanwezigheid - Personen voor aanwezigheid-gebaseerd inschakelen",
                     "panel_code": "Code van het alarmpaneel",
-                    "frigate_enabled": "Frigate - Profielen wisselen met de alarmstatus"
+                    "frigate_enabled": "Frigate - Profielen wisselen met de alarmstatus",
+                    "create_alarm_panel": "Maak een alarmpaneel voor mij"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Een tijdstip-van-de-dag-sensor die elke dag aan staat tijdens bedtijd, of een schema als de bedtijd per dag verschilt, zoals in het weekend. Zolang hij aan staat, blijft het alarm op Ingeschakeld nacht. Nog geen bedtijdsensor? [Maak er een]({bedtime_help_url}), of ga naar Instellingen → Apparaten en diensten → Hulpmiddelen → **+ Hulpmiddel aanmaken** → **Tijdstip van de dag**. Geef hem een naam en stel een Na/Voor-tijd in voor uw gebruikelijke bedtijd.",
@@ -44,7 +47,8 @@
                     "calendar_entities": "Agenda's zijn nodig voor de status Ingeschakeld vakantie, of als aanwezigheid niet beschikbaar of onbetrouwbaar is om de bezetting te bepalen. Agenda's kunnen ook elke ingeschakelde status instellen, en zo andere regelingen op basis van zon, bedtijd of bezetting overschrijven. Nog geen agenda? [Maak een lokale agenda]({calendar_help_url}), of ga naar Instellingen → Apparaten en diensten → **+ Integratie toevoegen** → **Lokale agenda**. Geef hem een naam en laat 'Lege agenda aanmaken' geselecteerd.",
                     "person_entities": "Of al deze personen wel of niet thuis zijn bepaalt de statussen Ingeschakeld afwezig, Ingeschakeld thuis en Uitgeschakeld. Mist er iemand? [Voeg een nieuwe persoon toe]({person_help_url}), of ga naar Instellingen → Personen → **+ Persoon toevoegen**. Geef diegene een naam; koppelen aan een gebruikersaccount is optioneel.",
                     "panel_code": "Code die Auto Arm aan de acties van het alarmpaneel geeft bij het in- of uitschakelen, als het paneel er een nodig heeft. De code wordt versleuteld opgeslagen en nooit meer getoond. Laat leeg om de al opgeslagen code te behouden.",
-                    "frigate_enabled": "Wissel het actieve [Frigate-profiel]({frigate_profiles_url}) als de alarmstatus verandert (vereist Frigate 0.18 of later). Elke alarmstatus gebruikt het profiel met dezelfde naam, ongeacht hoofdletters, of anders een profiel met de naam armed voor alle ingeschakelde statussen. Andere kunnen worden gekozen onder Geavanceerd - Frigate."
+                    "frigate_enabled": "Wissel het actieve [Frigate-profiel]({frigate_profiles_url}) als de alarmstatus verandert (vereist Frigate 0.18 of later). Elke alarmstatus gebruikt het profiel met dezelfde naam, ongeacht hoofdletters, of anders een profiel met de naam armed voor alle ingeschakelde statussen. Andere kunnen worden gekozen onder Geavanceerd - Frigate.",
+                    "create_alarm_panel": "Er is nog geen alarmpaneel, dus Auto Arm kan er een maken: een Template-alarmpaneel met de naam Huisalarm, zonder code, dat alleen zijn status bijhoudt. Het is een gewone helper van jou, die blijft als Auto Arm wordt verwijderd. Laat dit uit om hierboven een paneel te kiezen."
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "Een overeenkomstregel voor een agenda heeft een patroon dat geen geldige reguliere expressie is.",
-            "invalid_action": "De actie die wordt aangeroepen wanneer de alarmstatus verandert, is ongeldig."
+            "invalid_action": "De actie die wordt aangeroepen wanneer de alarmstatus verandert, is ongeldig.",
+            "alarm_panel_required": "Kies een alarmpaneel, of laat Auto Arm er een maken.",
+            "alarm_panel_create_failed": "Het alarmpaneel kon niet worden gemaakt. Maak er zelf een met de link onder Alarmpaneel en kies het daarna."
         },
         "abort": {
             "already_configured": "Auto Arm is al geconfigureerd"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "Basisconfiguratie"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "Uitgeschakeld",
+                "armed_home": "Ingeschakeld thuis",
+                "armed_away": "Ingeschakeld afwezig",
+                "armed_night": "Ingeschakeld nacht",
+                "armed_vacation": "Ingeschakeld vakantie",
+                "armed_custom_bypass": "Ingeschakeld aangepast"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "Kalender",
+                "tod": "Tijden-van-de-dag-sensor / Schema",
+                "occupancy": "Aanwezigheid",
+                "sunrise": "Zonsopkomst",
+                "sunset": "Zonsondergang",
+                "button": "Knop",
+                "mobile": "Mobiel",
+                "voice": "Spraak",
+                "action": "Actie",
+                "startup": "Opstarten",
+                "zombification": "Zombificatie"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "Laatste agenda-item"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "Inschakelen en uitleggen met spraak"
+            },
+            "notify_enabled": {
+                "name": "Meldingen ingeschakeld"
+            },
+            "calendar_confirm_changes": {
+                "name": "Agendawijzigingen bevestigen"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "Status herstellen"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "Bedtijdschema slaat mogelijk nachten over",
             "description": "Het bedtijdschema {schedules} heeft meer dan 24 uur lang geen bedtijd, dus er kunnen nachten zonder zijn. In die nachten blijft het alarm in de aanwezigheidsstatus tussen avond en bedtijd, in plaats van naar Ingeschakeld nacht te gaan. Voeg de ontbrekende dagen toe aan het schema, of gebruik een tijdstip-van-de-dag-sensor, die elke dag aan staat. Is dit de bedoeling, bijvoorbeeld bij ploegendienst, negeer dan deze waarschuwing."
+        }
+    },
+    "common": {
+        "title_state": "Alarm nu {state}",
+        "title_panel_change": "Wijziging alarmpaneel",
+        "message_state_changed": "Alarmstatus gewijzigd van {from_state} naar {to_state} door {changed_by}",
+        "message_operation_complete": "Bewerking alarmpaneel voltooid",
+        "title_button_delay": "Overschakelen naar {state} gestart",
+        "message_button_delay": "Alarm wordt over {delay} op {state} gezet",
+        "title_reset_delay": "Wachten op resetten van het alarm gestart",
+        "message_reset_delay": "Alarm wordt over {delay} gereset",
+        "title_reset": "Alarm gereset",
+        "message_reset": "Alarm gereset, blijft {state}",
+        "message_reset_cancelled": "Alarm gereset, blijft {state}, en de wijziging naar {cancelled_state} is geannuleerd",
+        "title_calendar_change": "Wijziging alarmkalender",
+        "message_calendar_added": "{summary} ({start}) zet het alarm op {state}",
+        "message_calendar_dropped": "{summary} ({start}) zet het alarm niet meer op {state}",
+        "message_calendar_removed": "{summary} ({start}) is verwijderd en zet het alarm niet meer op {state}",
+        "changed_by_calendar": "Kalender",
+        "changed_by_tod": "Tijden-van-de-dag-sensor",
+        "changed_by_schedule": "Schema",
+        "changed_by_named_tod": "Tijden-van-de-dag-sensor {name}",
+        "changed_by_named_schedule": "Schema {name}",
+        "changed_by_mobile": "Mobiel",
+        "changed_by_occupancy": "Aanwezigheid",
+        "changed_by_alarm_panel": "Alarmpaneel",
+        "changed_by_button": "Knop",
+        "changed_by_action": "Actie",
+        "changed_by_sunrise": "Zonsopkomst",
+        "changed_by_sunset": "Zonsondergang",
+        "changed_by_zombification": "Zombificatie",
+        "changed_by_voice": "Spraak",
+        "changed_by_startup": "Opstarten",
+        "changed_by_unknown": "Onbekend",
+        "changed_by_named_calendar": "Kalendergebeurtenis {name}",
+        "logbook_name": "Auto Arm ({cause})",
+        "logbook_message": "geactiveerd door {cause}",
+        "logbook_deferred": "uitgesteld vanaf {cause}",
+        "logbook_alarm": "alarm {state}",
+        "default_alarm_panel_name": "Huisalarm",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "Apparaat",
+        "dashboard_integration": "Integratie",
+        "dashboard_help": "Help",
+        "dashboard_last_change": "Laatste wijziging"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Alarmstatus gewijzigd door Auto Arm",
+            "description": "Wordt geactiveerd wanneer Auto Arm de alarmstatus wijzigt, om welke reden dan ook.",
+            "fields": {
+                "to_state": {
+                    "name": "Naar status",
+                    "description": "Alleen activeren bij wijzigingen naar deze statussen. Laat leeg voor elke status."
+                },
+                "source": {
+                    "name": "Veroorzaakt door",
+                    "description": "Alleen activeren bij wijzigingen met deze oorzaken. Laat leeg voor elke oorzaak."
+                }
+            }
         }
     }
 }

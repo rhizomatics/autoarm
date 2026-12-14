@@ -361,7 +361,7 @@ async def test_calendar_confirms_event_added_far_ahead(
     mock_armer_real_hass.notifier.notify.assert_called_once_with(  # type: ignore
         ChangeSource.CALENDAR,
         from_state=ANY,
-        message=f"armed_vacation ({start:%a %d %b %H:%M}) will set the alarm to Armed Vacation",
+        message=f"armed_vacation ({start:%Y-%m-%d %H:%M}) will set the alarm to Armed vacation",
         title="Alarm calendar change",
     )
 
@@ -394,15 +394,15 @@ async def test_calendar_confirms_edits_in_and_out_and_deletion(
     notify.assert_not_called()
     uid: str = (await local_calendar.async_get_events(mock_armer_real_hass.hass, start, end))[0].uid  # type: ignore
 
-    when = f"{start:%a %d %b %H:%M}"
+    when = f"{start:%Y-%m-%d %H:%M}"
     for summary, message in (
         (
             "Birthday on Boat armed_vacation",
-            f"Birthday on Boat armed_vacation ({when}) will set the alarm to Armed Vacation",
+            f"Birthday on Boat armed_vacation ({when}) will set the alarm to Armed vacation",
         ),
-        ("Birthday on Boat armed_away", f"Birthday on Boat armed_away ({when}) will set the alarm to Armed Away"),
-        ("Birthday on Boat", f"Birthday on Boat ({when}) will no longer set the alarm to Armed Away"),
-        ("Birthday on Boat ARMED_AWAY", f"Birthday on Boat ARMED_AWAY ({when}) will set the alarm to Armed Away"),
+        ("Birthday on Boat armed_away", f"Birthday on Boat armed_away ({when}) will set the alarm to Armed away"),
+        ("Birthday on Boat", f"Birthday on Boat ({when}) will no longer set the alarm to Armed away"),
+        ("Birthday on Boat ARMED_AWAY", f"Birthday on Boat ARMED_AWAY ({when}) will set the alarm to Armed away"),
     ):
         notify.reset_mock()
         await local_calendar.async_update_event(uid, {EVENT_START: start, EVENT_END: end, "summary": summary})
@@ -414,7 +414,7 @@ async def test_calendar_confirms_edits_in_and_out_and_deletion(
     await local_calendar.async_delete_event(uid)
     await simple_tracked_calendar.on_timed_poll(dt_util.now())
     assert notify.call_args.kwargs["message"] == (
-        f"Birthday on Boat ARMED_AWAY ({when}) was removed, and will no longer set the alarm to Armed Away"
+        f"Birthday on Boat ARMED_AWAY ({when}) was removed, and will no longer set the alarm to Armed away"
     )
 
 

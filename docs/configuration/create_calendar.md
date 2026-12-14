@@ -51,7 +51,7 @@ A calendar only you can change, like the [Local Calendar](#add-a-local-calendar)
 ### Confirming Calendar Changes
 
 When an event is added, edited or deleted so that it starts or stops setting the alarm, Auto Arm sends a
-notification, such as *Birthday on Boat armed_vacation (Tue 17 Nov 14:00) will set the alarm to Armed Vacation*.
+notification, such as *Birthday on Boat armed_vacation (2026-11-17 14:00) will set the alarm to Armed vacation*.
 This covers any current or future event, however far ahead, and comes with the next calendar poll, or
 straight away when the change is to the calendar's current or next event. No notification means the event
 isn't going to change the alarm. Events already in the calendar when Home Assistant starts aren't announced.

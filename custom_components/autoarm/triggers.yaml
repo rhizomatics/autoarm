@@ -1,0 +1,33 @@
+state_changed:
+  fields:
+    to_state:
+      required: false
+      selector:
+        select:
+          multiple: true
+          translation_key: alarm_state
+          options:
+            - disarmed
+            - armed_home
+            - armed_away
+            - armed_night
+            - armed_vacation
+            - armed_custom_bypass
+    source:
+      required: false
+      selector:
+        select:
+          multiple: true
+          translation_key: change_source
+          options:
+            - calendar
+            - tod
+            - occupancy
+            - sunrise
+            - sunset
+            - button
+            - mobile
+            - voice
+            - action
+            - startup
+            - zombification

@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "Coucher - Capteur de moment de la journée ou planification",
                     "calendar_entities": "Occupation - Calendriers",
                     "person_entities": "Présence - Personnes pour l'armement basé sur l'occupation",
-                    "frigate_enabled": "Frigate - Changer de profil selon l'état de l'alarme"
+                    "frigate_enabled": "Frigate - Changer de profil selon l'état de l'alarme",
+                    "create_alarm_panel": "Créer un panneau d'alarme pour moi"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Un capteur de moment de la journée actif chaque jour à l'heure du coucher, ou une planification si l'heure du coucher varie selon le jour, comme le week-end. Tant qu'il est actif, l'alarme reste sur Armé nuit. Pas encore de capteur d'heure de coucher ? [Créez-en un]({bedtime_help_url}), ou allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → **Heure de la journée**. Donnez-lui un nom et définissez une heure de début/fin pour votre heure de coucher habituelle.",
                     "alarm_panel": "Pas encore de panneau d'alarme ? [Créez-en un virtuel]({alarm_panel_help_url}), ou dans Home Assistant allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → Modèle → **Panneau de contrôle d'alarme**. Donnez-lui un nom et validez ; tous les autres champs sont facultatifs.",
                     "calendar_entities": "Les calendriers sont nécessaires pour l'état Armé vacances, ou si la présence est indisponible ou peu fiable pour déterminer l'occupation. Les calendriers peuvent aussi définir n'importe quel état armé, et donc remplacer les autres contrôles selon le soleil, le coucher ou l'occupation. Pas encore de calendrier ? [Créez un calendrier local]({calendar_help_url}), ou allez dans Paramètres → Appareils et services → **+ Ajouter une intégration** → **Calendrier local**. Donnez-lui un nom et laissez « Créer un calendrier vide » sélectionné.",
                     "person_entities": "Le fait que toutes ces personnes soient ou non à la maison détermine les états Armé absence, Armé présence et Désarmé. Quelqu'un manque ? [Ajoutez une nouvelle personne]({person_help_url}), ou allez dans Paramètres → Personnes → **+ Ajouter une personne**. Donnez-lui un nom ; associer un compte utilisateur est facultatif.",
-                    "frigate_enabled": "Changer le [profil Frigate]({frigate_profiles_url}) actif quand l'état de l'alarme change (nécessite Frigate 0.18 ou ultérieur). Chaque état d'alarme utilise le profil du même nom, sans tenir compte de la casse, ou à défaut un profil nommé armed pour tous les états armés. D'autres peuvent être choisis dans Avancé - Frigate."
+                    "frigate_enabled": "Changer le [profil Frigate]({frigate_profiles_url}) actif quand l'état de l'alarme change (nécessite Frigate 0.18 ou ultérieur). Chaque état d'alarme utilise le profil du même nom, sans tenir compte de la casse, ou à défaut un profil nommé armed pour tous les états armés. D'autres peuvent être choisis dans Avancé - Frigate.",
+                    "create_alarm_panel": "Il n'y a pas encore de panneau d'alarme, Auto Arm peut donc en créer un : un panneau d'alarme Template nommé Alarme maison, sans code, qui conserve simplement son état. C'est une de vos entrées d'aide ordinaires, conservée si Auto Arm est supprimé. Laissez désactivé pour choisir plutôt un panneau ci-dessus."
                 }
             },
             "advanced_setup": {
@@ -36,7 +38,8 @@
                     "calendar_entities": "Occupation - Calendriers",
                     "person_entities": "Présence - Personnes pour l'armement basé sur l'occupation",
                     "panel_code": "Code de la centrale d'alarme",
-                    "frigate_enabled": "Frigate - Changer de profil selon l'état de l'alarme"
+                    "frigate_enabled": "Frigate - Changer de profil selon l'état de l'alarme",
+                    "create_alarm_panel": "Créer un panneau d'alarme pour moi"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Un capteur de moment de la journée actif chaque jour à l'heure du coucher, ou une planification si l'heure du coucher varie selon le jour, comme le week-end. Tant qu'il est actif, l'alarme reste sur Armé nuit. Pas encore de capteur d'heure de coucher ? [Créez-en un]({bedtime_help_url}), ou allez dans Paramètres → Appareils et services → Auxiliaires → **+ Créer un auxiliaire** → **Heure de la journée**. Donnez-lui un nom et définissez une heure de début/fin pour votre heure de coucher habituelle.",
@@ -44,7 +47,8 @@
                     "calendar_entities": "Les calendriers sont nécessaires pour l'état Armé vacances, ou si la présence est indisponible ou peu fiable pour déterminer l'occupation. Les calendriers peuvent aussi définir n'importe quel état armé, et donc remplacer les autres contrôles selon le soleil, le coucher ou l'occupation. Pas encore de calendrier ? [Créez un calendrier local]({calendar_help_url}), ou allez dans Paramètres → Appareils et services → **+ Ajouter une intégration** → **Calendrier local**. Donnez-lui un nom et laissez « Créer un calendrier vide » sélectionné.",
                     "person_entities": "Le fait que toutes ces personnes soient ou non à la maison détermine les états Armé absence, Armé présence et Désarmé. Quelqu'un manque ? [Ajoutez une nouvelle personne]({person_help_url}), ou allez dans Paramètres → Personnes → **+ Ajouter une personne**. Donnez-lui un nom ; associer un compte utilisateur est facultatif.",
                     "panel_code": "Code qu'Auto Arm fournit aux actions de la centrale d'alarme lors de l'armement ou du désarmement, si la centrale en exige un. Il est stocké chiffré et n'est plus jamais affiché. Laissez vide pour conserver le code déjà enregistré.",
-                    "frigate_enabled": "Changer le [profil Frigate]({frigate_profiles_url}) actif quand l'état de l'alarme change (nécessite Frigate 0.18 ou ultérieur). Chaque état d'alarme utilise le profil du même nom, sans tenir compte de la casse, ou à défaut un profil nommé armed pour tous les états armés. D'autres peuvent être choisis dans Avancé - Frigate."
+                    "frigate_enabled": "Changer le [profil Frigate]({frigate_profiles_url}) actif quand l'état de l'alarme change (nécessite Frigate 0.18 ou ultérieur). Chaque état d'alarme utilise le profil du même nom, sans tenir compte de la casse, ou à défaut un profil nommé armed pour tous les états armés. D'autres peuvent être choisis dans Avancé - Frigate.",
+                    "create_alarm_panel": "Il n'y a pas encore de panneau d'alarme, Auto Arm peut donc en créer un : un panneau d'alarme Template nommé Alarme maison, sans code, qui conserve simplement son état. C'est une de vos entrées d'aide ordinaires, conservée si Auto Arm est supprimé. Laissez désactivé pour choisir plutôt un panneau ci-dessus."
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "Une règle de correspondance de calendrier contient un motif qui n'est pas une expression régulière valide.",
-            "invalid_action": "L'action à appeler quand l'état de l'alarme change n'est pas valide."
+            "invalid_action": "L'action à appeler quand l'état de l'alarme change n'est pas valide.",
+            "alarm_panel_required": "Choisissez un panneau d'alarme, ou laissez Auto Arm en créer un.",
+            "alarm_panel_create_failed": "Le panneau d'alarme n'a pas pu être créé. Créez-en un vous-même avec le lien sous Panneau d'alarme, puis choisissez-le."
         },
         "abort": {
             "already_configured": "Auto Arm est déjà configuré"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "Configuration de base"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "Désarmé",
+                "armed_home": "Armé présence",
+                "armed_away": "Armé absence",
+                "armed_night": "Armé nuit",
+                "armed_vacation": "Armé vacances",
+                "armed_custom_bypass": "Armé personnalisé"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "Calendrier",
+                "tod": "Capteur Moments de la journée / Planning",
+                "occupancy": "Occupation",
+                "sunrise": "Lever du soleil",
+                "sunset": "Coucher du soleil",
+                "button": "Bouton",
+                "mobile": "Appareil mobile",
+                "voice": "Voix",
+                "action": "Action",
+                "startup": "Démarrage",
+                "zombification": "Zombification"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "Dernier événement du calendrier"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "Armer et expliquer par la voix"
+            },
+            "notify_enabled": {
+                "name": "Notifications activées"
+            },
+            "calendar_confirm_changes": {
+                "name": "Confirmer les changements du calendrier"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "Réinitialiser l'état"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "La planification du coucher peut omettre des nuits",
             "description": "La planification du coucher {schedules} passe plus de 24 heures sans heure de coucher, il peut donc y avoir des nuits sans. Ces nuits-là, l'alarme reste dans l'état d'occupation entre le soir et le coucher, au lieu de passer à Armé nuit. Ajoutez les jours manquants à la planification, ou utilisez un capteur de moment de la journée, actif tous les jours. Si c'est voulu, par exemple pour un travail posté, ignorez cet avertissement."
+        }
+    },
+    "common": {
+        "title_state": "Alarme maintenant {state}",
+        "title_panel_change": "Changement du panneau d'alarme",
+        "message_state_changed": "État de l'alarme passé de {from_state} à {to_state} par {changed_by}",
+        "message_operation_complete": "Opération du panneau d'alarme terminée",
+        "title_button_delay": "Passage à {state} en cours",
+        "message_button_delay": "L'alarme passera à {state} dans {delay}",
+        "title_reset_delay": "Attente de réinitialisation de l'alarme lancée",
+        "message_reset_delay": "L'alarme sera réinitialisée dans {delay}",
+        "title_reset": "Alarme réinitialisée",
+        "message_reset": "Alarme réinitialisée, reste {state}",
+        "message_reset_cancelled": "Alarme réinitialisée, reste {state}, et le passage à {cancelled_state} est annulé",
+        "title_calendar_change": "Changement du calendrier d'alarme",
+        "message_calendar_added": "{summary} ({start}) réglera l'alarme sur {state}",
+        "message_calendar_dropped": "{summary} ({start}) ne réglera plus l'alarme sur {state}",
+        "message_calendar_removed": "{summary} ({start}) a été supprimé et ne réglera plus l'alarme sur {state}",
+        "changed_by_calendar": "Calendrier",
+        "changed_by_tod": "Capteur Moments de la journée",
+        "changed_by_schedule": "Planning",
+        "changed_by_named_tod": "Capteur Moments de la journée {name}",
+        "changed_by_named_schedule": "Planning {name}",
+        "changed_by_mobile": "Appareil mobile",
+        "changed_by_occupancy": "Occupation",
+        "changed_by_alarm_panel": "Panneau d'alarme",
+        "changed_by_button": "Bouton",
+        "changed_by_action": "Action",
+        "changed_by_sunrise": "Lever du soleil",
+        "changed_by_sunset": "Coucher du soleil",
+        "changed_by_zombification": "Zombification",
+        "changed_by_voice": "Voix",
+        "changed_by_startup": "Démarrage",
+        "changed_by_unknown": "Inconnu",
+        "changed_by_named_calendar": "Événement de calendrier {name}",
+        "logbook_name": "Auto Arm ({cause})",
+        "logbook_message": "déclenché par {cause}",
+        "logbook_deferred": "différé depuis {cause}",
+        "logbook_alarm": "alarme {state}",
+        "default_alarm_panel_name": "Alarme maison",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "Appareil",
+        "dashboard_integration": "Intégration",
+        "dashboard_help": "Aide",
+        "dashboard_last_change": "Dernier changement"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "État de l'alarme changé par Auto Arm",
+            "description": "Se déclenche quand Auto Arm change l'état de l'alarme, quelle qu'en soit la cause.",
+            "fields": {
+                "to_state": {
+                    "name": "Vers l'état",
+                    "description": "Ne se déclenche que pour les changements vers ces états. Laisser vide pour tous les états."
+                },
+                "source": {
+                    "name": "Causé par",
+                    "description": "Ne se déclenche que pour les changements ayant ces causes. Laisser vide pour toutes les causes."
+                }
+            }
         }
     }
 }

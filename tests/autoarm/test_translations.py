@@ -34,17 +34,25 @@ def _leaf_values(obj: object, prefix: str = "") -> dict[str, Any]:
 
 # Key paths where identical text across locales is expected, either because the term is a
 # brand name (never translated) or a genuine cognate in that specific language.
-GLOBAL_UNTRANSLATED_PATHS = {"title"}
+GLOBAL_UNTRANSLATED_PATHS = {"title", "common.logbook_name", "common.dashboard_title"}
 LOCALE_COGNATE_PATHS: dict[str, set[str]] = {
+    "de": {"common.dashboard_integration"},
     "fr": {
         "options.step.init.sections.notify_options.name",
         "config.step.advanced_setup.sections.notify_options.name",
+        "common.changed_by_action",
+        "common.changed_by_zombification",
+        "selector.change_source.options.action",
+        "selector.change_source.options.zombification",
     },
     "nl": {
+        "common.logbook_alarm",
+        "common.dashboard_help",
         "options.step.init.sections.button_options.data.button_reset",
         "config.step.advanced_setup.sections.button_options.data.button_reset",
     },
     "pl": {
+        "common.logbook_alarm",
         "options.step.init.sections.button_options.data.button_reset",
         "config.step.advanced_setup.sections.button_options.data.button_reset",
     },

@@ -1,6 +1,9 @@
 ---
 tags:
   - developer
+icon: material/language-python
+title: Primary Classes
+description: Outline of the primary Python classes in the AutoArm architecture and selected methods and attributes
 ---
 # Primary Classes
 

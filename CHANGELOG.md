@@ -1,7 +1,30 @@
-# 2.3.1
+# 2.4.0
+
+## ✨ Enhancements
+- **Automation trigger**
+  - **Alarm state changed by Auto Arm** starts your own automations whenever Auto Arm changes the alarm state
+  - Optionally only for some states, such as *Armed away*, or some causes, such as a calendar event or a button
+  - See [Automation Triggers](https://autoarm.rhizomatics.org.uk/usage/triggers/)
+- **Dashboard**
+  - An Auto Arm dashboard for everyone in the house, not only administrators: the alarm panel, its activity, Auto Arm's controls, diagnostics and sensors, and badges for the state, when it last changed and when Auto Arm last worked it out
+  - Picked in **Add Dashboard** as **Auto Arm**, with its title and icon filled in, and builds itself from the current setup, so nothing to keep up to date
+  - Needs Home Assistant 2026.12 or later
+  - See [Dashboard](https://autoarm.rhizomatics.org.uk/usage/dashboard/)
+- **Controls**
+  - A reset button, and switches for notifications, calendar change confirmations and arming by voice
+  - The switches change the options, so only administrators can use them
+- **Alarm panel created for you**
+  - When there's no alarm panel yet, setup offers to create one, a Template alarm panel that keeps its state and needs no code
+  - It's an ordinary helper, kept if Auto Arm is removed
+  - See [Create an Alarm Panel](https://autoarm.rhizomatics.org.uk/configuration/create_panel/)
+- **Translated notifications and logbook**
+  - Notification titles and messages, including calendar change confirmations and button delays, and the logbook's record of what caused a change, are now in the language Home Assistant is set to, in every supported language
+  - Alarm states are named as Home Assistant names them, so *Armed away* rather than *Armed Away*
+  - Calendar change confirmations give the event's start as `2026-12-18 09:30`, the same in every language, rather than `Fri 18 Dec 09:30`
 
 ## 📝 Other changes
 - Built and tested against Home Assistant 2026.12.2
+- Sun code at startup moved to its own function, with no change in behaviour
 ## 📚 Documentation
 - New autoarm specific icon
 
@@ -31,7 +54,7 @@
 - **State change action**
   - Run any Home Assistant actions when the alarm state changes, for example to show it on a Gicisky e-ink label or a smart display
   - Set in the **Advanced - Other** section of the options, with the same action editor as automations
-  - See [State Change Action](https://autoarm.rhizomatics.org.uk/configuration/advanced_config/#state-change-action)
+  - See [State Change Action](https://autoarm.rhizomatics.org.uk/configuration/advanced/advanced_config/#call-action-when-alarm-state-changes)
 - **Calendar state names in any case**
   - An alarm state's own name in an event now matches in any case, so `armed_vacation` works as well as `ARMED_VACATION`
   - Only whole state names that can be set match, so `Pending` or `Farming` no longer set a transient state

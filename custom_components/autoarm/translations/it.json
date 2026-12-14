@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "Ora di dormire - Sensore ora del giorno o calendarizzazione",
                     "calendar_entities": "Occupazione - Calendari",
                     "person_entities": "Presenza - Persone per l'inserimento basato sulla presenza",
-                    "frigate_enabled": "Frigate - Cambia profilo con lo stato dell'allarme"
+                    "frigate_enabled": "Frigate - Cambia profilo con lo stato dell'allarme",
+                    "create_alarm_panel": "Crea un pannello di allarme per me"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Un sensore ora del giorno attivo ogni giorno all'ora di andare a dormire, oppure una calendarizzazione se l'ora di andare a dormire cambia a seconda del giorno, come nel fine settimana. Finché è attivo, l'allarme resta su Inserito notte. Non hai ancora un sensore dell'ora di andare a dormire? [Creane uno]({bedtime_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → **Ora del giorno**. Dagli un nome e imposta un orario di inizio/fine per la tua solita ora di andare a dormire.",
                     "alarm_panel": "Non hai ancora un pannello di allarme? [Creane uno virtuale]({alarm_panel_help_url}), oppure in Home Assistant vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → Template → **Pannello di controllo allarme**. Dagli un nome e invia; tutti gli altri campi sono opzionali.",
                     "calendar_entities": "I calendari servono per lo stato Inserito vacanza, o se la presenza non è disponibile o è inaffidabile per determinare l'occupazione. I calendari possono anche impostare qualsiasi stato inserito, quindi possono sovrascrivere gli altri controlli basati su sole, ora di dormire o occupazione. Non hai ancora un calendario? [Crea un calendario locale]({calendar_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → **+ Aggiungi integrazione** → **Calendario locale**. Dagli un nome e lascia selezionato 'Crea calendario vuoto'.",
                     "person_entities": "Il fatto che tutte queste persone siano o meno in casa determina gli stati Inserito fuori casa, Inserito in casa e Disinserito. Manca qualcuno? [Aggiungi una nuova persona]({person_help_url}), oppure vai su Impostazioni → Persone → **+ Aggiungi persona**. Dagli un nome; collegare un account utente è opzionale.",
-                    "frigate_enabled": "Cambia il [profilo Frigate]({frigate_profiles_url}) attivo quando cambia lo stato dell'allarme (richiede Frigate 0.18 o successivo). Ogni stato dell'allarme usa il profilo con lo stesso nome, senza distinguere maiuscole e minuscole, oppure un profilo chiamato armed per tutti gli stati inseriti. Altri si possono scegliere in Avanzate - Frigate."
+                    "frigate_enabled": "Cambia il [profilo Frigate]({frigate_profiles_url}) attivo quando cambia lo stato dell'allarme (richiede Frigate 0.18 o successivo). Ogni stato dell'allarme usa il profilo con lo stesso nome, senza distinguere maiuscole e minuscole, oppure un profilo chiamato armed per tutti gli stati inseriti. Altri si possono scegliere in Avanzate - Frigate.",
+                    "create_alarm_panel": "Non c'è ancora un pannello di allarme, quindi Auto Arm può crearne uno: un pannello di allarme Template chiamato Allarme casa, senza codice, che mantiene solo il suo stato. È un normale aiutante tuo, che resta se Auto Arm viene rimosso. Lascia disattivato per scegliere invece un pannello qui sopra."
                 }
             },
             "advanced_setup": {
@@ -36,7 +38,8 @@
                     "calendar_entities": "Occupazione - Calendari",
                     "person_entities": "Presenza - Persone per l'inserimento basato sulla presenza",
                     "panel_code": "Codice della centrale d'allarme",
-                    "frigate_enabled": "Frigate - Cambia profilo con lo stato dell'allarme"
+                    "frigate_enabled": "Frigate - Cambia profilo con lo stato dell'allarme",
+                    "create_alarm_panel": "Crea un pannello di allarme per me"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Un sensore ora del giorno attivo ogni giorno all'ora di andare a dormire, oppure una calendarizzazione se l'ora di andare a dormire cambia a seconda del giorno, come nel fine settimana. Finché è attivo, l'allarme resta su Inserito notte. Non hai ancora un sensore dell'ora di andare a dormire? [Creane uno]({bedtime_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → Ausiliari → **+ Crea ausiliario** → **Ora del giorno**. Dagli un nome e imposta un orario di inizio/fine per la tua solita ora di andare a dormire.",
@@ -44,7 +47,8 @@
                     "calendar_entities": "I calendari servono per lo stato Inserito vacanza, o se la presenza non è disponibile o è inaffidabile per determinare l'occupazione. I calendari possono anche impostare qualsiasi stato inserito, quindi possono sovrascrivere gli altri controlli basati su sole, ora di dormire o occupazione. Non hai ancora un calendario? [Crea un calendario locale]({calendar_help_url}), oppure vai su Impostazioni → Dispositivi e servizi → **+ Aggiungi integrazione** → **Calendario locale**. Dagli un nome e lascia selezionato 'Crea calendario vuoto'.",
                     "person_entities": "Il fatto che tutte queste persone siano o meno in casa determina gli stati Inserito fuori casa, Inserito in casa e Disinserito. Manca qualcuno? [Aggiungi una nuova persona]({person_help_url}), oppure vai su Impostazioni → Persone → **+ Aggiungi persona**. Dagli un nome; collegare un account utente è opzionale.",
                     "panel_code": "Codice che Auto Arm fornisce alle azioni della centrale d'allarme durante l'inserimento o il disinserimento, se la centrale lo richiede. Viene salvato cifrato e non viene più mostrato. Lascia vuoto per mantenere il codice già salvato.",
-                    "frigate_enabled": "Cambia il [profilo Frigate]({frigate_profiles_url}) attivo quando cambia lo stato dell'allarme (richiede Frigate 0.18 o successivo). Ogni stato dell'allarme usa il profilo con lo stesso nome, senza distinguere maiuscole e minuscole, oppure un profilo chiamato armed per tutti gli stati inseriti. Altri si possono scegliere in Avanzate - Frigate."
+                    "frigate_enabled": "Cambia il [profilo Frigate]({frigate_profiles_url}) attivo quando cambia lo stato dell'allarme (richiede Frigate 0.18 o successivo). Ogni stato dell'allarme usa il profilo con lo stesso nome, senza distinguere maiuscole e minuscole, oppure un profilo chiamato armed per tutti gli stati inseriti. Altri si possono scegliere in Avanzate - Frigate.",
+                    "create_alarm_panel": "Non c'è ancora un pannello di allarme, quindi Auto Arm può crearne uno: un pannello di allarme Template chiamato Allarme casa, senza codice, che mantiene solo il suo stato. È un normale aiutante tuo, che resta se Auto Arm viene rimosso. Lascia disattivato per scegliere invece un pannello qui sopra."
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "Una regola di corrispondenza del calendario ha un modello che non è un'espressione regolare valida.",
-            "invalid_action": "L'azione da chiamare quando cambia lo stato dell'allarme non è valida."
+            "invalid_action": "L'azione da chiamare quando cambia lo stato dell'allarme non è valida.",
+            "alarm_panel_required": "Scegli un pannello di allarme, o lascia che Auto Arm ne crei uno.",
+            "alarm_panel_create_failed": "Non è stato possibile creare il pannello di allarme. Creane uno tu con il link sotto Pannello di allarme, poi sceglilo."
         },
         "abort": {
             "already_configured": "Auto Arm è già configurato"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "Configurazione di base"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "Disinserito",
+                "armed_home": "Inserito in casa",
+                "armed_away": "Inserito fuori casa",
+                "armed_night": "Inserito notte",
+                "armed_vacation": "Inserito vacanza",
+                "armed_custom_bypass": "Inserito personalizzato"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "Calendario",
+                "tod": "Sensore Momenti della giornata / Programma",
+                "occupancy": "Presenza",
+                "sunrise": "Alba",
+                "sunset": "Tramonto",
+                "button": "Pulsante",
+                "mobile": "Dispositivo mobile",
+                "voice": "Voce",
+                "action": "Azione",
+                "startup": "Avvio",
+                "zombification": "Zombificazione"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "Ultimo evento del calendario"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "Inserire e spiegare a voce"
+            },
+            "notify_enabled": {
+                "name": "Notifiche abilitate"
+            },
+            "calendar_confirm_changes": {
+                "name": "Conferma le modifiche al calendario"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "Reimposta stato"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "La calendarizzazione dell'ora di dormire può saltare delle notti",
             "description": "La calendarizzazione dell'ora di dormire {schedules} resta più di 24 ore senza un'ora di dormire, quindi possono esserci notti che ne sono prive. In quelle notti l'allarme resta nello stato di presenza tra la sera e l'ora di dormire, invece di passare a Inserito notte. Aggiungi i giorni mancanti alla calendarizzazione, oppure usa un sensore ora del giorno, attivo ogni giorno. Se è voluto, ad esempio per il lavoro a turni, ignora questo avviso."
+        }
+    },
+    "common": {
+        "title_state": "Allarme ora {state}",
+        "title_panel_change": "Modifica del pannello di allarme",
+        "message_state_changed": "Stato dell'allarme cambiato da {from_state} a {to_state} da {changed_by}",
+        "message_operation_complete": "Operazione del pannello di allarme completata",
+        "title_button_delay": "Avvio del passaggio a {state}",
+        "message_button_delay": "L'allarme passerà a {state} tra {delay}",
+        "title_reset_delay": "Attesa per il ripristino dell'allarme avviata",
+        "message_reset_delay": "L'allarme sarà ripristinato tra {delay}",
+        "title_reset": "Allarme ripristinato",
+        "message_reset": "Allarme ripristinato, resta {state}",
+        "message_reset_cancelled": "Allarme ripristinato, resta {state}, e il passaggio a {cancelled_state} è annullato",
+        "title_calendar_change": "Modifica al calendario dell'allarme",
+        "message_calendar_added": "{summary} ({start}) imposterà l'allarme su {state}",
+        "message_calendar_dropped": "{summary} ({start}) non imposterà più l'allarme su {state}",
+        "message_calendar_removed": "{summary} ({start}) è stato rimosso e non imposterà più l'allarme su {state}",
+        "changed_by_calendar": "Calendario",
+        "changed_by_tod": "Sensore Momenti della giornata",
+        "changed_by_schedule": "Programma",
+        "changed_by_named_tod": "Sensore Momenti della giornata {name}",
+        "changed_by_named_schedule": "Programma {name}",
+        "changed_by_mobile": "Dispositivo mobile",
+        "changed_by_occupancy": "Presenza",
+        "changed_by_alarm_panel": "Pannello di allarme",
+        "changed_by_button": "Pulsante",
+        "changed_by_action": "Azione",
+        "changed_by_sunrise": "Alba",
+        "changed_by_sunset": "Tramonto",
+        "changed_by_zombification": "Zombificazione",
+        "changed_by_voice": "Voce",
+        "changed_by_startup": "Avvio",
+        "changed_by_unknown": "Sconosciuto",
+        "changed_by_named_calendar": "Evento del calendario {name}",
+        "logbook_name": "Auto Arm ({cause})",
+        "logbook_message": "attivato da {cause}",
+        "logbook_deferred": "rinviato da {cause}",
+        "logbook_alarm": "allarme {state}",
+        "default_alarm_panel_name": "Allarme casa",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "Dispositivo",
+        "dashboard_integration": "Integrazione",
+        "dashboard_help": "Aiuto",
+        "dashboard_last_change": "Ultima modifica"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Stato dell'allarme cambiato da Auto Arm",
+            "description": "Si attiva quando Auto Arm cambia lo stato dell'allarme, per qualsiasi motivo.",
+            "fields": {
+                "to_state": {
+                    "name": "Allo stato",
+                    "description": "Si attiva solo per i passaggi a questi stati. Lasciare vuoto per qualsiasi stato."
+                },
+                "source": {
+                    "name": "Causato da",
+                    "description": "Si attiva solo per i cambiamenti con queste cause. Lasciare vuoto per qualsiasi causa."
+                }
+            }
         }
     }
 }

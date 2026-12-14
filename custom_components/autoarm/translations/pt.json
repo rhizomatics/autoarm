@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "Hora de deitar - Sensor de hora do dia ou horário",
                     "calendar_entities": "Ocupação - Calendários",
                     "person_entities": "Presença - Pessoas para armar com base na ocupação",
-                    "frigate_enabled": "Frigate - Mudar perfis com o estado do alarme"
+                    "frigate_enabled": "Frigate - Mudar perfis com o estado do alarme",
+                    "create_alarm_panel": "Criar um painel de alarme para mim"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Um sensor de hora do dia que está ligado todos os dias à hora de deitar, ou um horário se a hora de deitar variar consoante o dia, como ao fim de semana. Enquanto está ligado, o alarme mantém-se em Armado noite. Ainda não tem sensor de hora de deitar? [Crie um]({bedtime_help_url}), ou vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → **Hora do dia**. Dê-lhe um nome e defina uma hora de início/fim para a sua hora habitual de deitar.",
                     "alarm_panel": "Ainda não tem painel de alarme? [Crie um virtual]({alarm_panel_help_url}), ou no Home Assistant vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → Modelo → **Painel de controlo de alarme**. Dê-lhe um nome e envie; todos os outros campos são opcionais.",
                     "calendar_entities": "Os calendários são necessários para o estado Armado férias, ou se a presença estiver indisponível ou não for fiável para determinar a ocupação. Os calendários também podem definir qualquer estado armado, pelo que podem substituir outros controlos por sol, hora de deitar ou ocupação. Ainda não tem calendário? [Crie um calendário local]({calendar_help_url}), ou vá a Definições → Dispositivos e serviços → **+ Adicionar integração** → **Calendário local**. Dê-lhe um nome e deixe 'Criar calendário vazio' selecionado.",
                     "person_entities": "O facto de todas estas pessoas estarem ou não em casa determina os estados Armado ausente, Armado em casa e Desarmado. Falta alguém? [Adicione uma nova pessoa]({person_help_url}), ou vá a Definições → Pessoas → **+ Adicionar pessoa**. Dê-lhe um nome; associar uma conta de utilizador é opcional.",
-                    "frigate_enabled": "Mudar o [perfil do Frigate]({frigate_profiles_url}) ativo quando o estado do alarme muda (requer Frigate 0.18 ou posterior). Cada estado de alarme usa o perfil com o mesmo nome, sem distinguir maiúsculas, ou então um perfil chamado armed para todos os estados armados. Outros podem ser escolhidos em Avançado - Frigate."
+                    "frigate_enabled": "Mudar o [perfil do Frigate]({frigate_profiles_url}) ativo quando o estado do alarme muda (requer Frigate 0.18 ou posterior). Cada estado de alarme usa o perfil com o mesmo nome, sem distinguir maiúsculas, ou então um perfil chamado armed para todos os estados armados. Outros podem ser escolhidos em Avançado - Frigate.",
+                    "create_alarm_panel": "Ainda não existe nenhum painel de alarme, por isso o Auto Arm pode criar um: um painel de alarme Template chamado Alarme de casa, sem código, que apenas guarda o seu estado. É um auxiliar normal seu, que se mantém se o Auto Arm for removido. Deixe desligado para escolher um painel acima."
                 }
             },
             "advanced_setup": {
@@ -36,7 +38,8 @@
                     "calendar_entities": "Ocupação - Calendários",
                     "person_entities": "Presença - Pessoas para armar com base na ocupação",
                     "panel_code": "Código do painel de alarme",
-                    "frigate_enabled": "Frigate - Mudar perfis com o estado do alarme"
+                    "frigate_enabled": "Frigate - Mudar perfis com o estado do alarme",
+                    "create_alarm_panel": "Criar um painel de alarme para mim"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Um sensor de hora do dia que está ligado todos os dias à hora de deitar, ou um horário se a hora de deitar variar consoante o dia, como ao fim de semana. Enquanto está ligado, o alarme mantém-se em Armado noite. Ainda não tem sensor de hora de deitar? [Crie um]({bedtime_help_url}), ou vá a Definições → Dispositivos e serviços → Auxiliares → **+ Criar auxiliar** → **Hora do dia**. Dê-lhe um nome e defina uma hora de início/fim para a sua hora habitual de deitar.",
@@ -44,7 +47,8 @@
                     "calendar_entities": "Os calendários são necessários para o estado Armado férias, ou se a presença estiver indisponível ou não for fiável para determinar a ocupação. Os calendários também podem definir qualquer estado armado, pelo que podem substituir outros controlos por sol, hora de deitar ou ocupação. Ainda não tem calendário? [Crie um calendário local]({calendar_help_url}), ou vá a Definições → Dispositivos e serviços → **+ Adicionar integração** → **Calendário local**. Dê-lhe um nome e deixe 'Criar calendário vazio' selecionado.",
                     "person_entities": "O facto de todas estas pessoas estarem ou não em casa determina os estados Armado ausente, Armado em casa e Desarmado. Falta alguém? [Adicione uma nova pessoa]({person_help_url}), ou vá a Definições → Pessoas → **+ Adicionar pessoa**. Dê-lhe um nome; associar uma conta de utilizador é opcional.",
                     "panel_code": "Código que o Auto Arm dá às ações do painel de alarme ao armar ou desarmar, se o painel precisar de um. É guardado encriptado e nunca mais é mostrado. Deixe em branco para manter o código já guardado.",
-                    "frigate_enabled": "Mudar o [perfil do Frigate]({frigate_profiles_url}) ativo quando o estado do alarme muda (requer Frigate 0.18 ou posterior). Cada estado de alarme usa o perfil com o mesmo nome, sem distinguir maiúsculas, ou então um perfil chamado armed para todos os estados armados. Outros podem ser escolhidos em Avançado - Frigate."
+                    "frigate_enabled": "Mudar o [perfil do Frigate]({frigate_profiles_url}) ativo quando o estado do alarme muda (requer Frigate 0.18 ou posterior). Cada estado de alarme usa o perfil com o mesmo nome, sem distinguir maiúsculas, ou então um perfil chamado armed para todos os estados armados. Outros podem ser escolhidos em Avançado - Frigate.",
+                    "create_alarm_panel": "Ainda não existe nenhum painel de alarme, por isso o Auto Arm pode criar um: um painel de alarme Template chamado Alarme de casa, sem código, que apenas guarda o seu estado. É um auxiliar normal seu, que se mantém se o Auto Arm for removido. Deixe desligado para escolher um painel acima."
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "Uma regra de correspondência de calendário tem um padrão que não é uma expressão regular válida.",
-            "invalid_action": "A ação a chamar quando o estado do alarme muda não é válida."
+            "invalid_action": "A ação a chamar quando o estado do alarme muda não é válida.",
+            "alarm_panel_required": "Escolha um painel de alarme, ou deixe o Auto Arm criar um.",
+            "alarm_panel_create_failed": "Não foi possível criar o painel de alarme. Crie um com a ligação em Painel de alarme e depois escolha-o."
         },
         "abort": {
             "already_configured": "Auto Arm já está configurado"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "Configuração base"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "Desarmado",
+                "armed_home": "Armado em casa",
+                "armed_away": "Armado ausente",
+                "armed_night": "Armado noite",
+                "armed_vacation": "Armado férias",
+                "armed_custom_bypass": "Armado personalizado"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "Calendário",
+                "tod": "Sensor de períodos do dia / Agenda",
+                "occupancy": "Ocupação",
+                "sunrise": "Nascer do sol",
+                "sunset": "Pôr do sol",
+                "button": "Botão",
+                "mobile": "Telemóvel",
+                "voice": "Voz",
+                "action": "Ação",
+                "startup": "Arranque",
+                "zombification": "Zombificação"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "Último evento do calendário"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "Armar e explicar por voz"
+            },
+            "notify_enabled": {
+                "name": "Notificações ativadas"
+            },
+            "calendar_confirm_changes": {
+                "name": "Confirmar alterações do calendário"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "Repor estado"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "O horário da hora de deitar pode omitir noites",
             "description": "O horário da hora de deitar {schedules} passa mais de 24 horas sem hora de deitar, pelo que pode haver noites sem ela. Nessas noites o alarme mantém-se no estado de ocupação entre o anoitecer e a hora de deitar, em vez de passar a Armado noite. Adicione os dias em falta ao horário, ou use um sensor de hora do dia, que se liga todos os dias. Se for intencional, por exemplo para trabalho por turnos, ignore este aviso."
+        }
+    },
+    "common": {
+        "title_state": "Alarme agora {state}",
+        "title_panel_change": "Alteração no painel de alarme",
+        "message_state_changed": "Estado do alarme alterado de {from_state} para {to_state} por {changed_by}",
+        "message_operation_complete": "Operação do painel de alarme concluída",
+        "title_button_delay": "A iniciar a mudança para {state}",
+        "message_button_delay": "O alarme passará a {state} dentro de {delay}",
+        "title_reset_delay": "Espera para repor o alarme iniciada",
+        "message_reset_delay": "O alarme será reposto dentro de {delay}",
+        "title_reset": "Alarme reposto",
+        "message_reset": "Alarme reposto, mantém-se {state}",
+        "message_reset_cancelled": "Alarme reposto, mantém-se {state}, e a mudança para {cancelled_state} foi cancelada",
+        "title_calendar_change": "Alteração no calendário do alarme",
+        "message_calendar_added": "{summary} ({start}) vai pôr o alarme em {state}",
+        "message_calendar_dropped": "{summary} ({start}) já não vai pôr o alarme em {state}",
+        "message_calendar_removed": "{summary} ({start}) foi removido e já não vai pôr o alarme em {state}",
+        "changed_by_calendar": "Calendário",
+        "changed_by_tod": "Sensor de períodos do dia",
+        "changed_by_schedule": "Agenda",
+        "changed_by_named_tod": "Sensor de períodos do dia {name}",
+        "changed_by_named_schedule": "Agenda {name}",
+        "changed_by_mobile": "Telemóvel",
+        "changed_by_occupancy": "Ocupação",
+        "changed_by_alarm_panel": "Painel de alarme",
+        "changed_by_button": "Botão",
+        "changed_by_action": "Ação",
+        "changed_by_sunrise": "Nascer do sol",
+        "changed_by_sunset": "Pôr do sol",
+        "changed_by_zombification": "Zombificação",
+        "changed_by_voice": "Voz",
+        "changed_by_startup": "Arranque",
+        "changed_by_unknown": "Desconhecido",
+        "changed_by_named_calendar": "Evento do calendário {name}",
+        "logbook_name": "Auto Arm ({cause})",
+        "logbook_message": "acionado por {cause}",
+        "logbook_deferred": "adiado de {cause}",
+        "logbook_alarm": "alarme {state}",
+        "default_alarm_panel_name": "Alarme de casa",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "Dispositivo",
+        "dashboard_integration": "Integração",
+        "dashboard_help": "Ajuda",
+        "dashboard_last_change": "Última alteração"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Estado do alarme alterado pelo Auto Arm",
+            "description": "Dispara quando o Auto Arm altera o estado do alarme, seja qual for o motivo.",
+            "fields": {
+                "to_state": {
+                    "name": "Para o estado",
+                    "description": "Só dispara para mudanças para estes estados. Deixe vazio para qualquer estado."
+                },
+                "source": {
+                    "name": "Causado por",
+                    "description": "Só dispara para mudanças com estas causas. Deixe vazio para qualquer causa."
+                }
+            }
         }
     }
 }

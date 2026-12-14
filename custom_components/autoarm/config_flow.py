@@ -1,15 +1,18 @@
 """Config flow for Auto Arm integration."""
 
 import datetime as dt
+import logging
 import re
 from collections.abc import Mapping
 from typing import Any, override
 
-from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
-from homeassistant.const import CONF_ENABLED, CONF_ENTITY_ID, CONF_SERVICE
+from homeassistant.config_entries import SOURCE_USER, ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.const import CONF_ENABLED, CONF_ENTITY_ID, CONF_NAME, CONF_SERVICE
 from homeassistant.core import HomeAssistant
-from homeassistant.data_entry_flow import section
+from homeassistant.data_entry_flow import FlowResultType, section
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import translation
 from homeassistant.helpers.selector import (
     ActionSelector,
     BooleanSelector,
@@ -70,7 +73,11 @@ from .frigate import frigate_profile_selects, frigate_profiles, match_profile
 from .state_action import async_validate_state_actions
 from .supernotify_api import deliveries, supernotify_available
 
+_LOGGER = logging.getLogger(__name__)
+
 CONF_CALENDAR_ENTITIES = "calendar_entities"
+# set up only, to create an alarm panel when there is none yet
+CONF_CREATE_ALARM_PANEL = "create_alarm_panel"
 CONF_PERSON_ENTITIES = "person_entities"
 CONF_OCCUPANCY_DEFAULT_DAY = "occupancy_default_day"
 CONF_OCCUPANCY_DEFAULT_NIGHT = "occupancy_default_night"
@@ -226,16 +233,26 @@ DEFAULT_OPTIONS: dict[str, Any] = {
 
 
 def _top_level_fields(
-    options: Mapping[str, Any], alarm_panel_default: str | None = None, frigate_available: bool = False
+    options: Mapping[str, Any],
+    alarm_panel_default: str | None = None,
+    frigate_available: bool = False,
+    offer_panel_creation: bool = False,
 ) -> dict[Any, Any]:
     """Alarm panel plus the recommended-recipe entities, shared by every setup path and the options flow."""
     alarm_panel_marker = (
         vol.Required(CONF_ALARM_PANEL, default=alarm_panel_default)
         if alarm_panel_default
+        else vol.Optional(CONF_ALARM_PANEL)
+        if offer_panel_creation
         else vol.Required(CONF_ALARM_PANEL)
     )
     return {
         alarm_panel_marker: EntitySelector(EntitySelectorConfig(domain="alarm_control_panel")),
+        **(
+            {vol.Optional(CONF_CREATE_ALARM_PANEL, default=True): BooleanSelector()}
+            if offer_panel_creation and not alarm_panel_default
+            else {}
+        ),
         vol.Optional(CONF_BEDTIME_ENTITIES, default=options.get(CONF_BEDTIME_ENTITIES, [])): _time_of_day_selector(),
         vol.Optional(CONF_CALENDAR_ENTITIES, default=options.get(CONF_CALENDAR_ENTITIES, [])): EntitySelector(
             EntitySelectorConfig(domain="calendar", multiple=True)
@@ -249,6 +266,62 @@ def _top_level_fields(
             else {}
         ),
     }
+
+
+def _no_alarm_panel(hass: HomeAssistant) -> bool:
+    """No alarm panel at all yet, so setup can offer to create one"""
+    return not hass.states.async_entity_ids("alarm_control_panel")
+
+
+# a Template panel only offers the arm modes it has an action for, so each has one that does nothing, leaving the
+# panel to hold the state
+TEMPLATE_PANEL_ACTIONS: dict[str, list[Any]] = {
+    action: [] for action in ("disarm", "arm_away", "arm_home", "arm_night", "arm_vacation", "arm_custom_bypass")
+}
+
+
+async def _create_alarm_panel(hass: HomeAssistant) -> str | None:
+    """Create a Template alarm panel that keeps its own state, with no code, returning its entity id
+
+    Goes through the Template helper's own setup, as someone would in the UI, so it's an ordinary helper of theirs,
+    which stays if Auto Arm is removed
+    """
+    names: dict[str, str] = await translation.async_get_translations(hass, hass.config.language, "common", [DOMAIN])
+    name: str = names.get(f"component.{DOMAIN}.common.default_alarm_panel_name", "Home Alarm")
+    flow_id: str | None = None
+    try:
+        result = await hass.config_entries.flow.async_init("template", context={"source": SOURCE_USER})
+        flow_id = result["flow_id"]
+        result = await hass.config_entries.flow.async_configure(flow_id, {"next_step_id": "alarm_control_panel"})
+        result = await hass.config_entries.flow.async_configure(
+            flow_id, {CONF_NAME: name, "code_arm_required": False, "code_format": "no_code", **TEMPLATE_PANEL_ACTIONS}
+        )
+    except vol.Invalid, HomeAssistantError:
+        _LOGGER.exception("AUTOARM Unable to create a Template alarm panel")
+        result = None
+    if result is None or result["type"] != FlowResultType.CREATE_ENTRY:
+        if flow_id and result is not None and result["type"] != FlowResultType.ABORT:
+            hass.config_entries.flow.async_abort(flow_id)
+        _LOGGER.warning("AUTOARM Template alarm panel not created: %s", result)
+        return None
+    for entity in er.async_entries_for_config_entry(er.async_get(hass), result["result"].entry_id):
+        if entity.domain == "alarm_control_panel":
+            _LOGGER.info("AUTOARM Created Template alarm panel %s", entity.entity_id)
+            return entity.entity_id
+    return None
+
+
+async def _alarm_panel_errors(hass: HomeAssistant, data: dict[str, Any]) -> dict[str, str]:
+    """Settle the alarm panel, creating one if asked to and none was picked"""
+    create: bool = data.pop(CONF_CREATE_ALARM_PANEL, False)
+    if data.get(CONF_ALARM_PANEL):
+        return {}
+    if not create:
+        return {CONF_ALARM_PANEL: "alarm_panel_required"}
+    if created := await _create_alarm_panel(hass):
+        data[CONF_ALARM_PANEL] = created
+        return {}
+    return {"base": "alarm_panel_create_failed"}
 
 
 def _frigate_available(hass: HomeAssistant, options: Mapping[str, Any]) -> bool:
@@ -665,7 +738,15 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
 
     async def async_step_quick_setup(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Handle set up, of the alarm panel and the entities used by the recommended recipe."""
+        # everyone known to Home Assistant, to be cut down rather than built up
+        default_options: dict[str, Any] = {CONF_PERSON_ENTITIES: sorted(self.hass.states.async_entity_ids("person"))}
+        errors: dict[str, str] = {}
         if user_input is not None:
+            user_input = dict(user_input)
+            errors = await _alarm_panel_errors(self.hass, user_input)
+            # shown again as it was filled in, to put right
+            default_options = user_input
+        if user_input is not None and not errors:
             options = {
                 **DEFAULT_OPTIONS,
                 CONF_NOTIFY_ACTION: _default_notify_action(self.hass),
@@ -681,14 +762,17 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
                 options=options,
             )
 
-        # everyone known to Home Assistant, to be cut down rather than built up
-        default_options = {CONF_PERSON_ENTITIES: sorted(self.hass.states.async_entity_ids("person"))}
         return self.async_show_form(
             step_id="quick_setup",
             data_schema=vol.Schema(
-                _top_level_fields(default_options, frigate_available=_frigate_available(self.hass, default_options))
+                _top_level_fields(
+                    default_options,
+                    frigate_available=_frigate_available(self.hass, default_options),
+                    offer_panel_creation=_no_alarm_panel(self.hass),
+                )
             ),
             description_placeholders=SETUP_HELP_PLACEHOLDERS,
+            errors=errors,
         )
 
     async def async_step_advanced_setup(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -702,7 +786,12 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             data = _flatten_sections(user_input)
             _settle_frigate_profiles(self.hass, data)
-            errors = _pattern_errors(data) or await _action_errors(self.hass, data)
+            # the panel last, so one isn't created for a form that's still to be put right
+            errors = (
+                _pattern_errors(data)
+                or await _action_errors(self.hass, data)
+                or await _alarm_panel_errors(self.hass, data)
+            )
             if not errors:
                 await _protect_panel_code(self.hass, data)
                 alarm_panel = data.pop(CONF_ALARM_PANEL)
@@ -721,6 +810,7 @@ class AutoArmConfigFlow(ConfigFlow, domain=DOMAIN):
                     default_options,
                     alarm_panel_default=default_options.get(CONF_ALARM_PANEL),
                     frigate_available=_frigate_available(self.hass, default_options),
+                    offer_panel_creation=_no_alarm_panel(self.hass),
                 ),
                 **await _section_fields(self.hass, default_options),
             }),

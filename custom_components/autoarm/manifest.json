@@ -2,16 +2,19 @@
     "domain": "autoarm",
     "name": "Auto Arm",
     "after_dependencies": [
-        "mobile_app",
         "calendar",
         "conversation",
+        "frontend",
+        "http",
         "local_calendar",
+        "mobile_app",
         "notify",
         "schedule",
-        "supernotify",
         "select",
         "sun",
-        "tod"
+        "supernotify",
+        "tod",
+        "websocket_api"
     ],
     "categories": [
         "security_safety.alarm_systems"
@@ -29,5 +32,5 @@
     "issue_tracker": "https://github.com/rhizomatics/autoarm/issues",
     "quality_scale": "platinum",
     "requirements": [],
-    "version": "2.3.0"
+    "version": "2.4.0"
 }

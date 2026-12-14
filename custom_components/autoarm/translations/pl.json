@@ -18,14 +18,16 @@
                     "time_of_day_armed_night": "Pora snu - Czujnik pory dnia lub harmonogram",
                     "calendar_entities": "Zajętość - Kalendarze",
                     "person_entities": "Obecność - Osoby do uzbrajania na podstawie obecności",
-                    "frigate_enabled": "Frigate - Przełączanie profili ze stanem alarmu"
+                    "frigate_enabled": "Frigate - Przełączanie profili ze stanem alarmu",
+                    "create_alarm_panel": "Utwórz dla mnie panel alarmowy"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Czujnik pory dnia, który jest włączony codziennie w porze snu, lub harmonogram, jeśli pora snu zależy od dnia, na przykład w weekendy. Gdy jest włączony, alarm pozostaje w stanie Uzbrojony na noc. Nie masz jeszcze czujnika pory snu? [Utwórz go]({bedtime_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → **Pora dnia**. Podaj nazwę i ustaw godzinę początku/końca swojej zwykłej pory snu.",
                     "alarm_panel": "Nie masz jeszcze panelu alarmowego? [Utwórz wirtualny]({alarm_panel_help_url}), albo w Home Assistant przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → Szablon → **Panel kontroli alarmu**. Podaj nazwę i zatwierdź; wszystkie inne pola są opcjonalne.",
                     "calendar_entities": "Kalendarze są potrzebne dla stanu Uzbrojony na urlop, albo gdy obecność jest niedostępna lub zawodna przy ustalaniu zajętości. Kalendarze mogą też ustawić dowolny stan uzbrojenia, więc mogą nadpisać inne sterowanie według słońca, pory snu lub zajętości. Nie masz jeszcze kalendarza? [Utwórz lokalny kalendarz]({calendar_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → **+ Dodaj integrację** → **Kalendarz lokalny**. Podaj nazwę i pozostaw zaznaczone 'Utwórz pusty kalendarz'.",
                     "person_entities": "To, czy wszystkie te osoby są w domu, czy nie, decyduje o stanach Uzbrojony poza domem, Uzbrojony w domu i Rozbrojony. Kogoś brakuje? [Dodaj nową osobę]({person_help_url}), albo przejdź do Ustawienia → Osoby → **+ Dodaj osobę**. Podaj jej imię; powiązanie z kontem użytkownika jest opcjonalne.",
-                    "frigate_enabled": "Przełączaj aktywny [profil Frigate]({frigate_profiles_url}), gdy zmienia się stan alarmu (wymaga Frigate 0.18 lub nowszego). Każdy stan alarmu używa profilu o tej samej nazwie, bez względu na wielkość liter, a w przeciwnym razie profilu o nazwie armed dla wszystkich stanów uzbrojenia. Inne można wybrać w Zaawansowane - Frigate."
+                    "frigate_enabled": "Przełączaj aktywny [profil Frigate]({frigate_profiles_url}), gdy zmienia się stan alarmu (wymaga Frigate 0.18 lub nowszego). Każdy stan alarmu używa profilu o tej samej nazwie, bez względu na wielkość liter, a w przeciwnym razie profilu o nazwie armed dla wszystkich stanów uzbrojenia. Inne można wybrać w Zaawansowane - Frigate.",
+                    "create_alarm_panel": "Nie ma jeszcze panelu alarmowego, więc Auto Arm może go utworzyć: panel alarmowy Template o nazwie Alarm domowy, bez kodu, który tylko przechowuje swój stan. To zwykły pomocnik, który zostaje po usunięciu Auto Arm. Pozostaw wyłączone, aby zamiast tego wybrać panel powyżej."
                 }
             },
             "advanced_setup": {
@@ -36,7 +38,8 @@
                     "calendar_entities": "Zajętość - Kalendarze",
                     "person_entities": "Obecność - Osoby do uzbrajania na podstawie obecności",
                     "panel_code": "Kod panelu alarmowego",
-                    "frigate_enabled": "Frigate - Przełączanie profili ze stanem alarmu"
+                    "frigate_enabled": "Frigate - Przełączanie profili ze stanem alarmu",
+                    "create_alarm_panel": "Utwórz dla mnie panel alarmowy"
                 },
                 "data_description": {
                     "time_of_day_armed_night": "Czujnik pory dnia, który jest włączony codziennie w porze snu, lub harmonogram, jeśli pora snu zależy od dnia, na przykład w weekendy. Gdy jest włączony, alarm pozostaje w stanie Uzbrojony na noc. Nie masz jeszcze czujnika pory snu? [Utwórz go]({bedtime_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → Pomocnicy → **+ Utwórz pomocnika** → **Pora dnia**. Podaj nazwę i ustaw godzinę początku/końca swojej zwykłej pory snu.",
@@ -44,7 +47,8 @@
                     "calendar_entities": "Kalendarze są potrzebne dla stanu Uzbrojony na urlop, albo gdy obecność jest niedostępna lub zawodna przy ustalaniu zajętości. Kalendarze mogą też ustawić dowolny stan uzbrojenia, więc mogą nadpisać inne sterowanie według słońca, pory snu lub zajętości. Nie masz jeszcze kalendarza? [Utwórz lokalny kalendarz]({calendar_help_url}), albo przejdź do Ustawienia → Urządzenia i usługi → **+ Dodaj integrację** → **Kalendarz lokalny**. Podaj nazwę i pozostaw zaznaczone 'Utwórz pusty kalendarz'.",
                     "person_entities": "To, czy wszystkie te osoby są w domu, czy nie, decyduje o stanach Uzbrojony poza domem, Uzbrojony w domu i Rozbrojony. Kogoś brakuje? [Dodaj nową osobę]({person_help_url}), albo przejdź do Ustawienia → Osoby → **+ Dodaj osobę**. Podaj jej imię; powiązanie z kontem użytkownika jest opcjonalne.",
                     "panel_code": "Kod, który Auto Arm przekazuje akcjom panelu alarmowego podczas uzbrajania lub rozbrajania, jeśli panel go wymaga. Jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie jest wyświetlany. Pozostaw puste, aby zachować już zapisany kod.",
-                    "frigate_enabled": "Przełączaj aktywny [profil Frigate]({frigate_profiles_url}), gdy zmienia się stan alarmu (wymaga Frigate 0.18 lub nowszego). Każdy stan alarmu używa profilu o tej samej nazwie, bez względu na wielkość liter, a w przeciwnym razie profilu o nazwie armed dla wszystkich stanów uzbrojenia. Inne można wybrać w Zaawansowane - Frigate."
+                    "frigate_enabled": "Przełączaj aktywny [profil Frigate]({frigate_profiles_url}), gdy zmienia się stan alarmu (wymaga Frigate 0.18 lub nowszego). Każdy stan alarmu używa profilu o tej samej nazwie, bez względu na wielkość liter, a w przeciwnym razie profilu o nazwie armed dla wszystkich stanów uzbrojenia. Inne można wybrać w Zaawansowane - Frigate.",
+                    "create_alarm_panel": "Nie ma jeszcze panelu alarmowego, więc Auto Arm może go utworzyć: panel alarmowy Template o nazwie Alarm domowy, bez kodu, który tylko przechowuje swój stan. To zwykły pomocnik, który zostaje po usunięciu Auto Arm. Pozostaw wyłączone, aby zamiast tego wybrać panel powyżej."
                 },
                 "sections": {
                     "assist_options": {
@@ -219,7 +223,9 @@
         },
         "error": {
             "invalid_pattern": "Reguła dopasowania kalendarza zawiera wzorzec, który nie jest poprawnym wyrażeniem regularnym.",
-            "invalid_action": "Akcja wywoływana przy zmianie stanu alarmu jest nieprawidłowa."
+            "invalid_action": "Akcja wywoływana przy zmianie stanu alarmu jest nieprawidłowa.",
+            "alarm_panel_required": "Wybierz panel alarmowy lub pozwól Auto Arm go utworzyć.",
+            "alarm_panel_create_failed": "Nie udało się utworzyć panelu alarmowego. Utwórz go samodzielnie za pomocą linku pod Panelem alarmowym, a następnie go wybierz."
         },
         "abort": {
             "already_configured": "Auto Arm jest już skonfigurowany"
@@ -473,6 +479,31 @@
             "options": {
                 "none": "Konfiguracja podstawowa"
             }
+        },
+        "alarm_state": {
+            "options": {
+                "disarmed": "Rozbrojony",
+                "armed_home": "Uzbrojony w domu",
+                "armed_away": "Uzbrojony poza domem",
+                "armed_night": "Uzbrojony na noc",
+                "armed_vacation": "Uzbrojony na urlop",
+                "armed_custom_bypass": "Uzbrojony niestandardowo"
+            }
+        },
+        "change_source": {
+            "options": {
+                "calendar": "Kalendarz",
+                "tod": "Czujnik pór dnia / Harmonogram",
+                "occupancy": "Obecność",
+                "sunrise": "Wschód słońca",
+                "sunset": "Zachód słońca",
+                "button": "Przycisk",
+                "mobile": "Urządzenie mobilne",
+                "voice": "Głos",
+                "action": "Akcja",
+                "startup": "Uruchomienie",
+                "zombification": "Zombifikacja"
+            }
         }
     },
     "services": {
@@ -507,6 +538,22 @@
             },
             "last_calendar_event": {
                 "name": "Ostatnie wydarzenie w kalendarzu"
+            }
+        },
+        "switch": {
+            "sentence_arm": {
+                "name": "Uzbrajanie i wyjaśnianie głosem"
+            },
+            "notify_enabled": {
+                "name": "Powiadomienia włączone"
+            },
+            "calendar_confirm_changes": {
+                "name": "Potwierdzaj zmiany w kalendarzu"
+            }
+        },
+        "button": {
+            "reset": {
+                "name": "Zresetuj stan"
             }
         }
     },
@@ -547,6 +594,66 @@
         "bedtime_schedule_gap": {
             "title": "Harmonogram pory snu może pomijać noce",
             "description": "Harmonogram pory snu {schedules} ma ponad 24 godziny bez pory snu, więc mogą być noce bez niej. W te noce alarm pozostaje w stanie obecności między wieczorem a porą snu, zamiast przejść do stanu Uzbrojony na noc. Dodaj brakujące dni do harmonogramu albo użyj czujnika pory dnia, który włącza się codziennie. Jeśli jest to zamierzone, na przykład przy pracy zmianowej, zignoruj to ostrzeżenie."
+        }
+    },
+    "common": {
+        "title_state": "Alarm teraz: {state}",
+        "title_panel_change": "Zmiana panelu alarmowego",
+        "message_state_changed": "Stan alarmu zmieniony z {from_state} na {to_state} przez: {changed_by}",
+        "message_operation_complete": "Operacja panelu alarmowego zakończona",
+        "title_button_delay": "Rozpoczęto przełączanie na {state}",
+        "message_button_delay": "Alarm zostanie ustawiony na {state} za {delay}",
+        "title_reset_delay": "Rozpoczęto oczekiwanie na reset alarmu",
+        "message_reset_delay": "Alarm zostanie zresetowany za {delay}",
+        "title_reset": "Alarm zresetowany",
+        "message_reset": "Alarm zresetowany, pozostaje {state}",
+        "message_reset_cancelled": "Alarm zresetowany, pozostaje {state}, a zmiana na {cancelled_state} została anulowana",
+        "title_calendar_change": "Zmiana w kalendarzu alarmu",
+        "message_calendar_added": "{summary} ({start}) ustawi alarm na {state}",
+        "message_calendar_dropped": "{summary} ({start}) nie ustawi już alarmu na {state}",
+        "message_calendar_removed": "{summary} ({start}) usunięto i nie ustawi już alarmu na {state}",
+        "changed_by_calendar": "Kalendarz",
+        "changed_by_tod": "Czujnik pór dnia",
+        "changed_by_schedule": "Harmonogram",
+        "changed_by_named_tod": "Czujnik pór dnia {name}",
+        "changed_by_named_schedule": "Harmonogram {name}",
+        "changed_by_mobile": "Urządzenie mobilne",
+        "changed_by_occupancy": "Obecność",
+        "changed_by_alarm_panel": "Panel alarmowy",
+        "changed_by_button": "Przycisk",
+        "changed_by_action": "Akcja",
+        "changed_by_sunrise": "Wschód słońca",
+        "changed_by_sunset": "Zachód słońca",
+        "changed_by_zombification": "Zombifikacja",
+        "changed_by_voice": "Głos",
+        "changed_by_startup": "Uruchomienie",
+        "changed_by_unknown": "Nieznane",
+        "changed_by_named_calendar": "Wydarzenie w kalendarzu {name}",
+        "logbook_name": "Auto Arm ({cause})",
+        "logbook_message": "wyzwolone przez: {cause}",
+        "logbook_deferred": "odroczone od: {cause}",
+        "logbook_alarm": "alarm {state}",
+        "default_alarm_panel_name": "Alarm domowy",
+        "dashboard_title": "Auto Arm",
+        "dashboard_device": "Urządzenie",
+        "dashboard_integration": "Integracja",
+        "dashboard_help": "Pomoc",
+        "dashboard_last_change": "Ostatnia zmiana"
+    },
+    "triggers": {
+        "state_changed": {
+            "name": "Stan alarmu zmieniony przez Auto Arm",
+            "description": "Wyzwala, gdy Auto Arm zmienia stan alarmu, bez względu na przyczynę.",
+            "fields": {
+                "to_state": {
+                    "name": "Na stan",
+                    "description": "Wyzwalaj tylko przy zmianach na te stany. Pozostaw puste dla dowolnego stanu."
+                },
+                "source": {
+                    "name": "Przyczyna",
+                    "description": "Wyzwalaj tylko przy zmianach z tych przyczyn. Pozostaw puste dla dowolnej przyczyny."
+                }
+            }
         }
     }
 }

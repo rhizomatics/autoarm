@@ -363,7 +363,7 @@ async def test_notify_auto_generates_title_from_to_state(hass: HomeAssistant) ->
     )
 
     assert len(calls) == 1
-    assert calls[0]["data"]["title"] == "Alarm now Armed Away"
+    assert calls[0]["data"]["title"] == "Alarm now Armed away"
 
 
 async def test_notify_auto_generates_message_from_states(hass: HomeAssistant) -> None:
@@ -392,7 +392,39 @@ async def test_notify_auto_generates_message_from_states(hass: HomeAssistant) ->
 
     assert len(calls) == 1
     message = calls[0]["data"]["message"]
-    assert message == "Alarm state changed from Armed Home to Armed Away by Alarm_panel"
+    assert message == "Alarm state changed from Armed home to Armed away by Alarm panel"
+
+
+async def test_notify_in_home_assistant_language(hass: HomeAssistant) -> None:
+    """Titles, messages, states and causes are in the language Home Assistant is set to"""
+    hass.config.language = "fr"
+    armer = AlarmArmer(
+        hass, TEST_PANEL, notify_enabled=True, notify_action="notify.test_service", notify_profiles={"backstop": {}}
+    )
+    calls: list[dict[str, Any]] = []
+
+    @callback
+    def mock_handler(call: ServiceCall) -> None:
+        calls.append(dict(call.data))
+
+    hass.services.async_register("notify", "test_service", mock_handler)
+    assert armer.notifier is not None
+    await armer.notifier.notify(
+        ChangeSource.BUTTON, from_state=AlarmControlPanelState.ARMED_HOME, to_state=AlarmControlPanelState.ARMED_AWAY
+    )
+
+    assert calls == [
+        {
+            "title": "Alarme maintenant Activée (absence)",
+            "message": "État de l'alarme passé de Activée (présence) à Activée (absence) par Bouton",
+        }
+    ]
+
+
+@pytest.mark.parametrize("source", list(ChangeSource))
+async def test_every_change_source_has_a_name(hass: HomeAssistant, source: ChangeSource) -> None:
+    notifier = Notifier(None, hass, AppHealthTracker(hass), None)
+    assert await notifier._changed_by(source, None, None) != f"changed_by_{source}"
 
 
 async def test_notify_profile_name_replacement(hass: HomeAssistant) -> None:
@@ -726,12 +758,12 @@ async def test_notify_names_time_of_day_sensor(hass: HomeAssistant) -> None:
 
     await armer.arm(AlarmControlPanelState.ARMED_NIGHT, source=ChangeSource.TOD, change_context={"summary": "Bedtime"})
     await hass.async_block_till_done()
-    assert messages == ["Alarm state changed from Disarmed to Armed Night by Bedtime Times of the Day sensor"]
+    assert messages == ["Alarm state changed from Disarmed to Armed night by Bedtime Times of the Day sensor"]
 
     assert armer.notifier is not None
     await armer.notifier.notify(ChangeSource.TOD, AlarmControlPanelState.ARMED_NIGHT, AlarmControlPanelState.DISARMED)
     await hass.async_block_till_done()
-    assert messages[1] == "Alarm state changed from Armed Night to Disarmed by Times of the Day sensor"
+    assert messages[1] == "Alarm state changed from Armed night to Disarmed by Times of the Day sensor"
 
     await armer.arm(
         AlarmControlPanelState.ARMED_HOME,
@@ -739,7 +771,7 @@ async def test_notify_names_time_of_day_sensor(hass: HomeAssistant) -> None:
         change_context={"summary": "Weekend", "entity_id": "schedule.weekend"},
     )
     await hass.async_block_till_done()
-    assert messages[2] == "Alarm state changed from Armed Night to Armed Home by Weekend schedule"
+    assert messages[2] == "Alarm state changed from Armed night to Armed home by Weekend schedule"
 
 
 async def test_notify_supernotify_action_takes_data_at_top_level(hass: HomeAssistant) -> None:
@@ -771,7 +803,7 @@ async def test_notify_supernotify_action_takes_data_at_top_level(hass: HomeAssis
 
     [data] = calls
     assert "data" not in data
-    assert data["message"] == "Alarm state changed from Disarmed to Armed Away by Calendar"
+    assert data["message"] == "Alarm state changed from Disarmed to Armed away by Calendar"
     assert data["priority"] == "high"
     assert data["apply_scenarios"] == ["security", "autoarm-armed_away", "autoarm-armed"]
     assert data["target"] == ["person.jey"]
@@ -949,7 +981,7 @@ async def test_no_state_scenarios_without_supernotify_or_state(hass: HomeAssista
 
     assert "apply_scenarios" not in calls[0]
     assert plain_calls == [
-        {"message": "Alarm state changed from Armed Home to Armed Away by Button", "title": "Alarm now Armed Away"}
+        {"message": "Alarm state changed from Armed home to Armed away by Button", "title": "Alarm now Armed away"}
     ]
 
 

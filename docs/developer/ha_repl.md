@@ -4,6 +4,7 @@ tags:
   - debugging
   - ha-repl
   - repl
+icon: lucide/terminal
 description: Using the ha-repl developer shell to inspect a running Auto Arm
 ---
 # Developer Shell

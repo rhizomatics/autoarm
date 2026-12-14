@@ -1,6 +1,9 @@
 ---
 tags:
   - developer
+icon: material/checkbox-marked-outline
+title: Home Assistant Quality Scale
+description: Home Assistant's standard Quality Scale for integrations, and how AutoArm meets each one of its checks
 ---
 # Home Assistant Quality Scale
 

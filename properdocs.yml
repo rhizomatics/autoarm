@@ -52,21 +52,27 @@ plugins:
         Auto Arm is a Home Assistant custom integration that arms and disarms an Alarm Control
         Panel automatically, from who's home, sunrise and sunset, and calendar events, with
         physical buttons, mobile actionable notifications and Assist voice commands for manual
-        changes. Everything is set in the UI, including buttons, other than advanced options such
-        as transition conditions and notification profiles, which are in YAML.
+        changes, and a trigger for automations to follow its changes. Everything is set in the UI,
+        including buttons, other than advanced options such as transition conditions and
+        notification profiles, which are in YAML.
       full_output: llms-full.txt
       sections:
         Start here:
           - index.md: Overview of what AutoArm does
-          - usage/how_it_works.md: How the armed state is worked out, and the actions and voice commands
+          - quick_start.md: Installing and setting up for the first time
+        Usage:
+          - usage/how_it_works.md: How the armed state is worked out
+          # calendars, day and night, buttons, mobile actions, voice and the actions
+          - usage/controls/*.md
+          - usage/triggers.md: The automation trigger for changes Auto Arm makes
+          - usage/dashboard.md: The Auto Arm dashboard, and its controls
         Configuration:
           # fnmatch's * also matches /, so this picks up configuration subdirs too
           - configuration/*.md
         Help:
           - help/troubleshooting.md: Diagnosing arming, calendar and notification problems, known limitations and caveats
           - help/ai_help.md: Using AI assistants to help with configuration and troubleshooting
-          - help/faq.md: Frequently asked questions
-          - help/roadmap.md: Planned features
+          - help/faqs.md: Frequently asked questions
         # changelog, roadmap and developer pages left out - old or planned behaviour an agent would
         # take as current
   - minify:

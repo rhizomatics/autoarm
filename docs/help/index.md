@@ -12,4 +12,4 @@ If you can't find an answer here, try the [GitHub Discussions](https://github.co
 If you think its a bug, raise a bug request, or see if anyone else has the same problem at the [GitHub Issues](https://github.com/rhizomatics/autoarm/issues) page.
 
 
-{{ pagetree(siblings) }}
+{{ child_pills }}

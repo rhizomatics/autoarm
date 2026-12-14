@@ -62,8 +62,8 @@ async def test_logbook_shows_autoarm_as_cause(
     assert panel_entry["context_event_type"] == EVENT_TRIGGERED
     assert panel_entry["context_domain"] == DOMAIN
     # the frontend shows only the name as the cause of the panel's change
-    assert panel_entry["context_name"] == "Auto Arm (sunset)"
-    assert panel_entry["context_source"] == "sunset"
+    assert panel_entry["context_name"] == "Auto Arm (Sunset)"
+    assert panel_entry["context_source"] == "Sunset"
 
 
 async def test_logbook_shows_button_as_cause_when_using_panel_action(
@@ -94,5 +94,5 @@ async def test_logbook_shows_button_as_cause_when_using_panel_action(
 
     panel_entry = await _panel_entry(hass_ws_client, start, "disarmed")
     assert panel_entry["context_event_type"] == EVENT_TRIGGERED
-    assert panel_entry["context_source"] == "button"
+    assert panel_entry["context_source"] == "Button"
     armer.shutdown()
