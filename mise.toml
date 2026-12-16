@@ -5,7 +5,6 @@ minimum_release_age = "7d"
 [tools]
 actionlint = "latest"
 "pypi:homeassistant-repl" = "latest"
-"pypi:pngquant-cli" = "latest"
 prek = "latest"
 ruff = { version = "latest", minimum_release_age = "2d" }
 ty = { version = "latest", minimum_release_age = "2d" }
