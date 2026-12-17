@@ -1,5 +1,5 @@
 import logging
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pytest
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
@@ -90,12 +90,12 @@ async def test_build_condition_no_hass() -> None:
 def test_evaluate_condition_no_hass() -> None:
     api = HomeAssistantAPI(None)
     with pytest.raises(ValueError, match="HomeAssistant not available"):
-        api.evaluate_condition(lambda _: True)
+        api.evaluate_condition(Mock())
 
 
 def test_evaluate_condition_raises_exception(hass_api: HomeAssistantAPI) -> None:
-    def bad_cond(_vars: object) -> bool:
-        raise RuntimeError("boom")
+    bad_cond = Mock()
+    bad_cond.async_check.side_effect = RuntimeError("boom")
 
     with pytest.raises(RuntimeError, match="boom"):
         hass_api.evaluate_condition(bad_cond)

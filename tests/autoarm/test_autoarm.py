@@ -1,6 +1,6 @@
 import asyncio
 import datetime as dt
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from unittest.mock import AsyncMock, patch
 
 import homeassistant.util.dt as dt_util
@@ -8,6 +8,7 @@ import pytest
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
 from homeassistant.components.calendar import CalendarEntity
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.condition import ConditionsChecker
 
 from conftest import TEST_PANEL
 from custom_components.autoarm.autoarming import AlarmArmer, Intervention
@@ -547,3 +548,27 @@ async def test_failure_while_arming_is_counted(hass: HomeAssistant, autoarmer: A
 
     assert autoarmer.app_health_tracker.failures == failures + 1
     assert not autoarmer.arming_in_progress.is_set()
+
+
+async def test_condition_checkers_released(hass: HomeAssistant) -> None:
+    """Only the transition checkers are kept after initialize, and shutdown releases them"""
+    hass.states.async_set(entity_id=TEST_PANEL, new_state="disarmed")
+    autoarmer = AlarmArmer(hass, TEST_PANEL, use_alarm_service=False)
+    built: list[ConditionsChecker] = []
+    original_init = ConditionsChecker.__init__
+
+    def tracking_init(self: ConditionsChecker, *args: Any, **kwargs: Any) -> None:
+        built.append(self)
+        original_init(self, *args, **kwargs)
+
+    with patch.object(ConditionsChecker, "__init__", tracking_init):
+        await autoarmer.initialize()
+    kept = list(autoarmer.transitions.values())
+    assert kept
+    assert all(not c._unloaded for c in kept)
+    assert all(c._unloaded for c in built if c not in kept)
+
+    autoarmer.shutdown()
+
+    assert not autoarmer.transitions
+    assert all(c._unloaded for c in kept)
