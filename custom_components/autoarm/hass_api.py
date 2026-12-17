@@ -11,10 +11,9 @@ from homeassistant.helpers.template import Template
 from .const import DOMAIN, ConditionVariables
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
-
     from homeassistant.core import Context, HomeAssistant
-    from homeassistant.helpers.typing import ConfigType, TemplateVarsType
+    from homeassistant.helpers.condition import ConditionsChecker
+    from homeassistant.helpers.typing import ConfigType
 
 
 _LOGGER = logging.getLogger(__name__)
@@ -48,7 +47,7 @@ class HomeAssistantAPI:
 
     async def build_condition(
         self, condition_config: list[ConfigType], strict: bool = False, validate: bool = False, name: str = DOMAIN
-    ) -> Callable[[TemplateVarsType], bool] | None:
+    ) -> ConditionsChecker | None:
         if self._hass is None:
             raise ValueError("HomeAssistant not available")
         capturing_logger: ConditionErrorLoggingAdaptor = ConditionErrorLoggingAdaptor(_LOGGER)
@@ -67,16 +66,17 @@ class HomeAssistantAPI:
         except Exception:
             _LOGGER.exception("AUTOARM Condition validation failed")
             raise
+        test: ConditionsChecker | None = None
         try:
             if strict:
                 force_strict_template_mode(cond_list, undo=False)
 
-            test: Callable[[TemplateVarsType], bool] = await condition_helper.async_conditions_from_config(
+            test = await condition_helper.async_conditions_from_config(
                 self._hass, cond_list, cast("logging.Logger", capturing_logger), name
             )
             if test is None:
                 raise ValueError(f"Invalid condition {condition_config}")
-            test({DOMAIN: condition_variables.as_dict()})
+            test.async_check(variables={DOMAIN: condition_variables.as_dict()})
             if strict and capturing_logger.condition_errors:
                 for exception in capturing_logger.condition_errors:
                     _LOGGER.warning("AUTOARM Invalid condition %s:%s", condition_config, exception)
@@ -84,6 +84,8 @@ class HomeAssistantAPI:
             return test
         except Exception:
             _LOGGER.exception("AUTOARM Condition eval failed")
+            if test is not None:
+                test.async_unload()
             raise
         finally:
             if strict:
@@ -91,13 +93,15 @@ class HomeAssistantAPI:
 
     def evaluate_condition(
         self,
-        checker: Callable[[TemplateVarsType], bool],
+        checker: ConditionsChecker,
         condition_variables: ConditionVariables | None = None,
     ) -> bool | None:
         if self._hass is None:
             raise ValueError("HomeAssistant not available")
         try:
-            return checker({DOMAIN: condition_variables.as_dict()} if condition_variables else None)
+            return checker.async_check(
+                variables={DOMAIN: condition_variables.as_dict()} if condition_variables else None
+            )
         except Exception as e:
             _LOGGER.error("AUTOARM Condition eval failed: %s", e)
             raise

@@ -199,7 +199,9 @@ from .time_of_day import TrackedTimeOfDay, longest_gap
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    ConditionCheckerType = Callable[[Mapping[str, Any] | None], bool]
+    from homeassistant.helpers.condition import ConditionsChecker
+
+    ConditionCheckerType = ConditionsChecker
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -1182,9 +1184,12 @@ class AlarmArmer:
 
                     if cond:
                         # re-run without strict wrapper
+                        cond.async_unload()
                         cond = await self.hass_api.build_condition(condition_config, name=state_str)
                     if cond:
                         _LOGGER.debug(f"AUTOARM Validated transition logic for {state_str}")
+                        if (previous := self.transitions.get(state)) is not None:
+                            previous.async_unload()
                         self.transitions[state] = cond
                     else:
                         _LOGGER.warning(f"AUTOARM Failed to validate transition logic for {state_str}")
@@ -1234,6 +1239,8 @@ class AlarmArmer:
             calendar.shutdown()
         for tracked in self.time_of_day:
             tracked.shutdown()
+        while self.transitions:
+            self.transitions.popitem()[1].async_unload()
         while self.unsubscribes:
             unlisten(self.unsubscribes.pop())
         unlisten(self.stop_listener)
