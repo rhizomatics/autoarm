@@ -1,7 +1,7 @@
 
 # RFC0002 - Absence-Only Devices
 
-**Status**: Ready
+**Status**: Ready, A + B chosen
 
 Some devices say something about whether a person is away, but not whether they're home. The usual
 example is a tablet that is often left behind:
@@ -48,7 +48,7 @@ The config flow UI has no standard way to pair two entities, so these are the ch
   its own form. Each subentry would be a person, plus any absence-only trackers.
 - The people chosen now in the options would move into these subentries, with a migration.
 - Most work to build, but the clearest to use, and it leaves room for more per-person settings later,
-  such as the occupancy delay times now only in YAML.
+  such as per-person occupancy delay times.
 
 **C. Object Selector**
 
@@ -64,10 +64,10 @@ The config flow UI has no standard way to pair two entities, so these are the ch
 
 **E. YAML**
 
-- Matches how buttons, transitions and delay times are set up now. Simplest to build, but goes against
-  the move to the UI.
+- Matches how transitions are set up now. Simplest to build, but goes against the move to the UI
+  ([RFC0001](rfc0001-configflow.md)), and buttons and delay times have already left YAML.
 
-A and E can be combined. A covers the common case with no pairing, and E handles trackers outside the
+A combines with B or E. A covers the common case with no pairing; B or E handles trackers outside the
 Companion App, or a device registered on the wrong account.
 
 #### Behaviour to Decide
@@ -88,6 +88,8 @@ Companion App, or a device registered on the wrong account.
     - The Assist "why" answer should say when a device made someone count as away.
 - **Diagnostics.** Include the resolved device to owner links, so a wrong mobile app owner is easy to spot.
 
-#### Recommendation
+#### Decision
 
-Start with A, adding a picker of Companion App devices to a collapsed **Occupancy Tuning** section. Add E as the way out for other trackers or wrong owners. Move to B if the pairing needs a UI, or more per-person settings turn up.
+A + B, keeping it all in the UI. Start with A, adding a picker of Companion App devices to a collapsed
+**Occupancy Tuning** section. Add B, an "Occupant" subentry per person, as the way out for other trackers
+or wrong owners. E (YAML) is ruled out, as it runs against the move to the UI.
