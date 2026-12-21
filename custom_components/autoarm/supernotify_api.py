@@ -2,15 +2,27 @@
 
 from typing import Any
 
+from awesomeversion import AwesomeVersion
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.loader import IntegrationNotFound, async_get_integration
 
 SUPERNOTIFY_DOMAIN = "supernotify"
+# the first release to keep a notification's source for itself, rather than pass it on to the transports
+SOURCE_VERSION = AwesomeVersion("2.22.0")
 
 
 @callback
 def supernotify_available(hass: HomeAssistant) -> bool:
     return hass.services.has_service(SUPERNOTIFY_DOMAIN, "notify")
+
+
+async def supports_source(hass: HomeAssistant) -> bool:
+    try:
+        integration = await async_get_integration(hass, SUPERNOTIFY_DOMAIN)
+    except IntegrationNotFound:
+        return False
+    return integration.version is not None and integration.version >= SOURCE_VERSION
 
 
 async def _enquire(hass: HomeAssistant, action: str) -> dict[str, Any]:

@@ -1250,7 +1250,11 @@ class AlarmArmer:
         _LOGGER.info("AUTOARM shut down")
 
     def _debounce_calendar_notification(
-        self, from_state: AlarmControlPanelState | None, to_state: AlarmControlPanelState, context: Context
+        self,
+        from_state: AlarmControlPanelState | None,
+        to_state: AlarmControlPanelState,
+        context: Context,
+        change_context: dict[str, Any] | None = None,
     ) -> None:
         """Coalesce calendar-triggered notifications landing within calendar_notify_grace_period into one.
 
@@ -1272,8 +1276,14 @@ class AlarmArmer:
                 _LOGGER.debug("AUTOARM Coalesced calendar notification is a net no-op, skipping")
                 return
             if self.notifier:
+                # the calendar and event of the last change in the run
                 await self.notifier.notify(
-                    source=ChangeSource.CALENDAR, from_state=held_from_state, to_state=to_state, context=context
+                    source=ChangeSource.CALENDAR,
+                    from_state=held_from_state,
+                    to_state=to_state,
+                    context=context,
+                    source_name=(change_context or {}).get("summary"),
+                    source_entity_id=(change_context or {}).get("calendar_id"),
                 )
 
         self._calendar_notify_cancel = async_track_point_in_time(
@@ -1861,7 +1871,7 @@ class AlarmArmer:
                     if source == ChangeSource.CALENDAR:
                         # calendar changes often come in pairs, such as one event ending right as
                         # another starts - coalesce those into a single net-change notification
-                        self._debounce_calendar_notification(existing_state, arming_state, context)
+                        self._debounce_calendar_notification(existing_state, arming_state, context, change_context)
                     else:
                         await self.notifier.notify(
                             source=source,
@@ -2137,6 +2147,7 @@ class AlarmArmer:
                     ),
                     title=await self.notifier.text("title_button_delay", state=await self.notifier.state_name(state)),
                     context=context,
+                    source_entity_id=event.data.get("entity_id"),
                 )
         else:
             await self.arm(
@@ -2144,6 +2155,7 @@ class AlarmArmer:
                 source=ChangeSource.BUTTON,
                 change_context={
                     "caller": "on_alarm_state_button",
+                    "entity_id": event.data.get("entity_id"),
                     "event_data": event.data,
                     "delay": str(delay),
                     "event_type": event.event_type,
@@ -2167,12 +2179,14 @@ class AlarmArmer:
                     message=await self.notifier.text("message_reset_delay", delay=str(delay)),
                     title=await self.notifier.text("title_reset_delay"),
                     context=context,
+                    source_entity_id=event.data.get("entity_id"),
                 )
         else:
             state_before: AlarmControlPanelState = self.armed_state()
             await self.reset_armed_state(
                 intervention=self.record_intervention(source=ChangeSource.BUTTON, state=None, context=context),
                 context=context,
+                change_context={"entity_id": event.data.get("entity_id")},
             )
             if self.notifier and self.armed_state() == state_before:
                 # no change of state to be notified, so the press would otherwise go unanswered
@@ -2192,6 +2206,7 @@ class AlarmArmer:
                     message=message,
                     title=await self.notifier.text("title_reset"),
                     context=context,
+                    source_entity_id=event.data.get("entity_id"),
                 )
 
     async def on_occupancy_change(self, event: Event[EventStateChangedData]) -> None:
@@ -2283,7 +2298,9 @@ class AlarmArmer:
             await self.reset_armed_state(source=ChangeSource.ZOMBIFICATION, context=context)
         elif new != old:
             if self.notifier:
-                await self.notifier.notify(ChangeSource.ALARM_PANEL, old_state, new_state, context=context)
+                await self.notifier.notify(
+                    ChangeSource.ALARM_PANEL, old_state, new_state, context=context, source_entity_id=self.alarm_panel
+                )
         else:
             _LOGGER.debug("AUTOARM panel change leaves state unchanged at %s", new)
 

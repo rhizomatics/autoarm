@@ -44,6 +44,21 @@ It offers:
 
 Define any of these as [Supernotify Scenarios](https://supernotify.rhizomatics.org.uk/latest/configuration/scenarios/) to tune the deliveries, sounds, actions or wording for that state, the ones not defined there are ignored
 
+#### Source
+
+Each notification tells Supernotify where it came from, as its [source](https://supernotify.rhizomatics.org.uk/latest/usage/notifying/#saying-where-a-notification-came-from): Auto Arm sent it, and it's about whatever caused the change, where that's an entity, such as the button pressed, the calendar, the Times of the Day sensor or Schedule, or the alarm panel when changed by hand. A calendar event or Times of the Day sensor gives its name as well.
+
+```yaml
+source:
+  caller:
+    integration: autoarm
+  origin:
+    entity_id: calendar.family
+    name: Holiday in Spain
+```
+
+Supernotify keeps it in its archive, and it can be used in Supernotify's conditions as `notification_source`, for example to treat notifications from Auto Arm differently. A `source` given in the extra data is sent instead. Needs Supernotify 2.22.0 or later, and isn't sent to older versions.
+
 #### Mobile Actions
 
 **Mobile Actions** have their titles in the Home Assistant language, and leave out any that would do nothing, so there's no *Disarm* when the alarm has just been disarmed, nor *Arm Away* when it has just been armed away

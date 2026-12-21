@@ -88,17 +88,26 @@ async def test_calendar_notification_coalescing(hass: HomeAssistant) -> None:
     autoarmer.notifier = AsyncMock(spec=Notifier)
     autoarmer.calendar_notify_grace_period = dt.timedelta(milliseconds=50)
 
-    await autoarmer.arm(AlarmControlPanelState.DISARMED, source=ChangeSource.CALENDAR)
-    await autoarmer.arm(AlarmControlPanelState.ARMED_HOME, source=ChangeSource.CALENDAR)
+    await autoarmer.arm(
+        AlarmControlPanelState.DISARMED, source=ChangeSource.CALENDAR, change_context={"calendar_id": "calendar.work"}
+    )
+    await autoarmer.arm(
+        AlarmControlPanelState.ARMED_HOME,
+        source=ChangeSource.CALENDAR,
+        change_context={"calendar_id": "calendar.family", "summary": "Armed home for the cleaner"},
+    )
     autoarmer.notifier.notify.assert_not_called()
 
     await asyncio.sleep(0.1)
 
+    # named for the change it ended up with
     autoarmer.notifier.notify.assert_called_once_with(
         source=ChangeSource.CALENDAR,
         from_state=AlarmControlPanelState.ARMED_NIGHT,
         to_state=AlarmControlPanelState.ARMED_HOME,
         context=autoarmer.notifier.notify.call_args.kwargs["context"],
+        source_name="Armed home for the cleaner",
+        source_entity_id="calendar.family",
     )
     autoarmer.shutdown()
 

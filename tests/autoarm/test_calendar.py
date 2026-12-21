@@ -400,6 +400,8 @@ async def test_calendar_confirms_event_added_far_ahead(
         from_state=ANY,
         message=f"armed_vacation ({start:%Y-%m-%d %H:%M}) will set the alarm to Armed vacation",
         title="Alarm calendar change",
+        source_name="armed_vacation",
+        source_entity_id=local_calendar.entity_id,
     )
 
 

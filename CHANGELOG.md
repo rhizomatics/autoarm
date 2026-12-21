@@ -1,3 +1,12 @@
+# 2.5.0
+
+## ✨ Enhancements
+- **Supernotify source**
+  - Notifications sent with Supernotify say that Auto Arm sent them, and what caused the change, such as the button pressed, the calendar, the Times of the Day sensor or Schedule, or the alarm panel when changed by hand ([#185](https://github.com/rhizomatics/autoarm/issues/185))
+  - Kept in Supernotify's archive, and usable in its conditions as `notification_source`
+  - Needs Supernotify 2.22.0 or later
+  - See [Supernotify Source](https://autoarm.rhizomatics.org.uk/configuration/notifications/#source)
+
 # 2.4.0
 
 ## ✨ Enhancements

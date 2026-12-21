@@ -1,9 +1,11 @@
+from collections.abc import Generator
 from typing import TYPE_CHECKING, Any
-from unittest.mock import Mock
+from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
-from homeassistant.core import HomeAssistant, ServiceCall, callback
+from homeassistant.const import EVENT_STATE_CHANGED
+from homeassistant.core import Event, HomeAssistant, ServiceCall, State, callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
 
@@ -1076,3 +1078,107 @@ async def test_yaml_without_notify_section_has_no_deprecation_repair(hass: HomeA
     await hass.async_block_till_done()
 
     assert ir.async_get(hass).async_get_issue(DOMAIN, YAML_NOTIFY_ISSUE) is None
+
+
+@pytest.fixture
+def supernotify_with_source() -> Generator[None]:
+    """A Supernotify recent enough to take a source"""
+    with patch("custom_components.autoarm.notifier.supports_source", AsyncMock(return_value=True)):
+        yield
+
+
+@pytest.mark.parametrize(
+    ("source_name", "source_entity_id", "expected"),
+    [
+        (None, None, {"caller": {"integration": "autoarm"}}),
+        (
+            None,
+            "binary_sensor.panel_button_a",
+            {"caller": {"integration": "autoarm"}, "origin": {"entity_id": "binary_sensor.panel_button_a"}},
+        ),
+        (
+            "Bedtime",
+            "schedule.bedtime",
+            {"caller": {"integration": "autoarm"}, "origin": {"entity_id": "schedule.bedtime", "name": "Bedtime"}},
+        ),
+    ],
+)
+@pytest.mark.usefixtures("supernotify_with_source")
+async def test_supernotify_told_what_sent_and_caused_it(
+    hass: HomeAssistant, source_name: str | None, source_entity_id: str | None, expected: dict[str, Any]
+) -> None:
+    calls = _supernotify_calls(hass)
+    notifier = Notifier({"backstop": {}}, hass, Mock(spec=AppHealthTracker), notify_action="supernotify.notify")
+
+    await notifier.notify(
+        ChangeSource.TOD,
+        AlarmControlPanelState.DISARMED,
+        AlarmControlPanelState.ARMED_NIGHT,
+        source_name=source_name,
+        source_entity_id=source_entity_id,
+    )
+
+    assert calls[0]["source"] == expected
+
+
+@pytest.mark.parametrize(
+    ("notify_data", "expected"),
+    [
+        ({"source": "my_script"}, "my_script"),
+        ({"source": None}, {"caller": {"integration": "autoarm"}, "origin": {"entity_id": TEST_PANEL}}),
+    ],
+)
+@pytest.mark.usefixtures("supernotify_with_source")
+async def test_supernotify_source_given_in_the_data_is_kept(
+    hass: HomeAssistant, notify_data: dict[str, Any], expected: Any
+) -> None:
+    calls = _supernotify_calls(hass)
+    notifier = Notifier(
+        {"backstop": {}},
+        hass,
+        Mock(spec=AppHealthTracker),
+        notify_action="supernotify.notify",
+        notify_data=notify_data,
+    )
+
+    await notifier.notify(ChangeSource.ALARM_PANEL, source_entity_id=TEST_PANEL)
+
+    assert calls[0]["source"] == expected
+
+
+async def test_panel_changed_by_hand_notifies_with_the_panel(hass: HomeAssistant) -> None:
+    armer = AlarmArmer(hass, TEST_PANEL, notify_enabled=True, notify_action="supernotify.notify")
+    assert armer.notifier is not None
+    armer.notifier.notify = AsyncMock()  # type: ignore[method-assign]
+
+    await armer.on_panel_change(
+        Event(
+            EVENT_STATE_CHANGED,
+            {
+                "entity_id": TEST_PANEL,
+                "old_state": State(TEST_PANEL, "disarmed"),
+                "new_state": State(TEST_PANEL, "armed_away"),
+            },
+        )
+    )
+
+    assert armer.notifier.notify.call_args.kwargs["source_entity_id"] == TEST_PANEL
+
+
+async def test_older_supernotify_not_sent_a_source(hass: HomeAssistant) -> None:
+    """Before 2.22.0 Supernotify passed a source on to the transports, so a placeholder is filled in as before"""
+    calls = _supernotify_calls(hass)
+    notifier = Notifier(
+        {"backstop": {}},
+        hass,
+        Mock(spec=AppHealthTracker),
+        notify_action="supernotify.notify",
+        notify_data={"source": None},
+    )
+
+    with patch("custom_components.autoarm.notifier.supports_source", AsyncMock(return_value=False)):
+        await notifier.notify(ChangeSource.ALARM_PANEL, source_entity_id=TEST_PANEL)
+        await notifier.notify(ChangeSource.BUTTON)
+
+    assert calls[0]["source"] == ChangeSource.ALARM_PANEL
+    assert calls[1]["source"] == ChangeSource.BUTTON
