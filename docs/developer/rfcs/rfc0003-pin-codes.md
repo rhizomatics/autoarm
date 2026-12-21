@@ -30,6 +30,9 @@ that list can disarm from their phone, including whoever has the phone in hand. 
 To decide:
 
 - Whether the PIN is the panel code, or Auto Arm's own.
+  - Alarm Panel PIN
 - What happens after a wrong PIN: a warning in the log, a notification back to the sender, and whether
   repeated wrong PINs lock mobile actions out for a while.
+  - Locking is up to the panel itself, autoarm will log and notify
 - Whether PIN protection is needed for arming away and reset too, or only disarming.
+  - user configurable, disarmed by default
