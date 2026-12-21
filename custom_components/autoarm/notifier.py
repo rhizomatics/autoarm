@@ -20,6 +20,7 @@ from custom_components.autoarm.const import (
     ChangeSource,
 )
 from custom_components.autoarm.helpers import AppHealthTracker, friendly_state
+from custom_components.autoarm.supernotify_api import supports_source
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -84,6 +85,16 @@ class Notifier:
                 return await self.text(f"changed_by_named_{kind}", name=source_name)
             return await self.text(f"changed_by_{kind}")
         return await self.text(f"changed_by_{source}")
+
+    @staticmethod
+    def _supernotify_source(source_name: str | None, source_entity_id: str | None) -> dict[str, Any]:
+        """Supernotify's source: Auto Arm as what sent it, and what caused the change as what it's about"""
+        origin: dict[str, str] = {}
+        if source_entity_id:
+            origin["entity_id"] = source_entity_id
+        if source_name:
+            origin["name"] = source_name
+        return {"caller": {"integration": DOMAIN}, **({"origin": origin} if origin else {})}
 
     async def _mobile_actions(
         self, actions: list[dict[str, Any]], state: AlarmControlPanelState | None
@@ -158,8 +169,6 @@ class Notifier:
             merged_profile["data"] = merged_profile_data
 
             data = merged_profile.get("data", {})
-            if "source" in data and data["source"] is None:
-                data["source"] = str(source)
             if "profile" in data and data["profile"] is None:
                 data["profile"] = selected_profile_name
             # a profile's own service wins, then the action chosen in the options, then the common profile's
@@ -167,6 +176,11 @@ class Notifier:
                 selected_profile.get(CONF_SERVICE) or self.notify_action or merged_profile.get(CONF_SERVICE)
             )
             supernotify_action: bool = notify_action == SUPERNOTIFY_ACTION
+            if supernotify_action and data.get("source") is None and await supports_source(self.hass):
+                # a source in a profile or the extra data is kept
+                data["source"] = self._supernotify_source(source_name, source_entity_id)
+            elif "source" in data and data["source"] is None:
+                data["source"] = str(source)
             if supernotify_action:
                 data.setdefault(CONF_ACTIONS, SUPERNOTIFY_MOBILE_ACTIONS)
                 # a priority in a profile or the extra data is kept

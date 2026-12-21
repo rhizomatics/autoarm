@@ -119,7 +119,9 @@ async def test_trigger_rejects_unknown_options(hass: HomeAssistant, options: dic
 def test_triggers_described_and_translated() -> None:
     """Each trigger has a triggers.yaml entry, and its name, description and fields are in en.json"""
     described: dict[str, Any] = load_yaml_dict("custom_components/autoarm/triggers.yaml")
-    translated: dict[str, Any] = json.loads(Path("custom_components/autoarm/translations/en.json").read_text())
+    translated: dict[str, Any] = json.loads(
+        Path("custom_components/autoarm/translations/en.json").read_text(encoding="utf-8")
+    )
     assert set(described) == set(TRIGGERS) == set(translated["triggers"])
     for key, description in described.items():
         assert set(description["fields"]) == set(translated["triggers"][key]["fields"])

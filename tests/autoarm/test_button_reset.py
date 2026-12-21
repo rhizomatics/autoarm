@@ -76,6 +76,7 @@ async def test_delayed_button_says_when(hass: HomeAssistant) -> None:
     notified = armer.notifier.notify.call_args.kwargs  # type: ignore
     assert notified["title"] == "Arm set to Armed away process starting"
     assert notified["message"] == "Alarm will be set to Armed away in 0:02:00"
+    assert notified["source_entity_id"] == AWAY_BUTTON
     armer.shutdown()
 
 
@@ -86,6 +87,7 @@ async def test_reset_button_answers_when_nothing_to_change(hass: HomeAssistant) 
 
     assert armer.notifier is not None
     assert armer.notifier.notify.call_args.kwargs["message"] == "Alarm reset, staying Armed home"  # type: ignore
+    assert armer.notifier.notify.call_args.kwargs["source_entity_id"] == RESET_BUTTON  # type: ignore
     armer.shutdown()
 
 
@@ -101,6 +103,7 @@ async def test_reset_button_change_of_state_notified_once(hass: HomeAssistant) -
     assert armer.armed_state() == AlarmControlPanelState.ARMED_HOME
     armer.notifier.notify.assert_called_once()  # type: ignore
     assert armer.notifier.notify.call_args.kwargs["to_state"] == AlarmControlPanelState.ARMED_HOME  # type: ignore
+    assert armer.notifier.notify.call_args.kwargs["source_entity_id"] == RESET_BUTTON  # type: ignore
     armer.shutdown()
 
 

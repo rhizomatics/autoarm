@@ -426,6 +426,8 @@ class TrackedCalendar:
                 from_state=self.armer.armed_state(),
                 message=message,
                 title=await self.armer.notifier.text("title_calendar_change"),
+                source_name=summary,
+                source_entity_id=self.entity_id,
             )
 
     def has_active_event(self) -> bool:
