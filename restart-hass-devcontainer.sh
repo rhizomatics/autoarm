@@ -5,7 +5,7 @@
 set -euo pipefail
 
 HA_CONFIG="${HA_CONFIG:-/home/vscode/ha-config}"
-HASS_BIN="${HASS_BIN:-/workspaces/autoarm/.devcontainer/.venv/bin/hass}"
+HASS_BIN="${HASS_BIN:-/home/vscode/.venv/bin/hass}"
 LOG="$HA_CONFIG/hass.log"
 
 echo "Stopping any running Home Assistant..."
