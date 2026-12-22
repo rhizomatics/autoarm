@@ -19,6 +19,7 @@ from custom_components.autoarm.const import (
     NOTIFY_COMMON,
     NOTIFY_PRIORITY_SOURCES,
     SUPERNOTIFY_ACTION,
+    SUPERNOTIFY_LEGACY_ACTION,
     SUPERNOTIFY_MOBILE_ACTIONS,
     ChangeSource,
 )
@@ -234,15 +235,17 @@ class Notifier:
                         "to_state": await self.state_name(to_state),
                         "changed_by": await self._changed_by(source, source_name, source_entity_id),
                     }
+                    message = await self.text("message_state_changed", **placeholders)
                     if self.next_change and (next_change := await self.next_change(to_state)):
+                        if notify_action in (SUPERNOTIFY_ACTION, SUPERNOTIFY_LEGACY_ACTION) and "message" not in data:
+                            # kept short for voice announcements, unless there's one in a profile or the extra data
+                            data.setdefault("spoken_message", message)
                         message = await self.text(
                             "message_state_changed_next",
                             **placeholders,
                             next_state=await self.state_name(next_change.state),
                             next_time=self._next_time(next_change.at),
                         )
-                    else:
-                        message = await self.text("message_state_changed", **placeholders)
                 else:
                     message = await self.text("message_operation_complete")
 

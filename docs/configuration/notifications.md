@@ -21,6 +21,8 @@ When a calendar event, Times of the Day sensor or Schedule has set the alarm for
 
 The date is given too if it's a day or more away. It presumes that whoever is home stays home, and whoever is out stays out, so it's an expectation rather than a promise. It's in notifications of changes made by hand as well, such as arming from the alarm panel during bedtime.
 
+With [Supernotify](#supernotify), voice announcements such as on Alexa devices leave this out and only say what has changed, as it's sent as a separate `spoken_message`. A `spoken_message` of your own, in the extra data or in Supernotify, is used instead.
+
 It's left out where it couldn't be relied on, or there's nothing to say:
 
 - No calendar event, sensor or Schedule is live, for example when the alarm was set by sunset or by everyone leaving

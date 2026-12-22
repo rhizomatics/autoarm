@@ -1,7 +1,9 @@
+import datetime as dt
 from collections.abc import Generator
 from typing import TYPE_CHECKING, Any
 from unittest.mock import AsyncMock, Mock, patch
 
+import homeassistant.util.dt as dt_util
 import pytest
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
 from homeassistant.const import EVENT_STATE_CHANGED
@@ -20,6 +22,7 @@ from custom_components.autoarm.const import (
     ChangeSource,
 )
 from custom_components.autoarm.helpers import AppHealthTracker
+from custom_components.autoarm.next_change import NextChange
 from custom_components.autoarm.notifier import Notifier
 from tests.ha_testing import MockConfigEntry
 
@@ -1182,3 +1185,67 @@ async def test_older_supernotify_not_sent_a_source(hass: HomeAssistant) -> None:
 
     assert calls[0]["source"] == ChangeSource.ALARM_PANEL
     assert calls[1]["source"] == ChangeSource.BUTTON
+
+
+EXPECTED_CHANGE = (
+    "Alarm state changed from Disarmed to Armed night by Button. Expected to change to Disarmed at 2099-10-13 07:00"
+)
+
+
+@pytest.mark.parametrize(
+    ("notify_action", "notify_data", "expected"),
+    [
+        ("supernotify.notify", {}, "Alarm state changed from Disarmed to Armed night by Button"),
+        ("notify.supernotify", {}, "Alarm state changed from Disarmed to Armed night by Button"),
+        ("supernotify.notify", {"spoken_message": "Night night"}, "Night night"),
+        # a message of the user's own is spoken as it is
+        ("supernotify.notify", {"message": "Alarm changed"}, None),
+        # not known to anything else
+        ("notify.mobile_app", {}, None),
+    ],
+)
+async def test_next_change_not_spoken(
+    hass: HomeAssistant, notify_action: str, notify_data: dict[str, Any], expected: str | None
+) -> None:
+    """Voice announcements by Supernotify are kept to what has changed"""
+    calls: list[dict[str, Any]] = []
+
+    async def handler(call: ServiceCall) -> None:
+        calls.append(dict(call.data))
+
+    domain, action = notify_action.split(".")
+    hass.services.async_register(domain, action, handler)
+    next_change = NextChange(
+        dt.datetime(2099, 10, 13, 7, tzinfo=dt_util.get_default_time_zone()), AlarmControlPanelState.DISARMED
+    )
+    notifier = Notifier(
+        {"backstop": {}},
+        hass,
+        Mock(spec=AppHealthTracker),
+        notify_action=notify_action,
+        notify_data=notify_data,
+        next_change=AsyncMock(return_value=next_change),
+    )
+
+    await notifier.notify(ChangeSource.BUTTON, AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_NIGHT)
+    await hass.async_block_till_done()
+
+    # data is nested for any action but supernotify.notify
+    data: dict[str, Any] = calls[0] if notify_action == "supernotify.notify" else calls[0].get("data", {})
+    assert data.get("spoken_message") == expected
+    assert calls[0]["message"] == notify_data.get("message", EXPECTED_CHANGE)
+
+
+async def test_no_spoken_message_without_a_next_change(hass: HomeAssistant) -> None:
+    calls = _supernotify_calls(hass)
+    notifier = Notifier(
+        {"backstop": {}},
+        hass,
+        Mock(spec=AppHealthTracker),
+        notify_action="supernotify.notify",
+        next_change=AsyncMock(return_value=None),
+    )
+
+    await notifier.notify(ChangeSource.BUTTON, AlarmControlPanelState.DISARMED, AlarmControlPanelState.ARMED_NIGHT)
+
+    assert "spoken_message" not in calls[0]
