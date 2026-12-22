@@ -1,4 +1,6 @@
+import datetime as dt
 import logging
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
@@ -6,6 +8,7 @@ from homeassistant.const import CONF_ACTION, CONF_ACTIONS, CONF_SERVICE, CONF_SO
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import translation
+from homeassistant.util import dt as dt_util
 
 from custom_components.autoarm.const import (
     ALARM_STATES,
@@ -20,6 +23,7 @@ from custom_components.autoarm.const import (
     ChangeSource,
 )
 from custom_components.autoarm.helpers import AppHealthTracker, friendly_state
+from custom_components.autoarm.next_change import NextChange
 from custom_components.autoarm.supernotify_api import supports_source
 
 _LOGGER = logging.getLogger(__name__)
@@ -38,6 +42,7 @@ class Notifier:
         notify_custom_target: list[str] | None = None,
         notify_deliveries: list[str] | None = None,
         notify_priorities: dict[str, str] | None = None,
+        next_change: Callable[[AlarmControlPanelState], Awaitable[NextChange | None]] | None = None,
     ) -> None:
         self.notify_profiles: dict[str, dict[str, Any]] = notify_profiles or {}
         self.hass: HomeAssistant = hass
@@ -50,6 +55,8 @@ class Notifier:
         self.notify_deliveries: list[str] = notify_deliveries or []
         # Supernotify priority for each kind of change, keyed as NOTIFY_PRIORITY_SOURCES
         self.notify_priorities: dict[str, str] = notify_priorities or {}
+        # when the alarm is next expected to change from a state, where that can be known
+        self.next_change: Callable[[AlarmControlPanelState], Awaitable[NextChange | None]] | None = next_change
         # extra service data configured via the options UI's ObjectSelector, lowest priority so
         # YAML profile data (common or per-profile) can still override individual keys
         self.notify_data: dict[str, Any] = notify_data or {}
@@ -85,6 +92,12 @@ class Notifier:
                 return await self.text(f"changed_by_named_{kind}", name=source_name)
             return await self.text(f"changed_by_{kind}")
         return await self.text(f"changed_by_{source}")
+
+    @staticmethod
+    def _next_time(at: dt.datetime) -> str:
+        """Local time, with the date if it's a day or more away"""
+        at = dt_util.as_local(at)
+        return f"{at:%H:%M}" if at - dt_util.now() < dt.timedelta(days=1) else f"{at:%Y-%m-%d %H:%M}"
 
     @staticmethod
     def _supernotify_source(source_name: str | None, source_entity_id: str | None) -> dict[str, Any]:
@@ -216,12 +229,20 @@ class Notifier:
                 )
             if message is None:
                 if from_state and to_state:
-                    message = await self.text(
-                        "message_state_changed",
-                        from_state=await self.state_name(from_state),
-                        to_state=await self.state_name(to_state),
-                        changed_by=await self._changed_by(source, source_name, source_entity_id),
-                    )
+                    placeholders: dict[str, str] = {
+                        "from_state": await self.state_name(from_state),
+                        "to_state": await self.state_name(to_state),
+                        "changed_by": await self._changed_by(source, source_name, source_entity_id),
+                    }
+                    if self.next_change and (next_change := await self.next_change(to_state)):
+                        message = await self.text(
+                            "message_state_changed_next",
+                            **placeholders,
+                            next_state=await self.state_name(next_change.state),
+                            next_time=self._next_time(next_change.at),
+                        )
+                    else:
+                        message = await self.text("message_state_changed", **placeholders)
                 else:
                     message = await self.text("message_operation_complete")
 

@@ -64,6 +64,7 @@ from homeassistant.helpers.reload import (
     async_integration_yaml_config,
 )
 from homeassistant.helpers.service import async_register_admin_service
+from homeassistant.helpers.sun import is_up
 from homeassistant.helpers.typing import ConfigType
 
 from custom_components.autoarm.hass_api import HomeAssistantAPI
@@ -192,6 +193,7 @@ from .helpers import (
     deobjectify,
     safe_state,
 )
+from .next_change import predict_next_change
 from .sentences import async_register_sentences
 from .state_action import async_track_state_action
 from .time_of_day import TrackedTimeOfDay, longest_gap
@@ -844,6 +846,7 @@ class AlarmArmer:
                 notify_custom_target,
                 notify_deliveries,
                 notify_priorities,
+                next_change=partial(predict_next_change, self),
             )
         else:
             self.notifier = None
@@ -920,6 +923,8 @@ class AlarmArmer:
         self.hass_api: HomeAssistantAPI = HomeAssistantAPI(hass)
         self.transitions: dict[AlarmControlPanelState, ConditionCheckerType] = {}
         self.transition_config: dict[str, dict[str, list[ConfigType]]] = transitions or {}
+        # the user's own conditions can depend on anything, so what they'll come to later can't be known
+        self.has_custom_transitions: bool = bool(transitions)
 
         self.interventions: list[Intervention] = []
         self.intervention_ttl: int = 60
@@ -1359,41 +1364,43 @@ class AlarmArmer:
         )
         return True
 
-    async def has_diurnal_calendar_event_today(self) -> bool:
-        """Is there a calendar event replacing day and night arming that starts, ends or spans today, on any calendar"""
-        today = dt_util.now().date()
+    async def has_diurnal_calendar_event(self, day: dt.date | None = None) -> bool:
+        """Is there a calendar event replacing day and night arming that starts, ends or spans the day, or else today"""
+        day = day or dt_util.now().date()
         for cal in self.calendars:
-            if await cal.has_event_on_day(today, DIURNAL_CALENDAR_STATES):
+            if await cal.has_event_on_day(day, DIURNAL_CALENDAR_STATES):
                 return True
         return False
 
-    async def sun_trigger_active(self, sunrise: bool) -> bool:
-        """Should a sunrise, or else a sunset, re-evaluate the armed state today"""
+    async def sun_trigger_active(self, sunrise: bool, day: dt.date | None = None) -> bool:
+        """Should a sunrise, or else a sunset, re-evaluate the armed state on the day, or else today"""
         trigger: str = self.sunrise_trigger if sunrise else self.sunset_trigger
         if trigger == TRIGGER_OFF:
             return False
         if trigger == TRIGGER_AUTO and self.calendars:
-            return not await self.has_diurnal_calendar_event_today()
+            return not await self.has_diurnal_calendar_event(day)
         return True
 
-    async def armed_night_programmed(self) -> bool:
-        """Is there a bedtime sensor or schedule, or a calendar event today, to set armed night"""
+    async def armed_night_programmed(self, day: dt.date | None = None) -> bool:
+        """Is there a bedtime sensor or schedule, or a calendar event on the day, or else today, to set armed night"""
         if self.has_bedtime:
             return True
-        today = dt_util.now().date()
+        day = day or dt_util.now().date()
         for cal in self.calendars:
-            if await cal.has_event_on_day(today, [AlarmControlPanelState.ARMED_NIGHT]):
+            if await cal.has_event_on_day(day, [AlarmControlPanelState.ARMED_NIGHT]):
                 return True
         return False
 
-    async def calendar_end_mode(self, ended_state: AlarmControlPanelState) -> str:
-        """What to do when a calendar event for this state ends, with no other event live, auto resolved"""
+    async def calendar_end_mode(self, ended_state: AlarmControlPanelState, day: dt.date | None = None) -> str:
+        """What to do when a calendar event for this state ends on the day, or else today, with no other live, auto resolved"""
         if ended_state == AlarmControlPanelState.DISARMED:
             end_mode = self.calendar_disarmed_end_mode
         else:
             end_mode = self.calendar_armed_end_mode
         if end_mode == NO_CAL_EVENT_MODE_AUTO:
-            if await self.sun_trigger_active(sunrise=True) or await self.sun_trigger_active(sunrise=False):
+            if await self.sun_trigger_active(sunrise=True, day=day) or await self.sun_trigger_active(
+                sunrise=False, day=day
+            ):
                 return NO_CAL_EVENT_MODE_AUTO_SUN
             return NO_CAL_EVENT_MODE_AUTO_OCCUPANCY
         return end_mode
@@ -1439,10 +1446,13 @@ class AlarmArmer:
     def is_sun_down(self) -> bool:
         return safe_state(self.hass.states.get("sun.sun")) == STATE_BELOW_HORIZON
 
-    def is_night(self) -> bool:
-        """Is it between evening and morning, which are sunset and sunrise kept within their earliest and latest times"""
-        sun_down: bool = self.is_sun_down()
-        now: dt.datetime = dt_util.now()
+    def is_night(self, at: dt.datetime | None = None) -> bool:
+        """Is it between evening and morning, which are sunset and sunrise kept within their earliest and latest times
+
+        For now, or else a local time still to come
+        """
+        sun_down: bool = self.is_sun_down() if at is None else not is_up(self.hass, dt_util.as_utc(at))
+        now: dt.datetime = at or dt_util.now()
         if self._has_sunset_passed_today(now):
             if sun_down:
                 # evening is still to come if the sun set before the earliest time
@@ -1707,7 +1717,6 @@ class AlarmArmer:
 
         A condition state stands in for the panel's own state in the conditions
         """
-        evaluated_state: AlarmControlPanelState | None = None
         active_calendar_event: TrackedCalendarEvent | None = self.active_calendar_event()
         night = self.is_night() if night is None else night
         condition_vars: ConditionVariables = ConditionVariables(
@@ -1724,6 +1733,11 @@ class AlarmArmer:
             programmed_bedtime=armed_night_programmed,
             occupied_after_bedtime=self.occupied_after_bedtime,
         )
+        return self.evaluate_transitions(condition_vars)
+
+    def evaluate_transitions(self, condition_vars: ConditionVariables) -> AlarmControlPanelState | None:
+        """First state with its transition conditions met"""
+        evaluated_state: AlarmControlPanelState | None = None
         for state, checker in self.transitions.items():
             if self.hass_api.evaluate_condition(checker, condition_vars):
                 _LOGGER.debug("AUTOARM Computed state as %s from condition", state)

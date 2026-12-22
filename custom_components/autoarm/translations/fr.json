@@ -600,6 +600,7 @@
         "title_state": "Alarme maintenant {state}",
         "title_panel_change": "Changement du panneau d'alarme",
         "message_state_changed": "État de l'alarme passé de {from_state} à {to_state} par {changed_by}",
+        "message_state_changed_next": "État de l'alarme passé de {from_state} à {to_state} par {changed_by}. Prochain passage prévu à {next_state} : {next_time}",
         "message_operation_complete": "Opération du panneau d'alarme terminée",
         "title_button_delay": "Passage à {state} en cours",
         "message_button_delay": "L'alarme passera à {state} dans {delay}",

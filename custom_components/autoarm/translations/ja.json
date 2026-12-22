@@ -600,6 +600,7 @@
         "title_state": "アラームは{state}になりました",
         "title_panel_change": "アラームパネルの変更",
         "message_state_changed": "アラームの状態が{changed_by}により{from_state}から{to_state}に変わりました",
+        "message_state_changed_next": "アラームの状態が{changed_by}により{from_state}から{to_state}に変わりました。{next_time}に{next_state}に変わる予定です",
         "message_operation_complete": "アラームパネルの操作が完了しました",
         "title_button_delay": "{state}への切り替えを開始します",
         "message_button_delay": "{delay}後にアラームを{state}にします",

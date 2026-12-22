@@ -447,6 +447,20 @@ class TrackedCalendar:
         events: list[CalendarEvent] = await self.calendar_entity.async_get_events(self.hass, start_dt, end_dt)
         return any(self.match_event(event.summary, event.description) in states for event in events)
 
+    async def has_other_event(
+        self, start: dt.datetime, end: dt.datetime, known: TrackedCalendarEvent | None = None
+    ) -> bool:
+        """Is there an event matching a state pattern in this time, other than the one known, tracked yet or not"""
+        if not self.enabled:
+            return False
+        events: list[CalendarEvent] = await self.calendar_entity.async_get_events(self.hass, start, end)
+        return any(
+            self.match_event(event.summary, event.description) is not None
+            and event.end_datetime_local > start
+            and (known is None or event != known.event)
+            for event in events
+        )
+
     async def last_event_ended_today(self) -> tuple[dt.datetime, AlarmControlPanelState] | None:
         """End time and state of the state-matching event that most recently ended today"""
         if not self.enabled:

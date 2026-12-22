@@ -6,6 +6,10 @@
   - Kept in Supernotify's archive, and usable in its conditions as `notification_source`
   - Needs Supernotify 2.22.0 or later
   - See [Supernotify Source](https://autoarm.rhizomatics.org.uk/configuration/notifications/#source)
+- **Next change in notifications**
+  - While a calendar event, Times of the Day sensor or Schedule is live, notifications say when the alarm is next expected to change, and to what, such as *Expected to change to Disarmed at 07:00*
+  - Presumes the same people stay home or away, and is left out where it couldn't be relied on, such as with overlapping events or your own transition conditions
+  - See [Next Change](https://autoarm.rhizomatics.org.uk/configuration/notifications/#next-change)
 ## 📝 Other changes
 - Built and tested against Home Assistant 2026.12.3
 

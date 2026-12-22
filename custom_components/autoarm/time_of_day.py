@@ -50,6 +50,24 @@ def longest_gap(periods: list[tuple[dt.timedelta, dt.timedelta]]) -> dt.timedelt
     return longest
 
 
+def next_boundary(periods: list[tuple[dt.timedelta, dt.timedelta]], now: dt.timedelta, on: bool) -> dt.timedelta | None:
+    """When the weekly periods next turn off if on, or else on, with periods that run on from each other as one
+
+    From the start of the week, so may be into the week after, and None if it never happens
+    """
+    fortnight = sorted((start + week, end + week) for week in (dt.timedelta(), WEEK) for start, end in periods)
+    if not on:
+        return next((start for start, _end in fortnight if start > now), None)
+    latest_end: dt.timedelta | None = next((end for start, end in fortnight if start <= now <= end), None)
+    if latest_end is None:
+        return None
+    for start, end in fortnight:
+        # a period to midnight ends a microsecond before it
+        if start <= latest_end + dt.timedelta.resolution:
+            latest_end = max(latest_end, end)
+    return latest_end if latest_end - now < WEEK else None
+
+
 class TrackedTimeOfDay:
     """Generate alarm state changes for a Home Assistant Times of the Day sensor or Schedule
 
@@ -105,6 +123,25 @@ class TrackedTimeOfDay:
             for period in schedule[name]
         ]
 
+    async def next_change(self) -> dt.datetime | None:
+        """When it's next due to turn off if on, or else on, or None if not known"""
+        if split_entity_id(self.entity_id)[0] != "schedule":
+            state: State | None = self.hass.states.get(self.entity_id)
+            next_update: str | None = state.attributes.get("next_update") if state else None
+            return dt_util.parse_datetime(next_update) if next_update else None
+        # a Schedule's own next event can be midnight, even where it carries straight on into the next day
+        periods = await self.schedule_periods()
+        if periods is None:
+            return None
+        now: dt.datetime = dt_util.now()
+        boundary = next_boundary(periods, _since_week_start(now.weekday(), now.time()), self.active)
+        if boundary is None:
+            return None
+        if boundary.microseconds:
+            boundary += dt.timedelta.resolution
+        week_start = dt.datetime.combine(now.date() - dt.timedelta(days=now.weekday()), dt.time())
+        return (week_start + boundary).replace(tzinfo=dt_util.get_default_time_zone())
+
     async def on_sensor_change(self, event: Event[EventStateChangedData]) -> None:
         new_state: State | None = event.data["new_state"]
         # a sensor that is off, unavailable or removed has no period
@@ -135,13 +172,8 @@ class TrackedTimeOfDay:
             context=context,
         )
 
-    async def end(self, context: Context) -> None:
-        _LOGGER.debug("AUTOARM Time of day %s no longer on", self.entity_id)
-        if self.armer.has_active_calendar_event():
-            _LOGGER.debug("AUTOARM No action on times of day end since calendar event active")
-            return
-        if await self.armer.resume_time_of_day(context):
-            return
+    def end_mode(self) -> str:
+        """What to do when the period ends, auto resolved"""
         if self.arming_state == AlarmControlPanelState.DISARMED:
             end_mode: str = self.armer.calendar_disarmed_end_mode
         else:
@@ -149,10 +181,19 @@ class TrackedTimeOfDay:
         if end_mode == NO_CAL_EVENT_MODE_AUTO:
             if self.arming_state == AlarmControlPanelState.ARMED_NIGHT:
                 # bedtime is followed by whatever occupancy and the sun have it as, which sunrise then re-evaluates
-                end_mode = NO_CAL_EVENT_MODE_AUTO_SUN
-            else:
-                # the period ends at a set time, so isn't left to be decided by whether the sun is up yet
-                end_mode = NO_CAL_EVENT_MODE_AUTO_OCCUPANCY
+                return NO_CAL_EVENT_MODE_AUTO_SUN
+            # the period ends at a set time, so isn't left to be decided by whether the sun is up yet
+            return NO_CAL_EVENT_MODE_AUTO_OCCUPANCY
+        return end_mode
+
+    async def end(self, context: Context) -> None:
+        _LOGGER.debug("AUTOARM Time of day %s no longer on", self.entity_id)
+        if self.armer.has_active_calendar_event():
+            _LOGGER.debug("AUTOARM No action on times of day end since calendar event active")
+            return
+        if await self.armer.resume_time_of_day(context):
+            return
+        end_mode: str = self.end_mode()
         change_context: dict[str, Any] = {
             "caller": "time_of_day.end",
             "entity_id": self.entity_id,

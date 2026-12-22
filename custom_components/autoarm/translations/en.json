@@ -600,6 +600,7 @@
         "title_state": "Alarm now {state}",
         "title_panel_change": "Alarm Panel Change",
         "message_state_changed": "Alarm state changed from {from_state} to {to_state} by {changed_by}",
+        "message_state_changed_next": "Alarm state changed from {from_state} to {to_state} by {changed_by}. Expected to change to {next_state} at {next_time}",
         "message_operation_complete": "Alarm control panel operation complete",
         "title_button_delay": "Arm set to {state} process starting",
         "message_button_delay": "Alarm will be set to {state} in {delay}",

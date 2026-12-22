@@ -13,6 +13,24 @@ Two notifications are sent:
 - Alarm status has changed, by any means
 - A button has been pressed, and the arm status will be actioned with a few seconds delay
 
+### Next Change
+
+When a calendar event, Times of the Day sensor or Schedule has set the alarm for a while, the notification also says what's expected to happen when it ends:
+
+> Alarm state changed from Armed home to Armed night by Bedtime schedule. Expected to change to Disarmed at 07:00
+
+The date is given too if it's a day or more away. It presumes that whoever is home stays home, and whoever is out stays out, so it's an expectation rather than a promise. It's in notifications of changes made by hand as well, such as arming from the alarm panel during bedtime.
+
+It's left out where it couldn't be relied on, or there's nothing to say:
+
+- No calendar event, sensor or Schedule is live, for example when the alarm was set by sunset or by everyone leaving
+- The alarm will stay as it is when the event or period ends
+- Another calendar event, sensor or Schedule overlaps, or is due to start first
+- It's the last day of an away or vacation event, which someone coming home would end early
+- Your own [transition conditions](./advanced/rules_engine.md) would decide what comes next
+- A delayed change, such as from a button, is still on its way
+- A calendar can't be read, or takes more than two seconds
+
 ### Basic Notification
 
 If Supernotify is not installed then only the standard Home Assistant [Send Message](https://www.home-assistant.io/actions/notify.send_message/) is supported, which offers only a *message* to a configured *Notify Entity*.

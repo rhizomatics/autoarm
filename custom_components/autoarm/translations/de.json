@@ -600,6 +600,7 @@
         "title_state": "Alarm jetzt {state}",
         "title_panel_change": "Änderung an der Alarmzentrale",
         "message_state_changed": "Alarmzustand von {from_state} zu {to_state} geändert durch {changed_by}",
+        "message_state_changed_next": "Alarmzustand von {from_state} zu {to_state} geändert durch {changed_by}. Voraussichtlicher Wechsel zu {next_state}: {next_time}",
         "message_operation_complete": "Vorgang an der Alarmzentrale abgeschlossen",
         "title_button_delay": "Wechsel zu {state} wird gestartet",
         "message_button_delay": "Alarm wird in {delay} auf {state} gesetzt",
