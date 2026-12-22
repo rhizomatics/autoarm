@@ -600,6 +600,7 @@
         "title_state": "警报现为{state}",
         "title_panel_change": "警报面板变更",
         "message_state_changed": "警报状态已由{changed_by}从{from_state}更改为{to_state}",
+        "message_state_changed_next": "警报状态已由{changed_by}从{from_state}更改为{to_state}。预计将于{next_time}更改为{next_state}",
         "message_operation_complete": "警报控制面板操作完成",
         "title_button_delay": "开始切换到{state}",
         "message_button_delay": "警报将在{delay}后设为{state}",

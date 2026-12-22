@@ -600,6 +600,7 @@
         "title_state": "अलार्म अब {state}",
         "title_panel_change": "अलार्म पैनल में बदलाव",
         "message_state_changed": "अलार्म की स्थिति {changed_by} द्वारा {from_state} से {to_state} में बदली गई",
+        "message_state_changed_next": "अलार्म की स्थिति {changed_by} द्वारा {from_state} से {to_state} में बदली गई। {next_time} पर {next_state} में बदलने की उम्मीद है",
         "message_operation_complete": "अलार्म कंट्रोल पैनल की कार्रवाई पूरी हुई",
         "title_button_delay": "{state} पर बदलना शुरू हो रहा है",
         "message_button_delay": "अलार्म {delay} में {state} पर सेट होगा",

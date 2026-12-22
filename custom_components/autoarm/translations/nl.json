@@ -600,6 +600,7 @@
         "title_state": "Alarm nu {state}",
         "title_panel_change": "Wijziging alarmpaneel",
         "message_state_changed": "Alarmstatus gewijzigd van {from_state} naar {to_state} door {changed_by}",
+        "message_state_changed_next": "Alarmstatus gewijzigd van {from_state} naar {to_state} door {changed_by}. Verwachte wijziging naar {next_state}: {next_time}",
         "message_operation_complete": "Bewerking alarmpaneel voltooid",
         "title_button_delay": "Overschakelen naar {state} gestart",
         "message_button_delay": "Alarm wordt over {delay} op {state} gezet",
