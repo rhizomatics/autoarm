@@ -6,6 +6,8 @@
   - Kept in Supernotify's archive, and usable in its conditions as `notification_source`
   - Needs Supernotify 2.22.0 or later
   - See [Supernotify Source](https://autoarm.rhizomatics.org.uk/configuration/notifications/#source)
+## 📝 Other changes
+- Built and tested against Home Assistant 2026.12.3
 
 # 2.4.0
 
