@@ -97,6 +97,7 @@ NOTIFY_DEF_SCHEMA = vol.Schema({
 
 
 SUPERNOTIFY_ACTION = "supernotify.notify"
+SUPERNOTIFY_LEGACY_ACTION = "notify.supernotify"
 SUPERNOTIFY_PRIORITIES: list[str] = ["critical", "high", "medium", "low", "minimum"]
 # titles are translated when sent, from the mobile_action selector in translations json
 SUPERNOTIFY_MOBILE_ACTIONS: list[dict[str, str]] = [
