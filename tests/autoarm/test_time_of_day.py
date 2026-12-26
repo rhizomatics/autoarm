@@ -2,13 +2,13 @@ import asyncio
 import datetime as dt
 from collections.abc import Generator
 from typing import TYPE_CHECKING, Any
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import homeassistant.util.dt as dt_util
 import pytest
 from homeassistant.components.alarm_control_panel.const import AlarmControlPanelState
 from homeassistant.components.calendar import CalendarEntity
-from homeassistant.core import HomeAssistant, State
+from homeassistant.core import Context, HomeAssistant, State
 
 from custom_components.autoarm.config_flow import (
     CONF_CALENDAR_ARMED_END_MODE,
@@ -29,6 +29,7 @@ from custom_components.autoarm.const import (
     ChangeSource,
 )
 from custom_components.autoarm.notifier import Notifier
+from custom_components.autoarm.time_of_day import TrackedTimeOfDay, _since_week_start
 from tests.ha_testing import MockConfigEntry
 
 if TYPE_CHECKING:
@@ -543,3 +544,57 @@ async def test_bedtime_in_status_state_change_and_conditions(
     for calendar in armer.calendars:
         await calendar.match_events()
     assert armer.is_bedtime()
+
+
+# TrackedTimeOfDay on its own, with a stand-in armer, for the paths the end-to-end tests above don't reach
+
+
+def _tracked(hass: HomeAssistant, entity_id: str, arming_state: AlarmControlPanelState) -> Any:
+    armer = MagicMock()
+    armer.has_active_calendar_event.return_value = False
+    armer.resume_time_of_day = AsyncMock(return_value=False)
+    armer.arm = AsyncMock()
+    armer.calendar_armed_end_mode = "auto"
+    armer.calendar_disarmed_end_mode = "auto"
+    return TrackedTimeOfDay(entity_id, arming_state, armer, hass)
+
+
+async def test_next_change_unreadable_schedule(hass: HomeAssistant) -> None:
+    tod = _tracked(hass, "schedule.bedtime", AlarmControlPanelState.ARMED_NIGHT)
+    with patch.object(tod, "schedule_periods", AsyncMock(return_value=None)):
+        assert await tod.next_change() is None
+
+
+async def test_next_change_empty_schedule(hass: HomeAssistant) -> None:
+    tod = _tracked(hass, "schedule.bedtime", AlarmControlPanelState.ARMED_NIGHT)
+    with patch.object(tod, "schedule_periods", AsyncMock(return_value=[])):
+        assert await tod.next_change() is None
+
+
+async def test_next_change_rounds_a_period_to_midnight_up(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
+    freezer.move_to("2026-12-14T10:00:00+00:00")
+    now = dt_util.now()
+    since = _since_week_start(now.weekday(), now.time())
+    tod = _tracked(hass, "schedule.bedtime", AlarmControlPanelState.ARMED_NIGHT)
+    tod.active = True
+    # a period ending a microsecond before the hour, as one to midnight does, ends on the hour
+    periods = [(since - dt.timedelta(hours=1), since + dt.timedelta(hours=1) - dt.timedelta.resolution)]
+    with patch.object(tod, "schedule_periods", AsyncMock(return_value=periods)):
+        assert await tod.next_change() == now + dt.timedelta(hours=1)
+
+
+async def test_disarmed_period_ends_by_its_own_end_mode(hass: HomeAssistant) -> None:
+    tod = _tracked(hass, "binary_sensor.daytime", AlarmControlPanelState.DISARMED)
+    tod.armer.calendar_armed_end_mode = "armed_away"
+    tod.armer.calendar_disarmed_end_mode = "manual"
+    assert tod.end_mode() == "manual"
+
+
+async def test_period_ending_arms_by_occupancy(hass: HomeAssistant) -> None:
+    tod = _tracked(hass, "binary_sensor.daytime", AlarmControlPanelState.ARMED_HOME)
+    tod.armer.occupancy_end_state.return_value = AlarmControlPanelState.ARMED_AWAY
+    await tod.end(Context())
+
+    tod.armer.occupancy_end_state.assert_called_once_with(AlarmControlPanelState.ARMED_HOME)
+    assert tod.armer.arm.await_args.args[0] == AlarmControlPanelState.ARMED_AWAY
+    assert tod.armer.arm.await_args.kwargs["source"] == ChangeSource.TOD
