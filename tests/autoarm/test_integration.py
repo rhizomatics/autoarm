@@ -6,7 +6,10 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
-from homeassistant.components.alarm_control_panel.const import ATTR_CHANGED_BY, AlarmControlPanelState
+from homeassistant.components.alarm_control_panel.const import (
+    AlarmControlPanelEntityStateAttribute,
+    AlarmControlPanelState,
+)
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_CONDITIONS, CONF_DELAY_TIME, CONF_ENTITY_ID
 from homeassistant.core import Context, Event, HomeAssistant, ServiceCall, callback
@@ -210,7 +213,7 @@ async def test_direct_on_panel_change_ignores_autoarm_generated_event(hass: Home
     assert hass.states.get("sensor.autoarm_last_intervention").state == "button"  # type: ignore
     panel_entity = hass.states.get("alarm_panel.testing")
     assert panel_entity is not None
-    assert panel_entity.attributes[ATTR_CHANGED_BY] == "autoarm.button"
+    assert panel_entity.attributes[AlarmControlPanelEntityStateAttribute.CHANGED_BY] == "autoarm.button"
 
     hass.states.async_set("alarm_panel.testing", "armed_vacation")
     await hass.async_block_till_done()

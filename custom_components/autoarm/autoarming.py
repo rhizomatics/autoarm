@@ -10,12 +10,11 @@ from typing import TYPE_CHECKING, Any, cast
 
 import homeassistant.util.dt as dt_util
 from homeassistant.components.alarm_control_panel import CONF_DEFAULT_CODE
+from homeassistant.components.alarm_control_panel.const import DOMAIN as ALARM_PANEL_DOMAIN
 from homeassistant.components.alarm_control_panel.const import (
-    ATTR_CHANGED_BY,
-    ATTR_CODE_ARM_REQUIRED,
+    AlarmControlPanelEntityStateAttribute,
     AlarmControlPanelState,
 )
-from homeassistant.components.alarm_control_panel.const import DOMAIN as ALARM_PANEL_DOMAIN
 from homeassistant.components.calendar.const import DOMAIN as CALENDAR_DOMAIN
 from homeassistant.components.sun.const import STATE_BELOW_HORIZON
 from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry
@@ -1031,7 +1030,10 @@ class AlarmArmer:
         panel: State | None = self.hass.states.get(self.alarm_panel)
         if panel is None:
             return
-        wants_code: bool = bool(panel.attributes.get(ATTR_CODE_ARM_REQUIRED) or panel.attributes.get(ATTR_CODE_FORMAT))
+        wants_code: bool = bool(
+            panel.attributes.get(AlarmControlPanelEntityStateAttribute.CODE_ARM_REQUIRED)
+            or panel.attributes.get(ATTR_CODE_FORMAT)
+        )
         if self.use_alarm_service and wants_code and not self._panel_code and not self.panel_default_code():
             self.hass_api.raise_issue(PANEL_CODE_ISSUE, PANEL_CODE_ISSUE, {"panel": self.alarm_panel})
         else:
@@ -1870,7 +1872,7 @@ class AlarmArmer:
                     attrs: dict[str, Any] = {}
                     if panel_state:
                         attrs.update(panel_state.attributes)
-                    attrs[ATTR_CHANGED_BY] = f"{DOMAIN}.{source}"
+                    attrs[AlarmControlPanelEntityStateAttribute.CHANGED_BY] = f"{DOMAIN}.{source}"
                     self.hass.states.async_set(
                         entity_id=self.alarm_panel,
                         new_state=str(arming_state),
@@ -2285,7 +2287,7 @@ class AlarmArmer:
                 _LOGGER.debug("AUTOARM Panel Change via service (ignored): %s: %s-->%s", entity_id, old, new)
                 return
         if new_attributes:
-            changed_by = new_attributes.get(ATTR_CHANGED_BY)
+            changed_by = new_attributes.get(AlarmControlPanelEntityStateAttribute.CHANGED_BY)
             if changed_by and changed_by.startswith(f"{DOMAIN}."):
                 _LOGGER.debug(
                     "AUTOARM Panel Change Ignored: %s,%s: %s-->%s",
