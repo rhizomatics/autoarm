@@ -1,11 +1,9 @@
 name: CI
 
 on:
-  push:
-    branches: ["main"]
   pull_request:
     branches: ["main"]
-  # the release workflow runs this on the tag before building
+  # deploy.yml runs this on main before publishing, and the release workflow on the tag before building
   workflow_call:
 
 permissions:
@@ -133,3 +131,12 @@ jobs:
         with:
           name: pytest-results-${{ matrix.python-version }}-ha${{ matrix.ha-version }}
           path: junit/test-results-${{ matrix.python-version }}-ha${{ matrix.ha-version }}.xml
+
+      - name: Keep the test results for deploy.yml's badges
+        if: ${{ always() && !matrix.ha-override }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: |
+            coverage.xml
+            junit/test-results-${{ matrix.python-version }}-ha${{ matrix.ha-version }}.xml
