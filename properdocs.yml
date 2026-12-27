@@ -37,6 +37,14 @@ theme:
 plugins:
   - search
   - autorefs
+  # moved pages keep their old addresses, linked from earlier releases' READMEs and changelogs
+  - redirects:
+      redirect_maps:
+        configuration/advanced_config.md: configuration/advanced/advanced_config.md
+        configuration/examples/recommended_recipe.md: configuration/recommended_recipe.md
+        configuration/examples/typical.md: configuration/options.md
+        developer/design/design_principles.md: developer/design_principles.md
+        developer/roadmap.md: help/roadmap.md
   - pagetree
   - meta-descriptions
   - tags
@@ -108,8 +116,12 @@ hooks:
   - docs_hooks/child_pills.py
   - docs_hooks/external_links.py
   - docs_hooks/serve_link_check.py
+  - docs_hooks/root_includes.py
 
 watch:
+  # included by root_includes.py
+  - README.md
+  - CHANGELOG.md
   - custom_components/autoarm
 
 markdown_extensions:

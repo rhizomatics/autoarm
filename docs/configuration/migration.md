@@ -1,3 +1,8 @@
+---
+icon: material/swap-horizontal
+description: Which settings moved from YAML to the UI, how existing YAML is migrated, and cleaning it up afterwards
+---
+
 # Migration Guide
 
 ## What Changed

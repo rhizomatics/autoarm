@@ -1,3 +1,8 @@
+---
+icon: material/delete-outline
+description: Removing Auto Arm and uninstalling it, from the Marketplace or by hand
+---
+
 # Removing Auto Arm
 
 ## Remove the Integration Entry

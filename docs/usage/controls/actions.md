@@ -1,5 +1,6 @@
 ---
 description: Actions offered by AutoArm
+icon: material/play-box-outline
 ---
 
 # Actions

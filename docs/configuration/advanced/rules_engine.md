@@ -1,5 +1,6 @@
 ---
 description: Overriding the built in rules engine using Home Assistant condition logic in YAML configuration
+icon: material/state-machine
 ---
 
 # Rules Engine

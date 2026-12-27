@@ -1,3 +1,8 @@
+---
+icon: material/calendar-clock-outline
+description: Arming and disarming by calendar events, and how events are matched to alarm states
+---
+
 # Calendars
 
 !!! note "Configuration split"

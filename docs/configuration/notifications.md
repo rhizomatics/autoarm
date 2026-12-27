@@ -1,6 +1,7 @@
 ---
 title: Notifications
 description: Setting up, configuring, tuning and using notifications for changes to alarm state
+icon: material/bell-cog-outline
 ---
 # Notifications
 

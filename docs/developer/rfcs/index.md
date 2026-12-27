@@ -1,6 +1,7 @@
 ---
 title: Development RFCs
 description: Requests for Comments on proposed AutoArm designs
+icon: material/message-draw
 ---
 # Requests for Comments
 

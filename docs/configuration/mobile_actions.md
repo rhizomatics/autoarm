@@ -1,3 +1,8 @@
+---
+icon: material/gesture-tap-button
+description: The notification actions that arm, disarm or reset the alarm, who can use them, and adding them to notifications
+---
+
 # Mobile Actions
 
 Auto Arm listens out for the result of [Actionable Notifications](https://companion.home-assistant.io/docs/notifications/actionable-notifications/) with the following `action` values:
