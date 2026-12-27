@@ -6,6 +6,7 @@ tags:
 - ai
 - llm
 - chat
+icon: material/microphone-message
 ---
 
 # Voice and Chat Assistants

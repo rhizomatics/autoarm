@@ -1,3 +1,8 @@
+---
+icon: material/cog-outline
+description: Rate limits, what happens when an event ends, and other settings few homes need
+---
+
 # Advanced Configuration
 
 !!! note

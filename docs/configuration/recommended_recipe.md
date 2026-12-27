@@ -1,3 +1,8 @@
+---
+icon: material/silverware-fork-knife
+description: A simple setup, with no YAML, for a home that's lived in most days
+---
+
 # Recommended Recipe
 
 A simple standard setup for a home that's lived in most days, with no YAML:

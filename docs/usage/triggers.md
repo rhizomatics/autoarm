@@ -1,5 +1,6 @@
 ---
 description: Run your own automations when Auto Arm changes the alarm state
+icon: material/lightning-bolt
 ---
 
 # Automation Triggers

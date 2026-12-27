@@ -1,5 +1,6 @@
 ---
 description: Controlling diurnal activities, using the sun integration or standard helpers
+icon: material/theme-light-dark
 ---
 
 ## Diurnal Control

@@ -1,5 +1,6 @@
 ---
 description: Using physical buttons, like Zigbee, 433Mhz etc - to control alarm state
+icon: material/gesture-tap
 ---
 
 ## Physical Button Control

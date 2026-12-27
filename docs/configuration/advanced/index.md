@@ -1,6 +1,7 @@
 ---
 description: Advanced configuration, using YAML and including now deprecated config.
+icon: material/tune-variant
 ---
 # Advanced Configuration
 
-{{ pagetree(siblings) }}
+{{ child_pills }}

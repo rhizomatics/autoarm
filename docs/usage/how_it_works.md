@@ -10,6 +10,7 @@ tags:
 - button
 - presence
 - mobile_actions
+icon: material/cogs
 ---
 # Automated Arming - How it Works
 

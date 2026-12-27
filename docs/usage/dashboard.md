@@ -1,5 +1,6 @@
 ---
 description: The Auto Arm dashboard, showing the alarm panel and what Auto Arm is doing with it
+icon: material/view-dashboard-outline
 ---
 
 # Dashboard

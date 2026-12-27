@@ -1,3 +1,8 @@
+---
+icon: material/shield-home
+description: Having Auto Arm create an alarm panel, or creating one yourself, and how Auto Arm changes it
+---
+
 # Create an Alarm Panel
 
 If you don't already have an alarm panel, Auto Arm can create one for you. When there's no alarm panel at all,

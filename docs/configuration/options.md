@@ -1,3 +1,8 @@
+---
+icon: material/application-settings
+description: Every option, and whether it's set in the UI or in YAML
+---
+
 # Options
 
 All of the configuration options, and where to find them.

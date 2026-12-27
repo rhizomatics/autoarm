@@ -1,3 +1,8 @@
+---
+icon: simple/frigate
+description: Switching the Frigate profile as the alarm state changes, such as recording only while armed away
+---
+
 # Frigate Profile Switching
 
 Auto Arm can switch the active [Frigate Profile](https://docs.frigate.video/configuration/profiles/) as the

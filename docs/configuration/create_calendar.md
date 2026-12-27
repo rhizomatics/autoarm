@@ -1,3 +1,8 @@
+---
+icon: material/calendar-plus
+description: Creating a Home Assistant calendar to arm and disarm the alarm by, if there isn't one already
+---
+
 # Create a Calendar
 
 This *How To* will show you how to create a new calendar dedicated for controlling alarm control panel state.
