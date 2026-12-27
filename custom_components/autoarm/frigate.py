@@ -6,8 +6,8 @@ See https://docs.frigate.video/configuration/profiles/
 import logging
 from collections.abc import Callable
 
-from homeassistant.components.select.const import ATTR_OPTIONS
 from homeassistant.components.select.const import DOMAIN as SELECT_DOMAIN
+from homeassistant.components.select.const import SelectEntityCapabilityAttribute
 from homeassistant.const import ATTR_ENTITY_ID, ATTR_OPTION, SERVICE_SELECT_OPTION, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import Context, Event, EventStateChangedData, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -46,7 +46,7 @@ def frigate_profiles(hass: HomeAssistant, profile_select: str | None) -> list[st
             p
             for entity_id in selects
             if (state := hass.states.get(entity_id))
-            for p in state.attributes.get(ATTR_OPTIONS, [])
+            for p in state.attributes.get(SelectEntityCapabilityAttribute.OPTIONS, [])
             if p != FRIGATE_NO_PROFILE
         )
     )
@@ -71,7 +71,7 @@ async def async_track_frigate_profile(
             or select.state in (STATE_UNAVAILABLE, STATE_UNKNOWN)
         ):
             return
-        available: list[str] = select.attributes.get(ATTR_OPTIONS, [])
+        available: list[str] = select.attributes.get(SelectEntityCapabilityAttribute.OPTIONS, [])
         profile = (
             profiles[panel.state]
             if panel.state in profiles

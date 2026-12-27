@@ -1,3 +1,8 @@
+# 2.5.1
+
+## 📝 Other changes
+- No warnings in Home Assistant's log, from 2027.1, about deprecated constants of the alarm control panel and select integrations
+
 # 2.5.0
 
 ## ✨ Enhancements
