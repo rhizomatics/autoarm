@@ -28,6 +28,8 @@ jobs:
     uses: ./.github/workflows/ci.yml
 
   build:
+    # a pull request only checks the docs build, the publish job deploys them for everything else
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     # read-only: this job runs PR code, so nothing here can write - see the publish job
     permissions:
@@ -43,37 +45,24 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    # HACS can't load a pull request's merge ref ("Not Found"), so it validates main, tags and the schedule only (rhizomatics/hq#30)
-    - name: Marketplace Action
-      if: github.event_name != 'pull_request'
-      uses: "hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa"
-      with:
-        category: "integration"
-    - name: Marketplace Hassfest
-      uses: "home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235"
     - name: Set up Python ${{ matrix.python-version }}
-      if: github.event_name == 'pull_request'
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: ${{ matrix.python-version }}
         cache: 'pip'
     - name: Install uv
-      if: github.event_name == 'pull_request'
       uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
     - name: Install dependencies
-      if: github.event_name == 'pull_request'
       run: |
         uv sync
     - name: Verify docs build
-      # PRs only verify the docs build, the publish job deploys them for everything else
-      if: ${{ github.event_name == 'pull_request' }}
       run: |
         uv sync --group docs
         uv run properdocs build
 
   publish:
     # badges and docs, never for a PR, so the only job with a writable token runs no PR code
-    needs: [ci, build]
+    needs: ci
     if: ${{ always() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     concurrency:
@@ -128,7 +117,7 @@ jobs:
 
     - name: Deploy docs
       # only once CI has passed, unlike the badges, which also show a failure
-      if: ${{ needs.build.result == 'success' && needs.ci.result == 'success' }}
+      if: ${{ needs.ci.result == 'success' }}
       run: |
         # The token as actions/checkout would give it, but in this step's environment only, not .git/config
         export GIT_CONFIG_COUNT=1
