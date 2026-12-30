@@ -18,23 +18,29 @@ repos:
         args: [--unsafe]
     -   id: end-of-file-fixer
     -   id: trailing-whitespace
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
-
+  # ruff, ty and codespell from mise.toml, and mypy from uv.lock, rather than versions of their own,
+  # so they follow the same release cooldowns, and run as in CI (hq policies/project_standards.md)
+  - repo: local
     hooks:
-     # Run the linter.
-      - id: ruff
-        args: [ --fix ]
-      # Run the formatter.
+      - id: ruff-check
+        name: ruff check
+        entry: ruff check --force-exclude --fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
       - id: ruff-format
-  - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.3
-    hooks:
+        name: ruff format
+        entry: ruff format --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
       - id: codespell
-        args:
-          - --ignore-words-list=hass,alot,NotIn,datas,dof,dur,farenheit,hist,iff,ines,ist,lightsensor,mut,nd,pres,referer,ser,serie,te,technik,ue,uint,visability,wan,wanna,withing,arbitre
-          - --skip="./.*,*.csv,*.json"
-          - --quiet-level=2
+        name: codespell
+        # settings in [tool.codespell] in pyproject.toml, as for CI
+        entry: codespell
+        language: system
+        types: [text]
+        exclude: ^(README\.[a-z]{2}(-[A-Za-z]+)?\.md|docs/[a-z]{2}(-[A-Za-z]+)?/.+\.md)$
         exclude_types: [csv, json]
   - repo: https://github.com/PyCQA/bandit
     rev: '1.9.4'
@@ -53,12 +59,13 @@ repos:
         types_or: [python, pyi]
         require_serial: true
         exclude: docgen/.*\.py
-  - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v1.4.0
-    hooks:
       - id: ty
-        # docs group for docgen's bs4
-        args: [--isolated, --no-python-downloads, --group, docs]
+        name: ty check
+        # the whole project, with the docs group for docgen's bs4, as in CI
+        entry: uv run --frozen --group docs ty check
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
   - repo: https://github.com/sirosen/texthooks
     rev: 1.0.0
     hooks:

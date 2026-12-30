@@ -19,9 +19,8 @@ dev=[
     "pytest-mock",
     "pytest-xdist",
     "pytest-icdiff",
-    "ruff",
+    # ruff, ty, codespell and prek come from mise.toml, not here
     "mypy",
-    "codespell",
     "genbadge[all]", # hass compatibility
     "pytest-timeout>=2.4.0,<3.0.0",
 ]
