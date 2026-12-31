@@ -1,3 +1,8 @@
+# 2.5.2
+
+## 🐛 Bug fixes
+- **Create an alarm panel for me** works in setup with Home Assistant 2027.1, which rearranged the Template alarm panel's own setup form
+
 # 2.5.1
 
 ## 📝 Other changes
