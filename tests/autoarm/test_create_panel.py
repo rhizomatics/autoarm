@@ -5,10 +5,12 @@ from unittest.mock import patch
 
 from homeassistant.components.alarm_control_panel import AlarmControlPanelEntityFeature
 from homeassistant.config_entries import SOURCE_USER
+from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant
-from homeassistant.data_entry_flow import FlowResultType, UnknownHandler
+from homeassistant.data_entry_flow import FlowResultType, UnknownHandler, section
 
-from custom_components.autoarm.config_flow import CONF_CREATE_ALARM_PANEL
+from custom_components.autoarm.compat import vol
+from custom_components.autoarm.config_flow import CONF_CREATE_ALARM_PANEL, _nest_in_sections
 from custom_components.autoarm.const import CONF_ALARM_PANEL, DOMAIN, YAML_DATA_KEY
 
 CREATED_PANEL = "alarm_control_panel.home_alarm"
@@ -61,6 +63,34 @@ async def test_created_panel_changes_state_without_a_code(hass: HomeAssistant, m
         state = hass.states.get(CREATED_PANEL)
         assert state is not None
         assert state.state == expected
+
+
+def test_template_panel_fields_put_in_the_sections_of_its_form() -> None:
+    """Home Assistant 2027.1 has arm actions and code settings in sections, and refuses them outside of those"""
+    schema = vol.Schema({
+        vol.Required("name"): str,
+        vol.Optional("disarm"): list,
+        vol.Optional("arm_actions"): section(vol.Schema({vol.Optional("arm_away"): list})),
+        vol.Optional("code_options"): section(vol.Schema({vol.Optional("code_arm_required", default=True): bool})),
+        vol.Optional("additional_options"): section(vol.Schema({vol.Optional("availability"): str})),
+    })
+
+    nested = _nest_in_sections(schema, {"name": "Home Alarm", "disarm": [], "arm_away": [], "code_arm_required": False})
+
+    assert nested == {
+        "name": "Home Alarm",
+        "disarm": [],
+        "arm_actions": {"arm_away": []},
+        "code_options": {"code_arm_required": False},
+    }
+    assert schema(nested)["code_options"] == {"code_arm_required": False}
+
+
+def test_template_panel_fields_left_alone_without_sections() -> None:
+    values = {"name": "Home Alarm", "arm_away": []}
+
+    assert _nest_in_sections(vol.Schema({vol.Required("name"): str, vol.Optional("arm_away"): list}), values) == values
+    assert _nest_in_sections(None, values) == values
 
 
 async def test_advanced_setup_creates_template_panel(hass: HomeAssistant, mock_notify: Any) -> None:
@@ -135,7 +165,7 @@ async def test_template_form_not_accepted_is_abandoned(hass: HomeAssistant, mock
     real_configure = hass.config_entries.flow.async_configure
 
     async def configure(flow_id: str, user_input: dict[str, Any] | None = None) -> Any:
-        if user_input and "code_format" in user_input:
+        if user_input and CONF_NAME in user_input:
             # as if the Template form wanted something else
             return {"type": FlowResultType.FORM, "flow_id": flow_id, "errors": {"name": "required"}}
         return await real_configure(flow_id, user_input)

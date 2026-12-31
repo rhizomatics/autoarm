@@ -15,13 +15,14 @@ changed there, and it stays if Auto Arm is removed.
 
 To create one yourself instead, go to **Settings** > **Devices & Services** > **Helpers** > **Create Helper** >
 **Template** > **Alarm control panel**, give it a name, turn off **Code arm required** and set **Code format** to
-*No code format*. Otherwise the panel wants a code, which Auto Arm then needs too, see
-[Panels That Need a Code](#panels-that-need-a-code).
+*No code format*, both under **Code** from Home Assistant 2027.1. Otherwise the panel wants a code, which Auto Arm
+then needs too, see [Panels That Need a Code](#panels-that-need-a-code).
 
-A Template panel only accepts the arm modes it has an action for, such as **Actions on arm away**, so one made with no
-actions can't be armed through its actions, which is how Auto Arm changes it. The panel Auto Arm creates has an
-action for each mode that does nothing, leaving the panel to keep the state. For one made yourself, either give it
-actions, or turn off **Change state using the alarm panel's actions**, see
+A Template panel only accepts the arm modes it has an action for, such as **Actions on arm away** (under
+**Arm actions** from Home Assistant 2027.1), so one made with no actions can't be armed through its actions, which is
+how Auto Arm changes it. The panel Auto Arm creates has an action for each mode that does nothing, leaving the panel
+to keep the state. For one made yourself, either give it actions, or turn off **Change state using the alarm panel's
+actions**, see
 [How Auto Arm Changes the Panel](#how-auto-arm-changes-the-panel).
 
 A *manual* panel works as well, set up in YAML. Auto Arm has its own delay time handling for buttons, so it's best

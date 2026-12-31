@@ -1,21 +1,21 @@
+import datetime as dt
+import re
 from collections.abc import AsyncGenerator, Generator
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any, override
 from unittest.mock import Mock, patch
+from uuid import uuid4
 
 import pytest
 from homeassistant.components.alarm_control_panel.const import DOMAIN as ALARM_PANEL_DOMAIN
-from homeassistant.components.calendar import CalendarEntity
-from homeassistant.components.local_calendar import CONF_CALENDAR_NAME, LocalCalendarStore  # type: ignore[attr-defined]
-from homeassistant.components.local_calendar.const import DOMAIN as LOCAL_CALENDAR_DOMAIN
+from homeassistant.components.calendar import CalendarEntity, CalendarEntityFeature, CalendarEvent
 from homeassistant.components.notify.legacy import BaseNotificationService
-from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import CONF_NAME, EVENT_COMPONENT_LOADED, Platform
+from homeassistant.const import CONF_NAME, EVENT_COMPONENT_LOADED
 from homeassistant.core import Event, HomeAssistant, ServiceCall, SupportsResponse, callback
 from homeassistant.exceptions import DependencyError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_platform
 from homeassistant.setup import EventComponentLoaded, async_setup_component
-from homeassistant.util import slugify
+from homeassistant.util import dt as dt_util
 
 from custom_components.autoarm.autoarming import AlarmArmer
 from custom_components.autoarm.config_flow import (
@@ -108,23 +108,98 @@ def hass_api(hass: HomeAssistant) -> HomeAssistantAPI:
     return hass_api
 
 
-@pytest.fixture
-async def local_calendar(
-    hass: HomeAssistant, calendar_platform: entity_platform.EntityPlatform, name: str = "testing_calendar"
-) -> CalendarEntity:
+class InMemoryCalendar(CalendarEntity):
+    """A calendar of events, single or repeating daily, only held in memory
 
-    await async_setup_component(hass=hass, domain=LOCAL_CALENDAR_DOMAIN, config={})
-    await hass.async_block_till_done()
-    config_entry = MockConfigEntry(
-        domain=LOCAL_CALENDAR_DOMAIN, title=name, state=ConfigEntryState.LOADED, data={CONF_CALENDAR_NAME: name}
+    Used rather than Home Assistant's local_calendar, which needs whichever version of the ical library that release of
+    Home Assistant pins, and which isn't installed with the homeassistant package.
+    """
+
+    _attr_supported_features = (
+        CalendarEntityFeature.CREATE_EVENT | CalendarEntityFeature.DELETE_EVENT | CalendarEntityFeature.UPDATE_EVENT
     )
-    config_entry.runtime_data = AsyncMock(spec=LocalCalendarStore)
-    config_entry.runtime_data.async_load.return_value = ""
-    config_entry.add_to_hass(hass)
-    await hass.config_entries.async_forward_entry_setups(config_entry, [Platform.CALENDAR])
-    await hass.async_block_till_done()
 
-    return cast("CalendarEntity", calendar_platform.domain_entities[f"calendar.{slugify(name)}"])
+    def __init__(self, name: str) -> None:
+        self.entity_id = f"calendar.{name}"
+        self._attr_name = name
+        self._events: dict[str, list[CalendarEvent]] = {}
+
+    @staticmethod
+    def _occurrences(uid: str, event: dict[str, Any]) -> list[CalendarEvent]:
+        """Each of the times an event happens, sharing a uid, as Home Assistant's calendars have them"""
+        start, end, rrule = event["dtstart"], event["dtend"], event.get("rrule")
+        if isinstance(start, dt.datetime):
+            start, end = dt_util.as_local(start), dt_util.as_local(end)
+        count = 1
+        if rrule:
+            daily = re.fullmatch(r"FREQ=DAILY;COUNT=(\d+)", rrule)
+            assert daily, f"Only daily events with a count are supported in tests, not {rrule}"
+            count = int(daily[1])
+        return [
+            CalendarEvent(
+                start=start + dt.timedelta(days=day),
+                end=end + dt.timedelta(days=day),
+                summary=event.get("summary", ""),
+                description=event.get("description"),
+                location=event.get("location"),
+                uid=uid,
+                rrule=rrule,
+                recurrence_id=f"{start + dt.timedelta(days=day):%Y%m%dT%H%M%S}" if rrule else None,
+            )
+            for day in range(count)
+        ]
+
+    def _between(self, start: dt.datetime, end: dt.datetime | None = None) -> list[CalendarEvent]:
+        return sorted(
+            (
+                event
+                for occurrences in self._events.values()
+                for event in occurrences
+                if event.end_datetime_local > start and (end is None or event.start_datetime_local < end)
+            ),
+            key=lambda event: event.start_datetime_local,
+        )
+
+    @property
+    @override
+    def event(self) -> CalendarEvent | None:
+        return next(iter(self._between(dt_util.now())), None)
+
+    @override
+    async def async_get_events(
+        self, hass: HomeAssistant, start_date: dt.datetime, end_date: dt.datetime
+    ) -> list[CalendarEvent]:
+        return self._between(start_date, end_date)
+
+    @override
+    async def async_create_event(self, **kwargs: Any) -> None:
+        uid = str(uuid4())
+        self._events[uid] = self._occurrences(uid, kwargs)
+        self.async_write_ha_state()
+
+    @override
+    async def async_update_event(
+        self, uid: str, event: dict[str, Any], recurrence_id: str | None = None, recurrence_range: str | None = None
+    ) -> None:
+        assert uid in self._events
+        self._events[uid] = self._occurrences(uid, event)
+        self.async_write_ha_state()
+
+    @override
+    async def async_delete_event(
+        self, uid: str, recurrence_id: str | None = None, recurrence_range: str | None = None
+    ) -> None:
+        del self._events[uid]
+        self.async_write_ha_state()
+
+
+@pytest.fixture
+async def local_calendar(calendar_platform: entity_platform.EntityPlatform) -> AsyncGenerator[CalendarEntity]:
+    calendar = InMemoryCalendar("testing_calendar")
+    await calendar_platform.async_add_entities([calendar])
+    yield calendar
+    # cancels its timers for events starting and ending
+    await calendar.async_remove()
 
 
 @pytest.fixture
@@ -137,22 +212,8 @@ async def alarm_panel(hass: HomeAssistant) -> Any:
 
 
 @pytest.fixture
-async def test_config_calendars(hass: HomeAssistant) -> None:
-
-    await async_setup_component(hass=hass, domain=LOCAL_CALENDAR_DOMAIN, config={})
-    await hass.async_block_till_done()
-    for cal_name in ("family_events", "alarm_control"):
-        config_entry = MockConfigEntry(
-            domain=LOCAL_CALENDAR_DOMAIN,
-            title=cal_name,
-            state=ConfigEntryState.LOADED,
-            data={CONF_CALENDAR_NAME: cal_name},
-        )
-        config_entry.runtime_data = AsyncMock(spec=LocalCalendarStore)
-        config_entry.runtime_data.async_load.return_value = ""
-        config_entry.add_to_hass(hass)
-        await hass.config_entries.async_forward_entry_setups(config_entry, [Platform.CALENDAR])
-    await hass.async_block_till_done()
+async def test_config_calendars(calendar_platform: entity_platform.EntityPlatform) -> None:
+    await calendar_platform.async_add_entities([InMemoryCalendar("family_events"), InMemoryCalendar("alarm_control")])
 
 
 @pytest.fixture

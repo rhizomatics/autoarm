@@ -281,6 +281,20 @@ TEMPLATE_PANEL_ACTIONS: dict[str, list[Any]] = {
 }
 
 
+def _nest_in_sections(schema: vol.Schema | None, values: dict[str, Any]) -> dict[str, Any]:
+    """Arrange values as a form wants them, moving any the form has in a section into that section
+
+    Home Assistant 2027.1 put most of the Template panel's fields into sections, earlier versions have none for them
+    """
+    nested: dict[str, Any] = dict(values)
+    for key, field in schema.schema.items() if schema else ():
+        if isinstance(field, section):
+            in_section = {str(name): nested.pop(str(name)) for name in field.schema.schema if str(name) in nested}
+            if in_section:
+                nested[str(key)] = in_section
+    return nested
+
+
 async def _create_alarm_panel(hass: HomeAssistant) -> str | None:
     """Create a Template alarm panel that keeps its own state, with no code, returning its entity id
 
@@ -293,9 +307,10 @@ async def _create_alarm_panel(hass: HomeAssistant) -> str | None:
     try:
         result = await hass.config_entries.flow.async_init("template", context={"source": SOURCE_USER})
         flow_id = result["flow_id"]
-        await hass.config_entries.flow.async_configure(flow_id, {"next_step_id": "alarm_control_panel"})
+        form = await hass.config_entries.flow.async_configure(flow_id, {"next_step_id": "alarm_control_panel"})
+        panel = {CONF_NAME: name, "code_arm_required": False, "code_format": "no_code", **TEMPLATE_PANEL_ACTIONS}
         result = await hass.config_entries.flow.async_configure(
-            flow_id, {CONF_NAME: name, "code_arm_required": False, "code_format": "no_code", **TEMPLATE_PANEL_ACTIONS}
+            flow_id, _nest_in_sections(form.get("data_schema"), panel)
         )
     except vol.Invalid, HomeAssistantError:
         _LOGGER.exception("AUTOARM Unable to create a Template alarm panel")
