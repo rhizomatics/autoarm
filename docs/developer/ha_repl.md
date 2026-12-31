@@ -19,9 +19,18 @@ It is for checking how Auto Arm really behaves on a running instance, where the 
 
 ## Set Up
 
-1. `homeassistant_repl` is one of the development dependencies, so after `uv sync` it runs as `uv run ha-repl`. It needs Python 3.14.
+1. In this repository `mise install` installs `ha-repl`. Elsewhere, see [Installation](#installation). It needs Python 3.14.
 2. Set `HASS_SERVER` and `HASS_TOKEN`, in the environment or a `.env` file in the repository root, or name a server in `~/.config/ha-repl/config.toml`. `ha-repl servers` lists what is configured.
 3. For live and exec modes, install the `ha_repl_server` custom component on the Home Assistant instance, at the same version as the `ha-repl` client. API mode works without it.
+
+If you have no development Home Assistant, `ha-repl` can start a throwaway one on your own machine, with demo devices and this checkout's Auto Arm in it:
+
+```bash
+ha-repl scratch start --component custom_components/autoarm
+ha-repl --server scratch live
+```
+
+Auto Arm still has to be added to it, from the address and login that `ha-repl scratch status` gives. `ha-repl scratch restart` picks up changed code, and it deletes itself after 4 hours. See [Scratch Home Assistant](https://homeassistant-repl.rhizomatics.org.uk/usage/scratch/).
 
 
 ## Using It
@@ -55,19 +64,12 @@ ha-repl live
 
 ```bash
 ha-repl --json exec -t 30 - <<'PY'
-{name: (d.last_outcome, d.last_skip_reason) for name, d in deliveries.items()}
+{e.entity_id: e.unique_id for e in ent_reg.entities.values() if e.platform == 'autoarm'}
 PY
 ```
 
 Objects stay inside Home Assistant and only plain data comes back - strings, numbers, lists and dicts - so shape the last expression that way. Anything else is returned as its `repr()`.
 
-### With Claude Code
+### With a Coding Agent
 
-The `ha-repl` project publishes a Claude Code plugin in the [Rhizomatics plugin marketplace](https://github.com/rhizomatics/agent-plugins), with a skill that teaches the agent to use `exec` mode:
-
-```bash
-claude plugin marketplace add rhizomatics/agent-plugins
-claude plugin install homeassistant-repl@rhizomatics
-```
-
-Installing it for other agents is covered under [Agent Skill](https://homeassistant-repl.rhizomatics.org.uk/modes/exec_mode/#agent-skill) in the `ha-repl` documentation.
+The `ha-repl` skill teaches a coding agent to use `exec` mode. [Agent Skill](https://homeassistant-repl.rhizomatics.org.uk/usage/modes/exec_mode/#agent-skill) in the `ha-repl` documentation says how to install it in Claude Code, OpenCode, OpenChamber, pi and others.
