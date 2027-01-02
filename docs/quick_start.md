@@ -7,6 +7,8 @@ description: Get up and running quickly with Auto Arm
 
 Install Auto Arm from the [Home Assistant Marketplace](https://www.home-assistant.io/integrations/marketplace): go to **Settings → Marketplace** and search for **Auto Arm**. It's a default repository, so there's no need to add a custom repository. Before Home Assistant 2026.11, install it from [HACS](https://hacs.xyz) instead.
 
+Auto Arm needs Home Assistant 2026.7 or later. The [dashboard](usage/dashboard.md) needs 2026.12 or later.
+
 Notifications will work with any HomeAssistant notification implementation, with additional support for [Supernotify](https://supernotify.rhizomatics.org.uk) for multi-channel notifications with mobile actions.
 
 ## Configuration
@@ -16,9 +18,10 @@ Auto Arm is set up using the Home Assistant Integrations page, with additional a
 ### UI Setup
 
 1. Go to **Settings** > **Devices & Services** > **Add Integration** and search for **Auto Arm**.
-2. Select your **Alarm Control Panel** entity (any [Alarm Control Panel Integration][Alarm Control Panel Integrations] will work). If you don't have one, see [Create an Alarm Panel](configuration/create_panel.md).
-3. Optionally select a **Bedtime sensor or schedule**, **Calendar** and **Person** entities, as used by the [recommended recipe](configuration/recommended_recipe.md). Everyone known to Home Assistant is selected to start with.
-4. Adjust defaults in **Options** at any time (calendar entities, person entities, times of the day sensors and schedules, triggers, occupancy defaults, calendar end modes).
+2. Choose **Quick setup (recommended)**, which follows the [recommended recipe](configuration/recommended_recipe.md) and only asks for what it uses, or **Advanced setup** for every option up front.
+3. Select your **Alarm Control Panel** entity (any [Alarm Control Panel Integration][Alarm Control Panel Integrations] will work). If you don't have one, see [Create an Alarm Panel](configuration/create_panel.md).
+4. Optionally select a **Bedtime sensor or schedule**, **Calendar** and **Person** entities, as used by the [recommended recipe](configuration/recommended_recipe.md). Everyone known to Home Assistant is selected to start with.
+5. Adjust defaults in **Options** at any time (calendar entities, person entities, times of the day sensors and schedules, triggers, occupancy defaults, calendar end modes).
 
 ![Configuration Options](./assets/images/config_flow_options.png)
 

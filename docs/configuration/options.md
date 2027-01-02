@@ -23,9 +23,19 @@ With the config flow, most settings are now managed in the UI:
 | Times of the Day sensors and Schedules | UI (options) | Sensors and schedules that set any other alarm state while on |
 | Calendar end modes | UI (options, Advanced - Calendar) | What happens when an armed or disarmed calendar event ends |
 | Triggers | UI (options, Advanced - Diurnal and Advanced - Occupancy) | Whether sunrise, sunset and people arriving or leaving re-evaluate the state |
-| Sunrise and sunset | UI (options) | Earliest and latest times |
+| Sunrise and sunset | UI (options, Advanced - Diurnal) | **Morning** and **Evening** earliest and latest times |
 | Calendar match rules | UI (options, Advanced - Calendar) | Regex patterns matching calendar events to alarm states, copied from YAML if already there |
-| Calendar poll interval | UI (options, Advanced - Calendar) | How often to check the calendars |
+| Calendar poll interval | UI (options, Advanced - Calendar) | How often to check the calendars, 15 minutes unless changed |
+| Notification grace period | UI (options, Advanced - Calendar) | How long to wait so calendar changes close together are notified as one, 60 seconds unless changed, see [Notification Coalescing](./advanced/advanced_config.md#notification-coalescing) |
+| Confirm calendar changes | UI (options, Advanced - Calendar) | Notify when an event is added or changed so it will set the alarm, on unless changed, see [Create a Calendar](./create_calendar.md#confirming-calendar-changes) |
+| Arm-only calendars | UI (options, Advanced - Calendar) | Calendars whose events can only arm away or for vacation, see [Arm-only Calendars](./create_calendar.md#arm-only-calendars) |
+| Calendar states presence can override | UI (options, Advanced - Occupancy) | Calendar states that give way to `armed_away` when everyone is out |
+| Coming home ends Away and Vacation events | UI (options, Advanced - Occupancy) | On unless changed, see [Occupancy Control](../usage/how_it_works.md#occupancy-control) |
+| Occupancy delays | UI (options, Advanced - Occupancy) | Seconds to wait after someone arrives (0) or leaves (120) before working out the state |
+| Alarm panel code | UI (advanced setup, options) | For panels that need a code, see [Panels That Need a Code](./create_panel.md#panels-that-need-a-code) |
+| Frigate profiles | UI (setup, options, Advanced - Frigate) | See [Frigate Profile Switching](./frigate.md) |
+| Mobile action users | UI (options, Notifications) | Who may use the mobile actions, see [Mobile Actions](./mobile_actions.md#who-can-use-mobile-actions) |
+| Action to call when the state changes | UI (options, Advanced - Other) | See [Call Action When Alarm State Changes](./advanced/advanced_config.md#call-action-when-alarm-state-changes) |
 | Transitions | YAML | Condition templates for state transitions |
 | Buttons | UI (options, Buttons) | Physical button entities and delays, copied from YAML if already there |
 | Notifications | UI (options) | Notification service and targets, and priorities for Supernotify |
