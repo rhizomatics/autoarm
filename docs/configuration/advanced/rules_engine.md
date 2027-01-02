@@ -14,53 +14,62 @@ If nothing else is configured ( occupancy, buttons, calendars ) then arming will
 
 | Diurnal State | Occupancy State | Alarm State   |
 |---------------|-----------------|---------------|
-| day           | occupied        | ARMED_HOME(*) |
+| day           | occupied        | DISARMED(*)   |
 | day           | empty           | ARMED_AWAY    |
-| night         | occupied        | ARMED_NIGHT   |
-| night         | occupied        | ARMED_AWAY    |
+| night         | occupied        | ARMED_NIGHT(**) |
+| night         | empty           | ARMED_AWAY    |
 
-(*) This can be overridden using `state_default` in the `occupancy` configuration, for example if you prefer to have the alarm set to `disarmed` when people are home and its daylight.
+(*) Set with **Occupied state between morning and evening** in the **Advanced - Diurnal** section of the options, for example if you prefer `armed_home` when people are home and it's daylight.
 
-Two other states, `armed_vacation` and `disarmed` can be set manually, by buttons, or calendar.
+(**) When a bedtime sensor, Schedule or `armed_night` calendar event sets `armed_night` for bedtime, the evening before it is **Occupied state between evening and bedtime**, and the dark after it **Occupied state between bedtime and morning**, both `armed_home` on a new install. See [Bedtime](../../usage/controls/day_and_night.md#bedtime).
+
+Two other states, `armed_vacation` and `armed_custom_bypass`, are only set manually, by buttons, or by calendar.
 
 If you need more predictability, especially for high latitudes where sunrise varies wildly through the year,
 set up a calendar and define exactly when you want disarming or arming to happen.
 
 ### Algorithm Conditions
 
-The defaults below will be used if there is no transition defined ( you can override just one of them if
-you prefer, and the others will remain as default, leave `conditions` empty if you really want to disable
-the transition).
+Each alarm state has a default transition, the conditions under which Auto Arm picks that state. They're
+`DEFAULT_TRANSITIONS` in [`const.py`](https://github.com/rhizomatics/autoarm/blob/main/custom_components/autoarm/const.py).
+A transition you define replaces the default for its state only, and the others keep their defaults.
+
+Each transition has a `conditions` key, and optionally an `alias`. A list of conditions must all be true, and
+template shortcuts can be mixed with any other kind of condition. For example, to stop arming away while an
+`input_boolean.guests_staying` helper is on:
 
 ```yaml
 autoarm:
   transitions:
-    armed_home:
-        - "{{ autoarm.occupied and not autoarm.night }}"
-        - "{{ autoarm.computed and autoarm.occupied_daytime_state == 'armed_home'}}"
-    armed_away: "{{ not autoarm.occupied and autoarm.computed}}"
-    disarmed:
-        - "{{ autoarm.occupied and not autoarm.night }}"
-        -  "{{ autoarm.computed and autoarm.occupied_daytime_state == 'disarmed'}}"
-    armed_night: "{{ autoarm.occupied and autoarm.night and autoarm.computed}}"
-    armed_vacation: "{{ autoarm.vacation }}"
+    armed_away:
+      alias: Away only when the house is empty and no guests are staying
+      conditions:
+        - "{{ autoarm.computed }}"
+        - "{{ not autoarm.occupied and autoarm.occupied is not none }}"
+        - condition: state
+          entity_id: input_boolean.guests_staying
+          state: "off"
 ```
 
-Conditions have an `autoarm` field added to the context, with these values. The examples above are all
+Reload with the `autoarm.reload` action, or from the **YAML** tab of **Settings** > **Developer Tools**, after changing them.
+A condition that fails validation raises an **Invalid Transition Condition** repair.
+
+Conditions have an `autoarm` field added to the context, with these values. The template conditions above are
 in the [shortcut template style](https://www.home-assistant.io/docs/scripts/conditions/#template-condition-shorthand-notation), though any other style of `condition` can be used, along with other Jinja2 features and Home Assistant extras, including AND/OR/NOT logic.
 
 | Field                      | Type            | Usage                                                    |
 |----------------------------|-----------------|----------------------------------------------------------|
-| daytime                    | bool            | The `sun` integration thinks it is daytime               |
-| night                      | bool            | The `sun` integration thinks it is nighttime             |
+| daytime                    | bool            | It is daytime, between morning and evening               |
+| day                        | bool            | The same as `daytime`                                    |
+| night                      | bool            | It is night, between evening and morning                 |
 | bedtime                    | bool            | A bedtime sensor or Schedule is on, or an `armed_night` calendar event is live |
 | after_bedtime              | bool            | Bedtime has ended since the sun last set                 |
 | programmed_bedtime         | bool            | There is a bedtime sensor or Schedule, or an `armed_night` calendar event today |
-| occupied                   | bool            | If any of the `person` entities have state `home`        |
+| occupied                   | bool or none    | If any of the `person` entities have state `home`, none if no people are chosen |
 | at_home                    | list[str]       | List of occupancy entities at home                       |
 | not_home                   | list[str]       | List of occupancy entities not at home                   |
 | manual                     | bool            | Alarm Panel is in vacation or 'custom bypass' mode       |
-| computed                   | bool            | State is being computed by the algorithm                 |
+| computed                   | bool            | No calendar event is live, and the panel isn't in vacation or custom bypass mode |
 | vacation                   | bool            | Shortcut for Alarm Panel state being ARMED_VACATION      |
 | bypass                     | bool            | Shortcut for Alarm Panel state being ARMED_CUSTOM_BYPASS |
 | disarmed                   | bool            | Shortcut for Alarm Panel state being DISARMED            |
@@ -76,3 +85,6 @@ in the [shortcut template style](https://www.home-assistant.io/docs/scripts/cond
 | occupied_after_bedtime_state | str           | Default state for occupied between bedtime and morning   |
 
 The default conditions use `programmed_bedtime` and `after_bedtime` to pick the occupied state for the night: `armed_night` if no bedtime is programmed, `occupied_after_bedtime_state` once bedtime has ended, otherwise `occupied_nighttime_state`. Conditions of your own that replace the defaults need to do the same if they want that behaviour, as `occupied_nighttime_state` is now always the configured value.
+
+[Conditions]: https://www.home-assistant.io/docs/scripts/conditions/
+[CalendarEvent]: https://github.com/home-assistant/core/blob/56a71e6798ada65e9c99f92f64bd4168e98b935b/homeassistant/components/calendar/__init__.py#L364

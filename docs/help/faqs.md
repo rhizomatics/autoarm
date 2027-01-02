@@ -23,7 +23,7 @@ description: Answers to support queries
 
 ## Why are Calendar Events Not Detected?
 
-**Check poll interval**: Calendar events are detected by polling. If events are very short, increase the poll interval or ensure events span at least 15 minutes.
+**Check poll interval**: Calendar events are detected by polling. If events are very short, reduce the **Poll interval** in the **Advanced - Calendar** section of the options, or make events last at least as long as the poll interval, 15 minutes unless changed.
 
 **Check state patterns**: Verify that your calendar event summaries match the configured state patterns. The default patterns are `Away`, `Home`, `Night`, `Disarmed`, and `Vacation`/`Holiday`. Custom patterns use regex matching.
 
@@ -31,6 +31,8 @@ description: Answers to support queries
 
 ## Why are Notifications Not Sending?
 
-**Check notify profile configuration**: If the deprecated YAML `notify` section is used, notifications require at least one non-common profile to match. The `common` profile only provides base configuration (service, data) that is merged into matched profiles, with default `silent` and `normal` profiles created if no explicit ones given.
+**Check notify profile configuration**: If the deprecated YAML `notify` section is used, notifications require at least one non-common profile to match. The `common` profile only provides base configuration (service, data) that is merged into matched profiles, with default `quiet` and `normal` profiles created if no explicit ones given.
+
+**Check the Notification Targets**: With the standard `notify.send_message` action, nothing is sent until at least one notify entity is chosen in **Notification Targets**, in the **Notifications** section of the options. A warning in the log says so.
 
 **Check the service name**: Ensure the notify service exists. The `notify.` prefix is stripped automatically, so `notify.mobile_app` becomes a call to the `mobile_app` service in the `notify` domain.

@@ -8,13 +8,13 @@ description: Rate limits, what happens when an event ends, and other settings fe
 !!! note
     Some advanced options remain YAML only, either because they are infrequently needed, or difficult to fit into a standard Home Assistant configuration screen.
 
-### Throttling
+## Throttling
 
 To guard against loops, or other reasons why arming might be triggered too often, rate limiting is applied around the arm call, limited to a set number of calls within the past so many seconds. Set with the **Rate limit** fields in the **Advanced - Other** section of the options, and is 5 changes in 60 seconds unless changed.
 
 ![Rate Limit Config](../../assets/images/config_rate_limit.png)
 
-### When an Event Ends
+## When an Event Ends
 
 The **Advanced - Calendar** section of the options has separate settings for an **armed** event ending (`armed_home`,
 `armed_away`, `armed_night`, `armed_vacation` or `armed_custom_bypass`) and a **disarmed** event ending, unless another event is still live. Each can be:
@@ -35,7 +35,7 @@ An `armed_night` event ending at 06:45, before the sun is up, would be worked ou
 
 In YAML, these are `auto`, `auto_sun` and `auto_occupancy` for `no_event_mode`, `armed_end_mode` and `disarmed_end_mode`.
 
-### Other Resets When Using Calendars
+## Other Resets When Using Calendars
 
 Resets that don't come from an event starting or ending, such as sunrise, someone arriving or leaving, or
 the reset button, work out the state like this:
@@ -43,11 +43,11 @@ the reset button, work out the state like this:
 1. While an event is live, a reset button or the `autoarm.reset_state` action returns to the event's state.
    Automatic resets, such as sunrise, leave it alone, along with any manual change made during the event.
 2. Otherwise, if an event ended earlier today, the setting for that kind of event ending applies:
-   **Manual** leaves the state alone, **Auto (occupancy)** and fixed states reset as they would at the end
-   of the event, and **Auto (occupancy and diurnal)** works the state out as usual.
+   **Manual** leaves the state alone, **By occupancy** and fixed states reset as they would at the end
+   of the event, and **By occupancy and sun** works the state out as usual.
 3. With no calendar activity today, the state is worked out as if there were no calendars.
 
-### Notification Coalescing
+## Notification Coalescing
 
 Calendar changes often arrive in pairs - one event ending right as another begins, or a burst of changes
 from re-matching after a calendar update. To avoid a flurry of notifications for what is really one change,
@@ -58,7 +58,7 @@ out to no change at all, nothing is sent.
 
 This only debounces the *notification*; the alarm panel's actual state still updates immediately as each calendar-driven change happens.
 
-### Call Action When Alarm State Changes
+## Call Action When Alarm State Changes
 
 Call any Home Assistant action when the state changes, for example to display current alarm state on a screen, with optional Auto Arm template variables.
 
@@ -110,7 +110,7 @@ attribute changes. Changes are handled one at a time, in order, so a slow displa
 
 
 
-### YAML Notifications
+## YAML Notifications
 
 !!! warning "Deprecated"
     The YAML `notify` section is deprecated, replaced by deeper Supernotify integration in the options, and will be removed when Home Assistant 2027.4 is released. Use the priorities in the options, and Supernotify scenarios for the `autoarm-` scenario names, in its place. A repair is raised while it is still in the YAML configuration.

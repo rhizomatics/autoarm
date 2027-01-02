@@ -3,6 +3,8 @@ description: Controlling diurnal activities, using the sun integration or standa
 icon: material/theme-light-dark
 ---
 
+# Day and Night
+
 ## Diurnal Control
 
 This does three things to support [Automated Transitions](../../configuration/advanced/rules_engine.md#automated-transitions):

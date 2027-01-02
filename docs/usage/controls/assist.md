@@ -15,7 +15,7 @@ The Home Assistant **Alarm Control Panel** can also be exposed to a Voice Assist
 
 Alexa has additional controls to prevent unauthorized disarming ( otherwise burgulars could shout through the letterbox! ), see [Connect Your Home Security System to Echo Hub](https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=T3hgRgU3Wx5DZxfZCB) on the Amazon documentation.
 
-### Built-in Agent Sentences
+## Built-in Agent Sentences
 
 !!! warning "Early Access"
     Limited to English. Feedback, and suggested wording for other languages, is welcome on

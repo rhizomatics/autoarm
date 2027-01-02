@@ -3,7 +3,7 @@ description: Using physical buttons, like Zigbee, 433Mhz etc - to control alarm 
 icon: material/gesture-tap
 ---
 
-## Physical Button Control
+# Physical Button Control
 
 Handy if you have a Zigbee, 433Mhz or similar button panel by the door - choose one of the
 [Button Integrations](https://www.home-assistant.io/integrations/?cat=button) entities

@@ -40,3 +40,15 @@ show them to anyone else. Automations can still use them.
 
 There's no switch for disarming by voice, which would let anyone who can talk to Assist disarm the alarm. It's
 only in the options.
+
+## Sensors
+
+| Entity | What it shows |
+|---|---|
+| `binary_sensor.autoarm_initialized` | On once Auto Arm has set up without errors. If it's off, its attributes show which stage failed |
+| `sensor.autoarm_failures` | A count of setup and runtime errors, with the setup errors as the `initialization_errors` attribute |
+| `sensor.autoarm_last_calculation` | When Auto Arm last worked out the state, with attributes for what it decided and why |
+| `sensor.autoarm_last_intervention` | What made the last manual change, such as `button`, `mobile`, `voice` or `alarm_panel`, with its details as attributes |
+| `sensor.autoarm_last_calendar_event` | The most recent calendar event Auto Arm found, with its details as attributes |
+
+See the [FAQs](../help/faqs.md#why-is-alarm-state-not-changing) for using them to find out why the alarm didn't change.

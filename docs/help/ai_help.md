@@ -24,4 +24,4 @@ Not all searches in Google result in AI advice, and you might have this switched
 
 ## Assist Bot
 
-The Home Assistant [Assist] chat and voice assistant is much more limited when used without an AI service, though can provide a link to the help pages if you ask it how to get help on Auto Arm.
+The Home Assistant [Assist](https://www.home-assistant.io/voice_control/) chat and voice assistant is much more limited when used without an AI service, though can provide a link to the help pages if you ask it how to get help on Auto Arm.
