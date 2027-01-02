@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>AutoArm</title>
+  <!-- the AutoNotify family tile: a friendly robot, alarm keypad on its chest, standing in the house it guards -->
+  <rect width="512" height="512" rx="112" fill="#16313F"/>
+  <g fill="#244A5C">
+    <path d="M256 40 L50 212 L462 212 Z" stroke="#244A5C" stroke-width="28" stroke-linejoin="round"/>
+    <rect x="76" y="196" width="360" height="270" rx="20"/>
+  </g>
+
+  <g transform="translate(256 88) scale(0.85) translate(-256 -52)">
+    <!-- antenna -->
+    <rect x="250" y="56" width="12" height="44" rx="4" fill="#F4F7FA"/>
+    <circle cx="256" cy="52" r="17" fill="#E4572E"/>
+    <!-- ears -->
+    <rect x="128" y="136" width="36" height="64" rx="16" fill="#F4F7FA"/>
+    <rect x="348" y="136" width="36" height="64" rx="16" fill="#F4F7FA"/>
+    <!-- neck, arms, legs -->
+    <g fill="#F4F7FA">
+      <rect x="230" y="230" width="52" height="30" rx="6"/>
+      <rect x="138" y="270" width="34" height="80" rx="17"/>
+      <rect x="340" y="270" width="34" height="80" rx="17"/>
+      <rect x="204" y="390" width="32" height="34" rx="6"/>
+      <rect x="276" y="390" width="32" height="34" rx="6"/>
+    </g>
+    <!-- head, big and round -->
+    <rect x="150" y="92" width="212" height="148" rx="58" fill="#FFB300"/>
+    <!-- eyes with highlights, rosy cheeks, small smile -->
+    <circle cx="212" cy="160" r="25" fill="#16313F"/>
+    <circle cx="300" cy="160" r="25" fill="#16313F"/>
+    <circle cx="203" cy="151" r="8" fill="#F4F7FA"/>
+    <circle cx="291" cy="151" r="8" fill="#F4F7FA"/>
+    <circle cx="180" cy="199" r="11" fill="#E4572E" opacity="0.55"/>
+    <circle cx="332" cy="199" r="11" fill="#E4572E" opacity="0.55"/>
+    <path d="M238 202 Q256 218 274 202" fill="none" stroke="#16313F" stroke-width="9" stroke-linecap="round"/>
+    <!-- body -->
+    <rect x="166" y="252" width="180" height="146" rx="34" fill="#FFB300"/>
+    <!-- hands and feet -->
+    <circle cx="155" cy="356" r="19" fill="#FFB300"/>
+    <circle cx="357" cy="356" r="19" fill="#FFB300"/>
+    <rect x="190" y="416" width="60" height="30" rx="15" fill="#FFB300"/>
+    <rect x="262" y="416" width="60" height="30" rx="15" fill="#FFB300"/>
+    <!-- the alarm keypad on its chest: a display with the armed light, and nine keys -->
+    <rect x="200" y="268" width="112" height="114" rx="16" fill="#16313F"/>
+    <path d="M221 288 V284 a7 7 0 0 1 14 0 V288" fill="none" stroke="#FFB300" stroke-width="4"/>
+    <rect x="216" y="286" width="24" height="14" rx="3" fill="#FFB300"/>
+    <circle cx="290" cy="290" r="8" fill="#E4572E"/>
+    <g fill="#F4F7FA">
+      <rect x="214" y="308" width="24" height="18" rx="5"/>
+      <rect x="244" y="308" width="24" height="18" rx="5"/>
+      <rect x="274" y="308" width="24" height="18" rx="5"/>
+      <rect x="214" y="332" width="24" height="18" rx="5"/>
+      <rect x="244" y="332" width="24" height="18" rx="5"/>
+      <rect x="274" y="332" width="24" height="18" rx="5"/>
+      <rect x="214" y="356" width="24" height="18" rx="5"/>
+      <rect x="244" y="356" width="24" height="18" rx="5"/>
+      <rect x="274" y="356" width="24" height="18" rx="5"/>
+    </g>
+  </g>
+</svg>
